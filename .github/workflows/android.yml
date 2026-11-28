@@ -15,10 +15,10 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - name: Prepare web assets
         run: |
-          mkdir -p ../build/www
-          cp -r index.html exercises.js manifest.json sw.js icons videos ../build/www/
+          mkdir -p apkbuild/www
+          cp -r index.html exercises.js manifest.json sw.js icons videos apkbuild/www/
       - name: Create Capacitor Android project
-        working-directory: ../build
+        working-directory: apkbuild
         run: |
           npm init -y
           npm i @capacitor/core @capacitor/cli @capacitor/android
@@ -26,9 +26,9 @@ jobs:
           npx cap add android
           npx cap sync android
       - name: Build debug APK
-        working-directory: ../build/android
+        working-directory: apkbuild/android
         run: ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: flexora-apk
-          path: ../build/android/app/build/outputs/apk/debug/app-debug.apk
+          path: apkbuild/android/app/build/outputs/apk/debug/app-debug.apk
