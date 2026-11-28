@@ -10,9 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07070b; --card: rgba(255,255,255,0.045); --card2: rgba(255,255,255,0.07);
+      --bg: #0f0c15; --card: rgba(255,255,255,0.045); --card2: rgba(255,255,255,0.07);
       --border: rgba(255,255,255,0.09); --text: #f2f2f7; --muted: #9a9ab2;
-      --accent: #7c5cff; --teal: #00e5c0; --coral: #ff6b6b; --orange: #ff9f43;
+      --accent: #8f6df5; --teal: #e4d4ff; --coral: #ff6b6b; --orange: #ff9f43;
       --safe: env(safe-area-inset-bottom, 16px);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -20,8 +20,8 @@
     body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; }
     html[dir="rtl"] body { font-family: 'Heebo', 'Inter', system-ui, sans-serif; }
     .glow { position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background: radial-gradient(ellipse 90% 45% at 50% -15%, rgba(124,92,255,.22), transparent),
-                  radial-gradient(ellipse 50% 35% at 100% 60%, rgba(0,229,192,.08), transparent); }
+      background: radial-gradient(ellipse 90% 45% at 50% -15%, rgba(143,109,245,.22), transparent),
+                  radial-gradient(ellipse 50% 35% at 100% 60%, rgba(228,212,255,.08), transparent); }
     #app { position: relative; z-index: 1; max-width: 430px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
     .screen { display: none; flex: 1; flex-direction: column; overflow: hidden; animation: in .3s ease; }
     .screen.on { display: flex; }
@@ -34,19 +34,21 @@
       display: grid; place-items: center; font-size: 16px; cursor: pointer; font-weight: 700; }
     .content { flex: 1; overflow-y: auto; padding: 8px 20px calc(90px + var(--safe)); scrollbar-width: none; }
     .content::-webkit-scrollbar { display: none; }
-    .hero { background: linear-gradient(150deg,#1a1430,#0c1a1c); border: 1px solid rgba(124,92,255,.3);
-      border-radius: 24px; padding: 22px; margin-bottom: 22px; box-shadow: 0 16px 40px -10px rgba(124,92,255,.3); }
-    .badge { display: inline-flex; gap: 6px; align-items: center; background: rgba(0,229,192,.15); color: var(--teal);
+    .hero { background: linear-gradient(150deg,#241a3d,#15101f); border: 1px solid rgba(143,109,245,.3);
+      border-radius: 24px; padding: 22px; margin-bottom: 22px; box-shadow: 0 16px 40px -10px rgba(143,109,245,.3); }
+    .badge { display: inline-flex; gap: 6px; align-items: center; background: rgba(228,212,255,.15); color: var(--teal);
       font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 20px; margin-bottom: 10px; }
     .hero h2 { font-family: 'Outfit'; font-size: 24px; font-weight: 700; margin-bottom: 4px; }
     html[dir="rtl"] .hero h2 { font-family: 'Heebo'; }
     .hero p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
     .pose-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .hero-th { width: 56px; height: 44px; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.08); }
+    .hero-th svg, .hero-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .pose-pill { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.08); display: grid; place-items: center; font-size: 15px; }
     .btn { width: 100%; padding: 15px; border: none; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .15s; }
     .btn:active { transform: scale(.97); }
-    .btn-main { background: linear-gradient(135deg, var(--accent), #9b7bff); color: #fff; box-shadow: 0 8px 24px rgba(124,92,255,.4); }
+    .btn-main { background: linear-gradient(135deg, #9a78ff, #7a56e8); color: #fff; box-shadow: 0 8px 24px rgba(143,109,245,.4); }
     .sec { font-size: 12px; font-weight: 700; letter-spacing: .6px; color: var(--muted); text-transform: uppercase; margin: 18px 0 12px;
       display: flex; justify-content: space-between; align-items: center; }
     html[dir="rtl"] .sec { letter-spacing: 0; text-transform: none; }
@@ -54,7 +56,7 @@
     .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
     .chip { flex-shrink: 0; padding: 8px 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--border);
       font-size: 13px; font-weight: 600; cursor: pointer; color: var(--muted); }
-    .chip.on { background: rgba(124,92,255,.2); border-color: var(--accent); color: #fff; }
+    .chip.on { background: rgba(143,109,245,.2); border-color: var(--accent); color: #fff; }
     .areas { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px; }
     .area { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 8px; text-align: center; cursor: pointer; }
     .area:active { background: var(--card2); }
@@ -63,52 +65,54 @@
     .list { display: flex; flex-direction: column; gap: 10px; }
     .item { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; cursor: pointer; }
     .item:active { background: var(--card2); }
-    .item .ico { width: 62px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; overflow: hidden; }
-    .item .ico svg { width: 100%; height: 100%; }
+    .item .ico { width: 72px; height: 54px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; overflow: hidden; }
+    .item .ico svg, .item .ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .item .info { flex: 1; min-width: 0; }
     .item h3 { font-size: 14px; font-weight: 600; }
     .item p { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .diff { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
-    .diff.beginner { background: rgba(0,229,192,.15); color: var(--teal); }
+    .diff.beginner { background: rgba(228,212,255,.15); color: var(--teal); }
     .diff.intermediate { background: rgba(255,159,67,.15); color: var(--orange); }
     .diff.advanced { background: rgba(255,107,107,.15); color: var(--coral); }
-    .time { font-size: 11px; font-weight: 600; color: var(--teal); background: rgba(0,229,192,.1); padding: 4px 8px; border-radius: 8px; }
-    .nav { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(7,7,11,.92); backdrop-filter: blur(16px);
+    .time { font-size: 11px; font-weight: 600; color: var(--teal); background: rgba(228,212,255,.1); padding: 4px 8px; border-radius: 8px; }
+    .nav { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(15,12,21,.92); backdrop-filter: blur(16px);
       border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 calc(8px + var(--safe)); z-index: 40; }
     .nav button { background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 500;
       display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 14px; cursor: pointer; }
     .nav button.on { color: var(--teal); }
     .nav button span { font-size: 20px; }
-    .player { flex: 1; display: flex; flex-direction: column; padding: 12px 18px calc(18px + var(--safe)); }
-    .p-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-    .p-bar { flex: 1; height: 4px; background: rgba(255,255,255,.1); border-radius: 4px; overflow: hidden; }
-    .p-fill { height: 100%; background: linear-gradient(90deg,var(--teal),var(--accent)); transition: width .3s; }
+    .player { flex: 1; display: flex; flex-direction: column; position: relative; min-height: 0; }
+    .p-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+    .p-top .icon-btn { background: rgba(15,12,21,.55); backdrop-filter: blur(8px); border-color: rgba(255,255,255,.18); }
+    .p-bar { flex: 1; height: 4px; background: rgba(15,12,21,.25); border-radius: 4px; overflow: hidden; }
+    .p-fill { height: 100%; background: #fff; transition: width .3s; }
+    .p-media { position: relative; flex: 1 1 auto; min-height: 0; background: #e9ddef; border-radius: 0 0 32px 32px; overflow: hidden; }
+    .p-media .pose-visual { position: absolute; inset: 0; }
+    .timer-pill { position: absolute; left: 50%; top: 66px; transform: translateX(-50%); z-index: 4; display: flex; align-items: baseline; gap: 8px;
+      background: rgba(15,12,21,.62); backdrop-filter: blur(10px); border-radius: 30px; padding: 8px 20px; color: #fff; }
+    .timer-pill .timer { font-size: 30px; -webkit-text-fill-color: #fff; background: none; color: #fff; }
+    .timer-pill #pTimerLabel { font-size: 12px; color: rgba(255,255,255,.75); }
+    .p-panel { padding: 16px 20px calc(16px + var(--safe)); text-align: center; flex-shrink: 0; }
     .pose-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-    .pose-visual {
-      width: min(320px, 100%); aspect-ratio: 4/3; border-radius: 22px;
-      background: #f3e8f5;
-      border: 1px solid rgba(255,255,255,.12);
-      display: grid; place-items: center; position: relative; margin-bottom: 18px;
-      box-shadow: 0 0 50px rgba(124,92,255,.25); overflow: hidden;
-    }
+    .pose-visual { width: 100%; height: 100%; background: #e9ddef; display: grid; place-items: center; overflow: hidden; }
     .pose-visual svg { width: 100%; height: 100%; display: block; }
     .pose-visual::after { display: none; }
     .pose-visual video { width: 100%; height: 100%; object-fit: cover; display: block; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .pose-title { font-family: 'Outfit'; font-size: 24px; font-weight: 700; }
+    .pose-title { font-family: 'Outfit'; font-size: 26px; font-weight: 700; }
     html[dir="rtl"] .pose-title { font-family: 'Heebo'; }
     .pose-meta { color: var(--teal); font-size: 13px; font-weight: 600; margin: 4px 0 12px; }
     .timer { font-family: 'Outfit'; font-size: 52px; font-weight: 800; letter-spacing: -1px;
       background: linear-gradient(135deg,#fff,var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .steps { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin: 14px 0; text-align: start;
-      font-size: 13px; color: var(--muted); max-height: 110px; overflow-y: auto; }
+    .steps { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin: 10px 0 14px; text-align: start;
+      font-size: 13px; color: var(--muted); max-height: 92px; overflow-y: auto; }
     .steps strong { color: var(--text); }
     .steps ol { padding-inline-start: 18px; margin-top: 6px; }
     .steps li { margin-bottom: 4px; }
     .controls { display: flex; justify-content: center; align-items: center; gap: 18px; }
     .cbtn { width: 52px; height: 52px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: grid; place-items: center; font-size: 20px; cursor: pointer; }
-    .cbtn.play { width: 68px; height: 68px; font-size: 26px; background: linear-gradient(135deg,var(--accent),#9b7bff); border: none; box-shadow: 0 8px 28px rgba(124,92,255,.45); }
-    .overlay { position: fixed; inset: 0; z-index: 100; background: rgba(7,7,11,.96); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 32px; text-align: center; }
+    .cbtn.play { width: 68px; height: 68px; font-size: 26px; background: linear-gradient(135deg,#9a78ff,#7a56e8); border: none; box-shadow: 0 8px 28px rgba(143,109,245,.45); }
+    .overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15,12,21,.96); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 32px; text-align: center; }
     .overlay.show { display: flex; animation: in .35s; }
     .overlay .big { font-size: 72px; margin-bottom: 12px; }
     .overlay h2 { font-family: 'Outfit'; font-size: 28px; margin-bottom: 6px; }
@@ -118,13 +122,13 @@
     .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
     .stat .v { font-family: 'Outfit'; font-size: 26px; font-weight: 800; background: linear-gradient(135deg,var(--teal),var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .stat .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .flexo { background: linear-gradient(150deg,#1a1430,#0c1a1c); border: 1px solid rgba(124,92,255,.25); border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 20px; }
+    .flexo { background: linear-gradient(150deg,#241a3d,#15101f); border: 1px solid rgba(143,109,245,.25); border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 20px; }
     .ring { width: 120px; height: 120px; margin: 0 auto 12px; position: relative; }
     .ring svg { transform: rotate(-90deg); }
     .ring .val { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Outfit'; font-size: 30px; font-weight: 800; }
     .radar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
     .rchip { padding: 7px 12px; border-radius: 16px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.06); border: 1px solid var(--border); }
-    .rchip.ok { background: rgba(0,229,192,.12); border-color: var(--teal); color: var(--teal); }
+    .rchip.ok { background: rgba(228,212,255,.12); border-color: var(--teal); color: var(--teal); }
     .rchip.miss { background: rgba(255,107,107,.1); border-color: var(--coral); color: var(--coral); }
     .builder-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; min-height: 40px; }
     .b-item { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: grab; transition: opacity .2s, transform .15s; }
@@ -133,11 +137,11 @@
     .b-item .name { flex: 1; font-size: 13px; font-weight: 600; }
     .b-item .sec { color: var(--muted); font-size: 12px; margin: 0; }
     .b-item button { background: none; border: none; color: var(--coral); font-size: 16px; cursor: pointer; padding: 4px; }
-    .drop-target { border: 2px dashed var(--accent) !important; background: rgba(124,92,255,.1) !important; }
+    .drop-target { border: 2px dashed var(--accent) !important; background: rgba(143,109,245,.1) !important; }
     .search { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; }
     .search input { flex: 1; background: none; border: none; outline: none; color: var(--text); font-size: 14px; }
     .search input::placeholder { color: var(--muted); }
-    .note { background: rgba(124,92,255,.12); border: 1px solid rgba(124,92,255,.25); border-radius: 12px; padding: 12px; font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+    .note { background: rgba(143,109,245,.12); border: 1px solid rgba(143,109,245,.25); border-radius: 12px; padding: 12px; font-size: 12px; color: var(--muted); margin-bottom: 16px; }
     .lang-toggle { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); cursor: pointer; color: var(--text); }
   </style>
 </head>
@@ -251,18 +255,19 @@
           <div class="p-bar"><div class="p-fill" id="pFill" style="width:0%"></div></div>
           <button class="icon-btn" id="voiceBtn" onclick="toggleVoice()" aria-label="voice"></button>
         </div>
-        <div class="pose-stage">
+        <div class="p-media">
           <div class="pose-visual" id="pVisual"></div>
+          <div class="timer-pill"><span class="timer" id="pTimer">0:30</span><span id="pTimerLabel"></span></div>
+        </div>
+        <div class="p-panel">
           <div class="pose-title" id="pName"></div>
           <div class="pose-meta" id="pSide"></div>
-          <div class="timer" id="pTimer">0:30</div>
-          <div style="font-size:12px;color:var(--muted)" id="pTimerLabel"></div>
-        </div>
-        <div class="steps" id="pSteps"></div>
+          <div class="steps" id="pSteps"></div>
         <div class="controls">
           <button class="cbtn" id="prevBtn" onclick="prev()" aria-label="previous"></button>
           <button class="cbtn play" id="playBtn" onclick="toggle()" aria-label="play"></button>
           <button class="cbtn" id="nextBtn" onclick="next()" aria-label="next"></button>
+        </div>
         </div>
       </div>
     </div>
@@ -489,8 +494,8 @@ const FIG = (() => {
   function svg(key, e = 0) {
     const id = 'g' + Math.random().toString(36).slice(2, 7);
     return `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img">` +
-      `<defs><radialGradient id="${id}" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f3e8f5"/><stop offset="1" stop-color="#e6d6ea"/></radialGradient></defs>` +
-      `<rect width="240" height="180" rx="14" fill="url(#${id})"/>` +
+      `<defs><radialGradient id="${id}" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#f9f3fb"/><stop offset="1" stop-color="#e9ddef"/></radialGradient></defs>` +
+      `<rect width="240" height="180" fill="url(#${id})"/>` +
       `<path d="M26 156 L214 156 L234 176 L6 176Z" fill="${C.mat}"/><path d="M26 156 L214 156" stroke="#4a4a56" stroke-width="1.4"/>` +
       `<ellipse cx="120" cy="161" rx="62" ry="3.4" fill="rgba(0,0,0,.28)"/>` +
       wrap(key, body(key, e)) + `</svg>`;
@@ -499,7 +504,8 @@ const FIG = (() => {
 })();
 function poseSVG(key) { return FIG.svg(key); }
 
-    window.POSE_VIDEOS = { 'forward-fold': 'videos/forward-fold.mp4', 'quad': 'videos/quad.mp4', 'chest': 'videos/chest.mp4', 'twist': 'videos/twist.mp4', 'side': 'videos/side.mp4' };
+    window.POSE_VIDEOS = { 'forward-fold': 'videos/forward-fold.mp4', 'quad': 'videos/quad.mp4', 'chest': 'videos/chest.mp4', 'twist': 'videos/twist.mp4', 'side': 'videos/side.mp4', 'neck-roll': 'videos/neck-roll.mp4' };
+    const thumb = id => window.POSE_VIDEOS[id] ? `<img src="videos/${id}.jpg" alt="" loading="lazy">` : poseSVG(id);
     const IC = {
       prev:'<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>',
       next:'<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>',
@@ -677,7 +683,7 @@ function poseSVG(key) { return FIG.svg(key); }
     function makeItem(id,r){
       const first=POSES[r.poses[0]]||{emoji:"🧘"};
       return `<div class="item" onclick="start('${id}')">
-        <div class="ico" style="background:rgba(124,92,255,.15)">${poseSVG(r.poses[0])}</div>
+        <div class="ico" style="background:rgba(143,109,245,.15)">${thumb(r.poses[0])}</div>
         <div class="info"><h3>${routName(r)}</h3><p>${r.poses.length} · ${t('areas')[r.area]||r.area}</p></div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
           <span class="diff ${r.difficulty}">${t(r.difficulty)}</span>
@@ -690,7 +696,7 @@ function poseSVG(key) { return FIG.svg(key); }
       Object.entries(store.customs).forEach(([id,r])=>{html+=makeItem(id,r);});
       list.innerHTML=html||`<p style='color:var(--muted);font-size:13px'>—</p>`;
       const wake=ROUTINES["wake-beginner"];
-      document.getElementById("heroPoses").innerHTML=wake.poses.slice(0,8).map(p=>`<div class="pose-pill">${POSES[p].emoji}</div>`).join("");
+      document.getElementById("heroPoses").innerHTML=wake.poses.slice(0,5).map(p=>`<div class="hero-th">${thumb(p)}</div>`).join("");
     }
     function renderLibrary(){
       const q=(document.getElementById("q").value||"").toLowerCase();
@@ -773,7 +779,7 @@ function poseSVG(key) { return FIG.svg(key); }
         </div>`;
       }).join("") || `<p style='color:var(--muted);font-size:13px'>—</p>`;
       document.getElementById("addPoses").innerHTML=Object.entries(POSES).map(([id,p])=>
-        `<div class="item" onclick="addPose('${id}')"><div class="ico">${poseSVG(id)}</div><div class="info"><h3>${poseName(p)}</h3><p>${t('areas')[p.area]} · ${p.time}s</p></div><span style="color:var(--teal);font-weight:700">+</span></div>`
+        `<div class="item" onclick="addPose('${id}')"><div class="ico">${thumb(id)}</div><div class="info"><h3>${poseName(p)}</h3><p>${t('areas')[p.area]} · ${p.time}s</p></div><span style="color:var(--teal);font-weight:700">+</span></div>`
       ).join("");
     }
     function onDragStart(e){ dragIdx=+e.currentTarget.dataset.i; e.currentTarget.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; }
