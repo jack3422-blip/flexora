@@ -143,6 +143,57 @@
     .search input::placeholder { color: var(--muted); }
     .note { background: rgba(143,109,245,.12); border: 1px solid rgba(143,109,245,.25); border-radius: 12px; padding: 12px; font-size: 12px; color: var(--muted); margin-bottom: 16px; }
     .lang-toggle { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); cursor: pointer; color: var(--text); }
+
+    /* ===== Young look ===== */
+    :root { --pink: #ff7ad9; }
+    body { background: radial-gradient(120% 60% at 50% -10%, #2a1d4a 0%, #0f0c15 55%) fixed; }
+    .glow { display: none; }
+    .brand { font-size: 28px; background: linear-gradient(135deg,#d9c7ff,var(--pink)); -webkit-background-clip: text; }
+    .btn-main, .cbtn.play { background: linear-gradient(135deg,#9a78ff,var(--pink)) !important; box-shadow: 0 10px 28px rgba(255,122,217,.32) !important; }
+    .btn { border-radius: 18px; padding: 16px; }
+    .hero { position: relative; min-height: 290px; display: flex; flex-direction: column; justify-content: flex-end; border: none; border-radius: 30px;
+      background-size: cover; background-position: center 18%; box-shadow: 0 20px 44px -12px rgba(143,109,245,.55); overflow: hidden; padding: 24px; }
+    .hero h2 { font-size: 32px; font-weight: 800; line-height: 1.05; margin-bottom: 6px; }
+    .hero p { color: rgba(255,255,255,.78); }
+    .hero .badge { align-self: flex-start; background: rgba(255,255,255,.18); backdrop-filter: blur(8px); color: #fff; }
+    .pose-row { display: none; }
+    .week { background: var(--card); border-radius: 24px; padding: 16px 18px; margin-bottom: 8px; }
+    .wk-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 15px; }
+    .wk-h span { background: linear-gradient(135deg,rgba(255,159,67,.25),rgba(255,122,217,.2)); color: #ffd9a8; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+    .wk-r { display: flex; justify-content: space-between; }
+    .wd { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .wd .dot { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.06); display: grid; place-items: center; font-size: 14px; color: #fff; }
+    .wd.done .dot { background: linear-gradient(135deg,#9a78ff,var(--pink)); }
+    .wd.today .dot { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #9a78ff; }
+    .wd.today { color: #fff; }
+    .sec { font-size: 19px; font-weight: 800; letter-spacing: -.2px; color: var(--text); text-transform: none; margin: 26px 0 14px; font-family: 'Outfit'; }
+    html[dir="rtl"] .sec { font-family: 'Heebo'; }
+    .sec a { font-size: 13px; font-weight: 600; color: #d9c7ff; }
+    .carousel { display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding: 0 20px; }
+    .carousel::-webkit-scrollbar { display: none; }
+    .rcard { position: relative; flex: 0 0 148px; height: 196px; border-radius: 24px; overflow: hidden; scroll-snap-align: start; cursor: pointer; background: #2a2038; }
+    .rcard:active { transform: scale(.97); }
+    .rbg, .rbg img, .rbg svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rcard::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,rgba(15,12,21,.92) 6%,transparent 58%); }
+    .rtx { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
+    .rtx b { font-size: 14px; line-height: 1.2; }
+    .rtx span { font-size: 11px; color: rgba(255,255,255,.75); }
+    .areas { gap: 12px; }
+    .area { border: none; border-radius: 22px; padding: 18px 8px; background: linear-gradient(160deg,rgba(143,109,245,.22),rgba(255,122,217,.1)); }
+    .area .i { display: flex; justify-content: center; margin-bottom: 8px; }
+    .area .n { font-size: 12px; font-weight: 700; }
+    .item { border: none; border-radius: 22px; background: var(--card); padding: 12px 14px; }
+    .item h3 { font-size: 15px; font-weight: 700; }
+    .chip { border: none; background: var(--card2); border-radius: 22px; padding: 9px 16px; }
+    .chip.on { background: linear-gradient(135deg,#9a78ff,var(--pink)); color: #fff; }
+    .nav { left: 14px; right: 14px; bottom: calc(10px + var(--safe)); border: none; border-radius: 28px; padding: 8px 10px;
+      background: rgba(34,26,52,.88); backdrop-filter: blur(18px); box-shadow: 0 12px 34px rgba(0,0,0,.45); }
+    .nav button { border-radius: 20px; padding: 8px 20px; font-weight: 700; color: var(--muted); }
+    .nav button.on { color: #fff; background: linear-gradient(135deg,rgba(154,120,255,.45),rgba(255,122,217,.3)); }
+    .nav button span { font-size: 11px; display: flex; }
+    .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .confetti i { position: absolute; top: -14px; width: 9px; height: 15px; border-radius: 2px; animation: cf 3s linear forwards; }
+    @keyframes cf { to { top: 108%; transform: translateX(40px) rotate(720deg); opacity: .9; } }
   </style>
 </head>
 <body>
@@ -159,14 +210,16 @@
         </div>
       </div>
       <div class="content">
-        <div class="note" id="upgradeNote"></div>
-        <div class="hero">
+        <div class="hero" id="heroCard">
           <div class="badge" id="heroBadge"></div>
           <h2 id="heroTitle"></h2>
           <p id="heroSub"></p>
           <div class="pose-row" id="heroPoses"></div>
           <button class="btn btn-main" id="heroBtn" onclick="start('wake-beginner')"></button>
         </div>
+        <div class="week" id="weekCard"></div>
+        <div class="sec" id="secFor"></div>
+        <div class="carousel" id="carousel"></div>
         <div class="sec" id="secArea"></div>
         <div class="areas" id="areasGrid"></div>
         <div class="sec" id="secDiff"></div>
@@ -273,6 +326,7 @@
     </div>
 
     <div class="overlay" id="done">
+      <div class="confetti" id="confetti"></div>
       <div class="big">🎉</div>
       <h2 id="doneTitle"></h2>
       <p style="color:var(--muted)" id="doneSub"></p>
@@ -281,9 +335,9 @@
     </div>
 
     <nav class="nav" id="nav">
-      <button class="on" data-s="home" onclick="go('home')"><span>🏠</span><span id="navHome"></span></button>
-      <button data-s="library" onclick="go('library')"><span>📚</span><span id="navLib"></span></button>
-      <button data-s="progress" onclick="go('progress')"><span>📊</span><span id="navProg"></span></button>
+      <button class="on" data-s="home" onclick="go('home')"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span><span id="navHome"></span></button>
+      <button data-s="library" onclick="go('library')"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span id="navLib"></span></button>
+      <button data-s="progress" onclick="go('progress')"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span id="navProg"></span></button>
     </nav>
   </div>
 
@@ -555,7 +609,6 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById('htmlRoot').dir = lang === 'he' ? 'rtl' : 'ltr';
       document.getElementById('htmlRoot').lang = lang;
       document.getElementById('langBtn').textContent = lang === 'he' ? 'EN' : 'עב';
-      document.getElementById('upgradeNote').textContent = t('upgrade');
       document.getElementById('heroBadge').textContent = t('daily');
       document.getElementById('heroTitle').textContent = t('wake');
       document.getElementById('heroSub').textContent = t('wakeSub');
@@ -598,7 +651,15 @@ function poseSVG(key) { return FIG.svg(key); }
       // areas
       const ag = document.getElementById('areasGrid');
       const areas = ['neck','shoulders','back','hips','hamstrings','full'];
-      const icons = { neck:'📱', shoulders:'🙆', back:'🦴', hips:'🍑', hamstrings:'🦵', full:'🧍' };
+      const sv = p => `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#d9c7ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+      const icons = {
+        neck: sv('<circle cx="12" cy="6" r="3.2"/><path d="M10.6 9.4v2.6M13.4 9.4v2.6M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>'),
+        shoulders: sv('<circle cx="12" cy="5.5" r="3"/><path d="M3 20l2.2-7c.4-1.3 1.6-2.2 3-2.2h7.6c1.4 0 2.6.9 3 2.2L21 20"/>'),
+        back: sv('<path d="M12 3v18M8.5 6h7M9 10h6M8.5 14h7M9 18h6"/>'),
+        hips: sv('<path d="M3.5 8.5c3.2-2.2 5.800-2.200 8.500 0 2.700-2.200 5.300-2.200 8.500 0V12c0 4-3.200 6.800-8.500 9-5.300-2.200-8.500-5-8.500-9z"/>'),
+        hamstrings: sv('<path d="M9 3h5c1.200 5.500.2 9.500-1 12.500L14.500 21H9.500M9 3c0 5.500 1 9 2.500 12L10 21"/>'),
+        full: sv('<circle cx="12" cy="4.5" r="2.300"/><path d="M12 8v7M12 11l-4.500 3M12 11l4.500 3M12 15l-3 6M12 15l3 6"/>')
+      };
       ag.innerHTML = areas.map(a => `<div class="area" onclick="filterArea('${a}')"><div class="i">${icons[a]}</div><div class="n">${t('areas')[a]}</div></div>`).join('');
       renderHome(); renderLibrary(); renderProgress();
     }
@@ -665,7 +726,7 @@ function poseSVG(key) { return FIG.svg(key); }
 
     let current=null,idx=0,left=0,playing=false,timer=null,voice=true;
     let activeDiff="all",libDiff="all",areaFilter=null,customPoses=[];
-    function load(){try{const s=JSON.parse(localStorage.getItem("flexora")||"{}");return{streak:s.streak||12,sessions:s.sessions||0,minutes:s.minutes||0,routines:s.routines||0,lastDate:s.lastDate||null,areas:s.areas||{},customs:s.customs||{}};}catch{return{streak:12,sessions:0,minutes:0,routines:0,lastDate:null,areas:{},customs:{}}};}
+    function load(){try{const s=JSON.parse(localStorage.getItem("flexora")||"{}");return{streak:s.streak||0,sessions:s.sessions||0,minutes:s.minutes||0,routines:s.routines||0,lastDate:s.lastDate||null,areas:s.areas||{},customs:s.customs||{},days:s.days||[]};}catch{return{streak:12,sessions:0,minutes:0,routines:0,lastDate:null,areas:{},customs:{}}};}
     function save(d){localStorage.setItem("flexora",JSON.stringify(d));}
     let store=load();
     (function(){const today=new Date().toDateString();if(store.lastDate&&store.lastDate!==today){const y=new Date();y.setDate(y.getDate()-1);if(store.lastDate!==y.toDateString())store.streak=0;}})();
@@ -696,7 +757,21 @@ function poseSVG(key) { return FIG.svg(key); }
       Object.entries(store.customs).forEach(([id,r])=>{html+=makeItem(id,r);});
       list.innerHTML=html||`<p style='color:var(--muted);font-size:13px'>—</p>`;
       const wake=ROUTINES["wake-beginner"];
-      document.getElementById("heroPoses").innerHTML=wake.poses.slice(0,5).map(p=>`<div class="hero-th">${thumb(p)}</div>`).join("");
+      document.getElementById("heroPoses").innerHTML="";
+      const hv=wake.poses.find(p=>window.POSE_VIDEOS[p])||Object.keys(window.POSE_VIDEOS)[0];
+      document.getElementById("heroCard").style.backgroundImage=`linear-gradient(0deg,rgba(15,12,21,.96) 22%,rgba(15,12,21,.35) 62%,rgba(15,12,21,.1)),url(videos/${hv}.jpg)`;
+      // week dots
+      const he=lang==='he',names=he?['א','ב','ג','ד','ה','ו','ש']:['S','M','T','W','T','F','S'];
+      const now=new Date(),sun=new Date(now);sun.setDate(now.getDate()-now.getDay());
+      let wk="";for(let i=0;i<7;i++){const d=new Date(sun);d.setDate(sun.getDate()+i);const done=store.days.includes(d.toDateString()),isT=d.toDateString()===now.toDateString();
+        wk+=`<div class="wd ${done?'done':''} ${isT?'today':''}"><div class="dot">${done?'✓':''}</div><span>${names[i]}</span></div>`;}
+      document.getElementById("weekCard").innerHTML=`<div class="wk-h"><b>${he?'השבוע שלך':'Your week'}</b><span>🔥 ${store.streak}</span></div><div class="wk-r">${wk}</div>`;
+      // carousel
+      document.getElementById("secFor").textContent=he?'שגרות בשבילך':'Picked for you';
+      document.getElementById("carousel").innerHTML=Object.entries(ROUTINES).map(([id,r])=>{const vp=r.poses.find(p=>window.POSE_VIDEOS[p]);
+        const bg=vp?`<img src="videos/${vp}.jpg" alt="">`:thumb(r.poses[0]);
+        return `<div class="rcard" onclick="start('${id}')"><div class="rbg">${bg}</div><div class="rtx"><b>${routName(r)}</b><span>${r.duration} ${he?'דק׳':'min'} · ${t(r.difficulty)}</span></div></div>`;}).join("");
+      document.querySelectorAll("#carousel .rbg svg").forEach(v=>v.setAttribute("preserveAspectRatio","xMidYMid slice"));
     }
     function renderLibrary(){
       const q=(document.getElementById("q").value||"").toLowerCase();
@@ -752,13 +827,17 @@ function poseSVG(key) { return FIG.svg(key); }
     function finish(){
       clearInterval(timer);playing=false;FIG.stop();
       const today=new Date().toDateString();
+      if(!store.days.includes(today)){store.days.push(today);store.days=store.days.slice(-30);}
       if(store.lastDate!==today){store.streak=(store.lastDate?store.streak+1:1);store.lastDate=today;}
       store.sessions++;store.minutes+=current.duration||5;store.routines++;
       store.areas[current.area]=true;
       if(current.area==="full")["neck","shoulders","back","hips","hamstrings"].forEach(a=>store.areas[a]=true);
       save(store);
       document.getElementById("doneStreak").textContent=`🔥 ${store.streak} ${lang==='he'?'ימים ברצף':'day streak'}`;
-      document.getElementById("done").classList.add("show");
+document.getElementById("done").classList.add("show");
+      (function(){const c=document.getElementById("confetti");if(!c)return;c.innerHTML="";const cols=["#9a78ff","#ff7ad9","#ffd166","#7ae7ff","#fff"];
+        for(let i=0;i<46;i++){const e=document.createElement("i");e.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*0.6}s;animation-duration:${2+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)`;c.appendChild(e);}
+        setTimeout(()=>c.innerHTML="",4500);})();
       if(voice)speak(lang==='he'?"כל הכבוד. האימון הסתיים.":"Amazing work. Session complete.");
     }
     function closeDone(){document.getElementById("done").classList.remove("show");go("home");renderHome();}
