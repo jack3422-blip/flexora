@@ -1,6 +1,6 @@
 # FLEXORA
 
-Modern daily stretching & mobility web app — stronger competitor to Bend.
+Modern daily stretching & mobility app (Hebrew + English): routines, video guides, and pain-relief programs. Installable as a PWA, works offline.
 
 ## Features
 

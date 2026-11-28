@@ -2,8 +2,9 @@
 <html lang="en" dir="ltr" id="htmlRoot">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#07070b" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0c15" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>FLEXORA</title>
   <link rel="manifest" href="manifest.json" />
@@ -178,7 +179,9 @@
     .rtx { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
     .rtx b { font-size: 14px; line-height: 1.2; }
     .rtx span { font-size: 11px; color: rgba(255,255,255,.75); }
-    .areas { gap: 12px; }
+    .areas { gap: 10px; grid-template-columns: repeat(4,1fr); }
+    .area { padding: 14px 4px !important; }
+    .area .n { font-size: 11px !important; line-height: 1.2; }
     .area { border: none; border-radius: 22px; padding: 18px 8px; background: linear-gradient(160deg,rgba(143,109,245,.22),rgba(255,122,217,.1)); }
     .area .i { display: flex; justify-content: center; margin-bottom: 8px; }
     .area .n { font-size: 12px; font-weight: 700; }
@@ -220,6 +223,8 @@
         <div class="week" id="weekCard"></div>
         <div class="sec" id="secFor"></div>
         <div class="carousel" id="carousel"></div>
+        <div class="sec" id="secCare"></div>
+        <div class="carousel" id="careCarousel"></div>
         <div class="sec" id="secArea"></div>
         <div class="areas" id="areasGrid"></div>
         <div class="sec" id="secDiff"></div>
@@ -241,6 +246,7 @@
         <button class="icon-btn" onclick="go('home')">←</button>
       </div>
       <div class="content">
+        <div class="filters" style="margin-bottom:10px"><div class="chip on" id="modeR" onclick="setLibMode('routines')">שגרות · Routines</div><div class="chip" id="modeE" onclick="setLibMode('exercises')">תרגילים · Exercises</div></div>
         <div class="search"><span>🔍</span><input id="q" oninput="renderLibrary()" /></div>
         <div class="filters" id="libDiff">
           <div class="chip on" data-d="all" onclick="setLibDiff(this)" id="lchipAll"></div>
@@ -325,6 +331,12 @@
       </div>
     </div>
 
+    <div class="overlay" id="careModal">
+      <div class="big">🩺</div><h2 id="careTitle"></h2>
+      <p id="careText" style="color:var(--muted);max-width:320px;line-height:1.5;margin:10px 0 24px"></p>
+      <button class="btn btn-main" id="careOk" onclick="careGo(true)"></button>
+      <button class="btn" id="careNo" style="margin-top:10px;background:transparent;color:var(--muted)" onclick="careGo(false)"></button>
+    </div>
     <div class="overlay" id="done">
       <div class="confetti" id="confetti"></div>
       <div class="big">🎉</div>
@@ -341,6 +353,8 @@
     </nav>
   </div>
 
+  <script src="exercises.js"></script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
   <script>
 // ========== Realistic pose figures (articulated human, side view) ==========
 const FIG = (() => {
@@ -546,6 +560,7 @@ const FIG = (() => {
     raf = requestAnimationFrame(tick);
   }
   function svg(key, e = 0) {
+    if (!P[key] && window.fallbackPose) return window.fallbackPose(key);
     const id = 'g' + Math.random().toString(36).slice(2, 7);
     return `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img">` +
       `<defs><radialGradient id="${id}" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#f9f3fb"/><stop offset="1" stop-color="#e9ddef"/></radialGradient></defs>` +
@@ -583,7 +598,7 @@ function poseSVG(key) { return FIG.svg(key); }
         builderNote: 'Drag ☰ to reorder. Tap + to add. Save to library.', addPoses: 'Add poses', save: 'Save Custom Routine',
         how: 'How to do it', secLeft: 'seconds left', done: 'Done!', doneSub: 'You just invested in your mobility', back: 'Back home',
         reminders: 'Reminders: 08:00 & 20:00 (demo)', search: 'Search routines...', namePh: 'Routine name...',
-        areas: { neck:'Neck', shoulders:'Shoulders', back:'Back', hips:'Hips', hamstrings:'Hamstrings', full:'Full Body' },
+        areas: { neck:'Neck', shoulders:'Shoulders', back:'Back', hips:'Hips', hamstrings:'Hamstrings', full:'Full Body', hands:'Hands', legs:'Legs & Feet' },
         tip: a => `Tip: try a ${a} routine to balance your week`, balanced: 'Nice balance this week!',
         saved: 'Saved! Find it in Library.', need2: 'Add at least 2 poses'
       },
@@ -597,7 +612,7 @@ function poseSVG(key) { return FIG.svg(key); }
         builderNote: 'גרור ☰ לסידור מחדש. לחץ + להוספה. שמור לספרייה.', addPoses: 'הוסף תרגילים', save: 'שמור שגרה',
         how: 'איך לבצע', secLeft: 'שניות נותרו', done: 'סיימת!', doneSub: 'השקעת בגמישות שלך', back: 'חזרה הביתה',
         reminders: 'תזכורות: 08:00 ו-20:00 (הדגמה)', search: 'חפש שגרות...', namePh: 'שם השגרה...',
-        areas: { neck:'צוואר', shoulders:'כתפיים', back:'גב', hips:'ירכיים', hamstrings:'מסטרינגס', full:'כל הגוף' },
+        areas: { neck:'צוואר', shoulders:'כתפיים', back:'גב', hips:'ירכיים', hamstrings:'מסטרינגס', full:'כל הגוף', hands:'ידיים', legs:'רגליים וכף רגל' },
         tip: a => `טיפ: נסה שגרת ${a} לאיזון השבוע`, balanced: 'איזון יפה השבוע!',
         saved: 'נשמר! תמצא בספרייה.', need2: 'הוסף לפחות 2 תרגילים'
       }
@@ -650,7 +665,7 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById('navProg').textContent = t('prog');
       // areas
       const ag = document.getElementById('areasGrid');
-      const areas = ['neck','shoulders','back','hips','hamstrings','full'];
+      const areas = ['neck','shoulders','back','hips','hamstrings','hands','legs','full'];
       const sv = p => `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#d9c7ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
       const icons = {
         neck: sv('<circle cx="12" cy="6" r="3.2"/><path d="M10.6 9.4v2.6M13.4 9.4v2.6M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>'),
@@ -658,6 +673,8 @@ function poseSVG(key) { return FIG.svg(key); }
         back: sv('<path d="M12 3v18M8.5 6h7M9 10h6M8.5 14h7M9 18h6"/>'),
         hips: sv('<path d="M3.5 8.5c3.2-2.2 5.800-2.200 8.500 0 2.700-2.200 5.300-2.200 8.500 0V12c0 4-3.200 6.800-8.500 9-5.300-2.200-8.500-5-8.500-9z"/>'),
         hamstrings: sv('<path d="M9 3h5c1.200 5.500.2 9.500-1 12.500L14.500 21H9.500M9 3c0 5.500 1 9 2.500 12L10 21"/>'),
+        hands: sv('<path d="M8 21v-8.500L6.500 10a1.300 1.300 0 012.200-1.300L10 11V4.500a1.300 1.300 0 012.600 0V10.500V3.800a1.300 1.300 0 012.600 0V10.500V5a1.300 1.300 0 012.600 0V15c0 3.500-2 6-5.500 6z"/>'),
+        legs: sv('<path d="M7 3h6l.5 9-1 4.500 3 1.500c1.500.8 2 2.500.8 3.500H6c-1 0-1.500-1-1-2l2.500-2.500z"/>'),
         full: sv('<circle cx="12" cy="4.5" r="2.300"/><path d="M12 8v7M12 11l-4.500 3M12 11l4.500 3M12 15l-3 6M12 15l3 6"/>')
       };
       ag.innerHTML = areas.map(a => `<div class="area" onclick="filterArea('${a}')"><div class="i">${icons[a]}</div><div class="n">${t('areas')[a]}</div></div>`).join('');
@@ -724,6 +741,32 @@ function poseSVG(key) { return FIG.svg(key); }
       "full-advanced":{name:{en:"Expert Mobility",he:"גמישות מומחים"},area:"full",difficulty:"advanced",duration:15,poses:["downdog","pigeon","frog","cobra","runner","seated-fold","supine-twist","legs-wall","savasana"]}
     };
 
+    Object.assign(POSES, window.EXTRA_POSES||{}); Object.assign(ROUTINES, window.EXTRA_ROUTINES||{});
+    window.AREA_ICON={
+      neck:'<circle cx="12" cy="6" r="3.2"/><path d="M10.6 9.4v2.6M13.4 9.4v2.6M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>',
+      shoulders:'<circle cx="12" cy="5.5" r="3"/><path d="M3 20l2.2-7c.4-1.3 1.6-2.2 3-2.2h7.6c1.4 0 2.6.9 3 2.2L21 20"/>',
+      back:'<path d="M12 3v18M8.5 6h7M9 10h6M8.5 14h7M9 18h6"/>',
+      hips:'<path d="M3.5 8.5c3.2-2.2 5.8-2.2 8.5 0 2.7-2.2 5.3-2.2 8.5 0V12c0 4-3.2 6.8-8.5 9-5.3-2.2-8.5-5-8.5-9z"/>',
+      hamstrings:'<path d="M9 3h5c1.2 5.5.2 9.5-1 12.5L14.5 21h-5M9 3c0 5.5 1 9 2.500 12L10 21"/>',
+      hands:'<path d="M8 21v-8.5L6.500 10a1.300 1.300 0 012.200-1.300L10 11V4.500a1.300 1.300 0 012.600 0V10.500V3.800a1.300 1.300 0 012.600 0V10.500V5a1.300 1.300 0 012.600 0V15c0 3.500-2 6-5.500 6z"/>',
+      legs:'<path d="M7 3h6l.5 9-1 4.500 3 1.500c1.500.8 2 2.500.8 3.500H6c-1 0-1.500-1-1-2l2.500-2.500z"/>',
+      full:'<circle cx="12" cy="4.500" r="2.300"/><path d="M12 8v7M12 11l-4.500 3M12 11l4.500 3M12 15l-3 6M12 15l3 6"/>'};
+    window.fallbackPose=function(key){
+      const p=(window.POSES_REF||{})[key], a=(p&&p.area)||'full';
+      const gid='fb'+Math.random().toString(36).slice(2,7);
+      return `<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a63"/><stop offset="1" stop-color="#6b3f8f"/></linearGradient></defs><rect width="240" height="180" fill="url(#${gid})"/><circle cx="120" cy="82" r="46" fill="rgba(255,255,255,.1)"/><g transform="translate(90 52) scale(2.5)" fill="none" stroke="#f1e8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${window.AREA_ICON[a]||window.AREA_ICON.full}</g></svg>`;
+    };
+    window.POSES_REF=POSES;
+    function startPose(id){const p=POSES[id];if(!p)return;current={name:p.name,area:p.area,difficulty:"beginner",duration:Math.ceil(p.time/60),poses:[id]};idx=0;go("player");loadPose();setTimeout(()=>{if(!playing)toggle();},500);}
+    function showCare(id,cb){const r=ROUTINES[id];if(!r||!r.care){cb();return;}
+      const m=document.getElementById("careModal");document.getElementById("careTitle").textContent=routName(r);
+      document.getElementById("careText").textContent=(r.note&&(r.note[lang]||r.note.en))||"";
+      document.getElementById("careOk").textContent=lang==='he'?'הבנתי, מתחילים':'I understand, start';
+      document.getElementById("careNo").textContent=lang==='he'?'ביטול':'Cancel';
+      m.classList.add("show");window._careCb=cb;}
+    function careGo(ok){document.getElementById("careModal").classList.remove("show");const cb=window._careCb;window._careCb=null;if(ok&&cb)cb();}
+    let libMode="routines";
+    function setLibMode(m){libMode=m;document.getElementById("modeR").classList.toggle("on",m==="routines");document.getElementById("modeE").classList.toggle("on",m==="exercises");document.getElementById("libDiff").style.display=m==="exercises"?"none":"";renderLibrary();}
     let current=null,idx=0,left=0,playing=false,timer=null,voice=true;
     let activeDiff="all",libDiff="all",areaFilter=null,customPoses=[];
     function load(){try{const s=JSON.parse(localStorage.getItem("flexora")||"{}");return{streak:s.streak||0,sessions:s.sessions||0,minutes:s.minutes||0,routines:s.routines||0,lastDate:s.lastDate||null,areas:s.areas||{},customs:s.customs||{},days:s.days||[]};}catch{return{streak:12,sessions:0,minutes:0,routines:0,lastDate:null,areas:{},customs:{}}};}
@@ -753,7 +796,7 @@ function poseSVG(key) { return FIG.svg(key); }
     }
     function renderHome(){
       const list=document.getElementById("homeList");let html="";
-      Object.entries(ROUTINES).forEach(([id,r])=>{if(activeDiff!=="all"&&r.difficulty!==activeDiff)return;html+=makeItem(id,r);});
+      Object.entries(ROUTINES).forEach(([id,r])=>{if(r.care)return;if(activeDiff!=="all"&&r.difficulty!==activeDiff)return;html+=makeItem(id,r);});
       Object.entries(store.customs).forEach(([id,r])=>{html+=makeItem(id,r);});
       list.innerHTML=html||`<p style='color:var(--muted);font-size:13px'>—</p>`;
       const wake=ROUTINES["wake-beginner"];
@@ -768,14 +811,21 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById("weekCard").innerHTML=`<div class="wk-h"><b>${he?'השבוע שלך':'Your week'}</b><span>🔥 ${store.streak}</span></div><div class="wk-r">${wk}</div>`;
       // carousel
       document.getElementById("secFor").textContent=he?'שגרות בשבילך':'Picked for you';
-      document.getElementById("carousel").innerHTML=Object.entries(ROUTINES).map(([id,r])=>{const vp=r.poses.find(p=>window.POSE_VIDEOS[p]);
+      document.getElementById("carousel").innerHTML=Object.entries(ROUTINES).filter(([id,r])=>!r.care&&r.difficulty==="beginner").map(([id,r])=>{const vp=r.poses.find(p=>window.POSE_VIDEOS[p]);
         const bg=vp?`<img src="videos/${vp}.jpg" alt="">`:thumb(r.poses[0]);
         return `<div class="rcard" onclick="start('${id}')"><div class="rbg">${bg}</div><div class="rtx"><b>${routName(r)}</b><span>${r.duration} ${he?'דק׳':'min'} · ${t(r.difficulty)}</span></div></div>`;}).join("");
-      document.querySelectorAll("#carousel .rbg svg").forEach(v=>v.setAttribute("preserveAspectRatio","xMidYMid slice"));
+      document.getElementById("secCare").textContent=he?'כאבים וטיפול':'Pain relief';
+      document.getElementById("careCarousel").innerHTML=Object.entries(ROUTINES).filter(([id,r])=>r.care).map(([id,r])=>`<div class="rcard care" onclick="start('${id}')"><div class="rbg">${thumb(r.poses[0])}</div><div class="rtx"><b>${routName(r)}</b><span>${r.duration} ${he?'דק׳':'min'}</span></div></div>`).join("");
+      document.querySelectorAll("#carousel .rbg svg, #careCarousel .rbg svg").forEach(v=>v.setAttribute("preserveAspectRatio","xMidYMid slice"));
     }
     function renderLibrary(){
       const q=(document.getElementById("q").value||"").toLowerCase();
       const list=document.getElementById("libList");let html="";
+      if(libMode==="exercises"){
+        const ex=Object.entries(POSES).filter(([id,p])=>(!areaFilter||p.area===areaFilter)&&(!q||poseName(p).toLowerCase().includes(q)||id.includes(q)));
+        list.innerHTML=ex.map(([id,p])=>`<div class="item" onclick="startPose('${id}')"><div class="ico" style="background:rgba(143,109,245,.15)">${thumb(id)}</div><div class="info"><h3>${poseName(p)}</h3><p>${poseSide(p)} · ${t('areas')[p.area]||p.area}</p></div><span class="time">${p.time}${lang==='he'?' שנ׳':'s'}</span></div>`).join("")||`<p style='color:var(--muted)'>—</p>`;
+        return;
+      }
       const all={...ROUTINES,...store.customs};
       Object.entries(all).forEach(([id,r])=>{
         if(libDiff!=="all"&&r.difficulty!==libDiff)return;
@@ -804,9 +854,10 @@ function poseSVG(key) { return FIG.svg(key); }
     }
 
     function start(id){
-      current=ROUTINES[id]||store.customs[id]; if(!current)return;
-      idx=0; go("player"); loadPose();
-      setTimeout(()=>{if(!playing)toggle();},500);
+      const go2=()=>{current=ROUTINES[id]||store.customs[id]; if(!current)return;
+        idx=0; go("player"); loadPose();
+        setTimeout(()=>{if(!playing)toggle();},500);};
+      showCare(id,go2);
     }
     function loadPose(){
       const pid=current.poses[idx];
