@@ -197,6 +197,10 @@
     .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
     .confetti i { position: absolute; top: -14px; width: 9px; height: 15px; border-radius: 2px; animation: cf 3s linear forwards; }
     @keyframes cf { to { top: 108%; transform: translateX(40px) rotate(720deg); opacity: .9; } }
+
+    .native .topbar { padding-top: max(env(safe-area-inset-top, 0px), 38px); }
+    .native .p-top { padding-top: max(env(safe-area-inset-top, 0px), 38px); }
+    .native .nav { bottom: max(env(safe-area-inset-bottom, 0px), 14px); }
   </style>
 </head>
 <body>
@@ -353,7 +357,9 @@
     </nav>
   </div>
 
+  <script>if(window.Capacitor)document.documentElement.classList.add("native");</script>
   <script src="exercises.js"></script>
+  <script src="figures.js"></script>
   <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
   <script>
 // ========== Realistic pose figures (articulated human, side view) ==========
@@ -482,6 +488,11 @@ const FIG = (() => {
     'both-knees': { N: { t: -12, s: 8, u: -8, a: 6 }, F: { t: -12, s: 8, u: -8, a: 6 } }
   };
 
+  Object.entries(window.FIG_EXTRA || {}).forEach(([k, v]) => {
+    const base = v.alias ? P[v.alias] : {};
+    P[k] = { ...base, ...v.p };
+    MOT[k] = v.mot || (v.alias && MOT[v.alias]) || DEF;
+  });
   function geom(key, e) {
     const p = P[key] || P.breath, m = MOT[key] || DEF;
     const d = (v, dv) => v + (dv || 0) * e;
@@ -515,11 +526,14 @@ const FIG = (() => {
     if (p.prop === 'wall') prop = `<rect x="${f1(Y.x1 + 1)}" y="${f1(Y.y0 - 60)}" width="40" height="${f1(Y.h + 62)}" fill="#e2d4e6"/><rect x="${f1(Y.x1 + 1)}" y="${f1(Y.y0 - 60)}" width="2.2" height="${f1(Y.h + 62)}" fill="#c9b6ce"/>`;
     if (p.prop === 'door') prop = `<rect x="${f1(Y.x1 + 6)}" y="${f1(Y.y0 - 40)}" width="7" height="${f1(Y.h + 42)}" fill="#d9c9de"/><rect x="${f1(Y.x1 + 13)}" y="${f1(Y.y0 - 40)}" width="40" height="${f1(Y.h + 42)}" fill="#efe6f2"/>`;
     if (p.prop === 'chair') prop = `<rect x="-16" y="9" width="52" height="5" rx="2" fill="#8b7a94"/><rect x="-12" y="14" width="4" height="${f1(Y.y1 - 14)}" fill="#75647e"/><rect x="28" y="14" width="4" height="${f1(Y.y1 - 14)}" fill="#75647e"/>`;
+    if (p.prop === 'wallL') prop = `<rect x="${f1(Y.x0 - 42)}" y="${f1(Y.y0 - 60)}" width="40" height="${f1(Y.h + 62)}" fill="#e2d4e6"/><rect x="${f1(Y.x0 - 2.2)}" y="${f1(Y.y0 - 60)}" width="2.2" height="${f1(Y.h + 62)}" fill="#c9b6ce"/>`;
     const JN = { hip: g.hip, sh: g.sh, ...g.nj }, JF = { hip: g.hip, sh: g.sh, ...g.fj };
-    return prop + arm(JF, true) + leg(JF, true) +
+    let dy = 0;
+    if (p.pin) { const low = q => Math.max(q.nj.ank[1], q.nj.toe[1], q.fj.ank[1], q.fj.toe[1]); dy = low(geom(key, 0)) - low(g); }
+    return `<g transform="translate(0 ${f1(dy)})">` + prop + arm(JF, true) + leg(JF, true) +
       capsule(g.hip, g.mid, 10, 8, C.cloth, C.edge) + capsule(g.mid, g.sh, 8, 9.4, C.cloth, C.edge) +
       capsule(g.sh, g.headC, 3.8, 3.6, C.skin) + head({ head: g.headC }, g.hr) +
-      leg(JN, false) + arm(JN, false);
+      leg(JN, false) + arm(JN, false) + '</g>';
   }
   function wrap(key, inner) {
     const Y = layout(key);
