@@ -359,6 +359,8 @@
 
   <script>if(window.Capacitor)document.documentElement.classList.add("native");</script>
   <script src="exercises.js"></script>
+  <script src="bank.js"></script>
+  <script src="bank-loader.js"></script>
   <script src="figures.js"></script>
   <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
   <script>
@@ -493,6 +495,7 @@ const FIG = (() => {
     P[k] = { ...base, ...v.p };
     MOT[k] = v.mot || (v.alias && MOT[v.alias]) || DEF;
   });
+  Object.entries(window.FIG_ALIAS || {}).forEach(([k, base]) => { if (!P[k] && P[base]) { P[k] = P[base]; MOT[k] = MOT[base] || DEF; } });
   function geom(key, e) {
     const p = P[key] || P.breath, m = MOT[key] || DEF;
     const d = (v, dv) => v + (dv || 0) * e;
@@ -810,7 +813,7 @@ function poseSVG(key) { return FIG.svg(key); }
     }
     function renderHome(){
       const list=document.getElementById("homeList");let html="";
-      Object.entries(ROUTINES).forEach(([id,r])=>{if(r.care)return;if(activeDiff!=="all"&&r.difficulty!==activeDiff)return;html+=makeItem(id,r);});
+      Object.entries(ROUTINES).forEach(([id,r])=>{if(r.care||r.auto)return;if(activeDiff!=="all"&&r.difficulty!==activeDiff)return;html+=makeItem(id,r);});
       Object.entries(store.customs).forEach(([id,r])=>{html+=makeItem(id,r);});
       list.innerHTML=html||`<p style='color:var(--muted);font-size:13px'>—</p>`;
       const wake=ROUTINES["wake-beginner"];
@@ -825,7 +828,7 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById("weekCard").innerHTML=`<div class="wk-h"><b>${he?'השבוע שלך':'Your week'}</b><span>🔥 ${store.streak}</span></div><div class="wk-r">${wk}</div>`;
       // carousel
       document.getElementById("secFor").textContent=he?'שגרות בשבילך':'Picked for you';
-      document.getElementById("carousel").innerHTML=Object.entries(ROUTINES).filter(([id,r])=>!r.care&&r.difficulty==="beginner").map(([id,r])=>{const vp=r.poses.find(p=>window.POSE_VIDEOS[p]);
+      document.getElementById("carousel").innerHTML=Object.entries(ROUTINES).filter(([id,r])=>!r.care&&!r.auto&&r.difficulty==="beginner").map(([id,r])=>{const vp=r.poses.find(p=>window.POSE_VIDEOS[p]);
         const bg=vp?`<img src="videos/${vp}.jpg" alt="">`:thumb(r.poses[0]);
         return `<div class="rcard" onclick="start('${id}')"><div class="rbg">${bg}</div><div class="rtx"><b>${routName(r)}</b><span>${r.duration} ${he?'דק׳':'min'} · ${t(r.difficulty)}</span></div></div>`;}).join("");
       document.getElementById("secCare").textContent=he?'כאבים וטיפול':'Pain relief';
