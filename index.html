@@ -780,8 +780,19 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById("careText").textContent=(r.note&&(r.note[lang]||r.note.en))||"";
       document.getElementById("careOk").textContent=lang==='he'?'הבנתי, מתחילים':'I understand, start';
       document.getElementById("careNo").textContent=lang==='he'?'ביטול':'Cancel';
-      m.classList.add("show");window._careCb=cb;}
+      m.classList.add("show");history.pushState({o:1},"");window._careCb=cb;}
     function careGo(ok){document.getElementById("careModal").classList.remove("show");const cb=window._careCb;window._careCb=null;if(ok&&cb)cb();}
+
+    history.replaceState({s:"home"},"");
+    window.addEventListener("popstate",e=>{
+      const ov=document.querySelectorAll(".overlay.show");
+      if(ov.length){ov.forEach(o=>o.classList.remove("show"));window._careCb=null;return;}
+      const st=e.state||{s:"home"};
+      if(!st.s)return;
+      const cur=document.querySelector(".screen.on");
+      if(cur&&cur.id==="player"){clearInterval(timer);playing=false;FIG.stop();}
+      go(st.s,true);
+    });
     let libMode="routines";
     function setLibMode(m){libMode=m;document.getElementById("modeR").classList.toggle("on",m==="routines");document.getElementById("modeE").classList.toggle("on",m==="exercises");document.getElementById("libDiff").style.display=m==="exercises"?"none":"";renderLibrary();}
     let current=null,idx=0,left=0,playing=false,timer=null,voice=true;
@@ -791,7 +802,7 @@ function poseSVG(key) { return FIG.svg(key); }
     let store=load();
     (function(){const today=new Date().toDateString();if(store.lastDate&&store.lastDate!==today){const y=new Date();y.setDate(y.getDate()-1);if(store.lastDate!==y.toDateString())store.streak=0;}})();
 
-    function go(name){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(name).classList.add("on");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===name));document.getElementById("nav").style.display=(name==="player"||name==="builder")?"none":"flex";if(name==="library")renderLibrary();if(name==="progress")renderProgress();if(name==="builder")renderBuilder();if(name==="home")renderHome();}
+    function go(name,fromPop){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(name).classList.add("on");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===name));document.getElementById("nav").style.display=(name==="player"||name==="builder")?"none":"flex";if(name==="library")renderLibrary();if(name==="progress")renderProgress();if(name==="builder")renderBuilder();if(name==="home")renderHome();if(!fromPop&&(history.state||{}).s!==name)history.pushState({s:name},"");}
     function setDiff(el){document.querySelectorAll("#diffFilters .chip").forEach(c=>c.classList.remove("on"));el.classList.add("on");activeDiff=el.dataset.d;renderHome();}
     function setLibDiff(el){document.querySelectorAll("#libDiff .chip").forEach(c=>c.classList.remove("on"));el.classList.add("on");libDiff=el.dataset.d;renderLibrary();}
     function filterArea(a){areaFilter=a;activeDiff="all";document.querySelectorAll("#diffFilters .chip").forEach(c=>c.classList.toggle("on",c.dataset.d==="all"));go("library");renderLibrary();}
@@ -902,7 +913,7 @@ function poseSVG(key) { return FIG.svg(key); }
       if(current.area==="full")["neck","shoulders","back","hips","hamstrings"].forEach(a=>store.areas[a]=true);
       save(store);
       document.getElementById("doneStreak").textContent=`🔥 ${store.streak} ${lang==='he'?'ימים ברצף':'day streak'}`;
-document.getElementById("done").classList.add("show");
+document.getElementById("done").classList.add("show");history.pushState({o:1},"");
       (function(){const c=document.getElementById("confetti");if(!c)return;c.innerHTML="";const cols=["#9a78ff","#ff7ad9","#ffd166","#7ae7ff","#fff"];
         for(let i=0;i<46;i++){const e=document.createElement("i");e.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*0.6}s;animation-duration:${2+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)`;c.appendChild(e);}
         setTimeout(()=>c.innerHTML="",4500);})();
