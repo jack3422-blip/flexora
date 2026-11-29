@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0c15" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>PREVIEW calf-wall - FLEXORA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0c15; --card: rgba(255,255,255,0.045); --card2: rgba(255,255,255,0.07);
+      --border: rgba(255,255,255,0.09); --text: #f2f2f7; --muted: #9a9ab2;
+      --accent: #8f6df5; --teal: #e4d4ff; --coral: #ff6b6b; --orange: #ff9f43;
+      --safe: env(safe-area-inset-bottom, 16px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; }
+    html[dir="rtl"] body { font-family: 'Heebo', 'Inter', system-ui, sans-serif; }
+    .glow { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse 90% 45% at 50% -15%, rgba(143,109,245,.22), transparent),
+                  radial-gradient(ellipse 50% 35% at 100% 60%, rgba(228,212,255,.08), transparent); }
+    #app { position: relative; z-index: 1; max-width: 430px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+    .screen { display: none; flex: 1; flex-direction: column; overflow: hidden; animation: in .3s ease; }
+    .screen.on { display: flex; }
+    @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .topbar { padding: 14px 20px 6px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-family: 'Outfit'; font-weight: 800; font-size: 26px; letter-spacing: -.5px;
+      background: linear-gradient(135deg,#fff,#c4b5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    html[dir="rtl"] .brand { font-family: 'Heebo'; letter-spacing: 0; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--card); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 16px; cursor: pointer; font-weight: 700; }
+    .content { flex: 1; overflow-y: auto; padding: 8px 20px calc(90px + var(--safe)); scrollbar-width: none; }
+    .content::-webkit-scrollbar { display: none; }
+    .hero { background: linear-gradient(150deg,#241a3d,#15101f); border: 1px solid rgba(143,109,245,.3);
+      border-radius: 24px; padding: 22px; margin-bottom: 22px; box-shadow: 0 16px 40px -10px rgba(143,109,245,.3); }
+    .badge { display: inline-flex; gap: 6px; align-items: center; background: rgba(228,212,255,.15); color: var(--teal);
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 20px; margin-bottom: 10px; }
+    .hero h2 { font-family: 'Outfit'; font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+    html[dir="rtl"] .hero h2 { font-family: 'Heebo'; }
+    .hero p { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .pose-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .hero-th { width: 56px; height: 44px; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.08); }
+    .hero-th svg, .hero-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pose-pill { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.08); display: grid; place-items: center; font-size: 15px; }
+    .btn { width: 100%; padding: 15px; border: none; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform .15s; }
+    .btn:active { transform: scale(.97); }
+    .btn-main { background: linear-gradient(135deg, #9a78ff, #7a56e8); color: #fff; box-shadow: 0 8px 24px rgba(143,109,245,.4); }
+    .sec { font-size: 12px; font-weight: 700; letter-spacing: .6px; color: var(--muted); text-transform: uppercase; margin: 18px 0 12px;
+      display: flex; justify-content: space-between; align-items: center; }
+    html[dir="rtl"] .sec { letter-spacing: 0; text-transform: none; }
+    .sec a { color: var(--teal); text-decoration: none; font-size: 12px; }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .chip { flex-shrink: 0; padding: 8px 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .chip.on { background: rgba(143,109,245,.2); border-color: var(--accent); color: #fff; }
+    .areas { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px; }
+    .area { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 8px; text-align: center; cursor: pointer; }
+    .area:active { background: var(--card2); }
+    .area .i { font-size: 26px; margin-bottom: 6px; }
+    .area .n { font-size: 11px; font-weight: 600; }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; cursor: pointer; }
+    .item:active { background: var(--card2); }
+    .item .ico { width: 72px; height: 54px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; overflow: hidden; }
+    .item .ico svg, .item .ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .item .info { flex: 1; min-width: 0; }
+    .item h3 { font-size: 14px; font-weight: 600; }
+    .item p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .diff { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
+    .diff.beginner { background: rgba(228,212,255,.15); color: var(--teal); }
+    .diff.intermediate { background: rgba(255,159,67,.15); color: var(--orange); }
+    .diff.advanced { background: rgba(255,107,107,.15); color: var(--coral); }
+    .time { font-size: 11px; font-weight: 600; color: var(--teal); background: rgba(228,212,255,.1); padding: 4px 8px; border-radius: 8px; }
+    .nav { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(15,12,21,.92); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 calc(8px + var(--safe)); z-index: 40; }
+    .nav button { background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 500;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 14px; cursor: pointer; }
+    .nav button.on { color: var(--teal); }
+    .nav button span { font-size: 20px; }
+    .player { flex: 1; display: flex; flex-direction: column; position: relative; min-height: 0; }
+    .p-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+    .p-top .icon-btn { background: rgba(15,12,21,.55); backdrop-filter: blur(8px); border-color: rgba(255,255,255,.18); }
+    .p-bar { flex: 1; height: 4px; background: rgba(15,12,21,.25); border-radius: 4px; overflow: hidden; }
+    .p-fill { height: 100%; background: #fff; transition: width .3s; }
+    .p-media { position: relative; flex: 1 1 auto; min-height: 0; background: #e9ddef; border-radius: 0 0 32px 32px; overflow: hidden; }
+    .p-media .pose-visual { position: absolute; inset: 0; }
+    .timer-pill { position: absolute; left: 50%; top: 66px; transform: translateX(-50%); z-index: 4; display: flex; align-items: baseline; gap: 8px;
+      background: rgba(15,12,21,.62); backdrop-filter: blur(10px); border-radius: 30px; padding: 8px 20px; color: #fff; }
+    .timer-pill .timer { font-size: 30px; -webkit-text-fill-color: #fff; background: none; color: #fff; }
+    .timer-pill #pTimerLabel { font-size: 12px; color: rgba(255,255,255,.75); }
+    .p-panel { padding: 16px 20px calc(16px + var(--safe)); text-align: center; flex-shrink: 0; }
+    .pose-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .pose-visual { width: 100%; height: 100%; background: #e9ddef; display: grid; place-items: center; overflow: hidden; }
+    .pose-visual svg { width: 100%; height: 100%; display: block; }
+    .pose-visual::after { display: none; }
+    .pose-visual video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pose-title { font-family: 'Outfit'; font-size: 26px; font-weight: 700; }
+    html[dir="rtl"] .pose-title { font-family: 'Heebo'; }
+    .pose-meta { color: var(--teal); font-size: 13px; font-weight: 600; margin: 4px 0 12px; }
+    .timer { font-family: 'Outfit'; font-size: 52px; font-weight: 800; letter-spacing: -1px;
+      background: linear-gradient(135deg,#fff,var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .steps { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin: 10px 0 14px; text-align: start;
+      font-size: 13px; color: var(--muted); max-height: 92px; overflow-y: auto; }
+    .steps strong { color: var(--text); }
+    .steps ol { padding-inline-start: 18px; margin-top: 6px; }
+    .steps li { margin-bottom: 4px; }
+    .controls { display: flex; justify-content: center; align-items: center; gap: 18px; }
+    .cbtn { width: 52px; height: 52px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: grid; place-items: center; font-size: 20px; cursor: pointer; }
+    .cbtn.play { width: 68px; height: 68px; font-size: 26px; background: linear-gradient(135deg,#9a78ff,#7a56e8); border: none; box-shadow: 0 8px 28px rgba(143,109,245,.45); }
+    .overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15,12,21,.96); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 32px; text-align: center; }
+    .overlay.show { display: flex; animation: in .35s; }
+    .overlay .big { font-size: 72px; margin-bottom: 12px; }
+    .overlay h2 { font-family: 'Outfit'; font-size: 28px; margin-bottom: 6px; }
+    html[dir="rtl"] .overlay h2 { font-family: 'Heebo'; }
+    .streak-pill { display: inline-flex; gap: 8px; align-items: center; background: rgba(255,159,67,.15); color: var(--orange); padding: 10px 18px; border-radius: 30px; font-weight: 700; margin: 18px 0 28px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+    .stat .v { font-family: 'Outfit'; font-size: 26px; font-weight: 800; background: linear-gradient(135deg,var(--teal),var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .flexo { background: linear-gradient(150deg,#241a3d,#15101f); border: 1px solid rgba(143,109,245,.25); border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 20px; }
+    .ring { width: 120px; height: 120px; margin: 0 auto 12px; position: relative; }
+    .ring svg { transform: rotate(-90deg); }
+    .ring .val { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Outfit'; font-size: 30px; font-weight: 800; }
+    .radar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+    .rchip { padding: 7px 12px; border-radius: 16px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.06); border: 1px solid var(--border); }
+    .rchip.ok { background: rgba(228,212,255,.12); border-color: var(--teal); color: var(--teal); }
+    .rchip.miss { background: rgba(255,107,107,.1); border-color: var(--coral); color: var(--coral); }
+    .builder-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; min-height: 40px; }
+    .b-item { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: grab; transition: opacity .2s, transform .15s; }
+    .b-item.dragging { opacity: 0.45; transform: scale(0.98); }
+    .b-item .handle { color: var(--muted); font-size: 18px; cursor: grab; padding: 0 4px; }
+    .b-item .name { flex: 1; font-size: 13px; font-weight: 600; }
+    .b-item .sec { color: var(--muted); font-size: 12px; margin: 0; }
+    .b-item button { background: none; border: none; color: var(--coral); font-size: 16px; cursor: pointer; padding: 4px; }
+    .drop-target { border: 2px dashed var(--accent) !important; background: rgba(143,109,245,.1) !important; }
+    .search { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; }
+    .search input { flex: 1; background: none; border: none; outline: none; color: var(--text); font-size: 14px; }
+    .search input::placeholder { color: var(--muted); }
+    .note { background: rgba(143,109,245,.12); border: 1px solid rgba(143,109,245,.25); border-radius: 12px; padding: 12px; font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+    .lang-toggle { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); cursor: pointer; color: var(--text); }
+
+    /* ===== Young look ===== */
+    :root { --pink: #ff7ad9; }
+    body { background: radial-gradient(120% 60% at 50% -10%, #2a1d4a 0%, #0f0c15 55%) fixed; }
+    .glow { display: none; }
+    .brand { font-size: 28px; background: linear-gradient(135deg,#d9c7ff,var(--pink)); -webkit-background-clip: text; }
+    .btn-main, .cbtn.play { background: linear-gradient(135deg,#9a78ff,var(--pink)) !important; box-shadow: 0 10px 28px rgba(255,122,217,.32) !important; }
+    .btn { border-radius: 18px; padding: 16px; }
+    .hero { position: relative; min-height: 290px; display: flex; flex-direction: column; justify-content: flex-end; border: none; border-radius: 30px;
+      background-size: cover; background-position: center 18%; box-shadow: 0 20px 44px -12px rgba(143,109,245,.55); overflow: hidden; padding: 24px; }
+    .hero h2 { font-size: 32px; font-weight: 800; line-height: 1.05; margin-bottom: 6px; }
+    .hero p { color: rgba(255,255,255,.78); }
+    .hero .badge { align-self: flex-start; background: rgba(255,255,255,.18); backdrop-filter: blur(8px); color: #fff; }
+    .pose-row { display: none; }
+    .week { background: var(--card); border-radius: 24px; padding: 16px 18px; margin-bottom: 8px; }
+    .wk-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 15px; }
+    .wk-h span { background: linear-gradient(135deg,rgba(255,159,67,.25),rgba(255,122,217,.2)); color: #ffd9a8; padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+    .wk-r { display: flex; justify-content: space-between; }
+    .wd { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .wd .dot { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.06); display: grid; place-items: center; font-size: 14px; color: #fff; }
+    .wd.done .dot { background: linear-gradient(135deg,#9a78ff,var(--pink)); }
+    .wd.today .dot { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #9a78ff; }
+    .wd.today { color: #fff; }
+    .sec { font-size: 19px; font-weight: 800; letter-spacing: -.2px; color: var(--text); text-transform: none; margin: 26px 0 14px; font-family: 'Outfit'; }
+    html[dir="rtl"] .sec { font-family: 'Heebo'; }
+    .sec a { font-size: 13px; font-weight: 600; color: #d9c7ff; }
+    .carousel { display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding: 0 20px; }
+    .carousel::-webkit-scrollbar { display: none; }
+    .rcard { position: relative; flex: 0 0 148px; height: 196px; border-radius: 24px; overflow: hidden; scroll-snap-align: start; cursor: pointer; background: #2a2038; }
+    .rcard:active { transform: scale(.97); }
+    .rbg, .rbg img, .rbg svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rcard::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,rgba(15,12,21,.92) 6%,transparent 58%); }
+    .rtx { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
+    .rtx b { font-size: 14px; line-height: 1.2; }
+    .rtx span { font-size: 11px; color: rgba(255,255,255,.75); }
+    .areas { gap: 10px; grid-template-columns: repeat(4,1fr); }
+    .area { padding: 14px 4px !important; }
+    .area .n { font-size: 11px !important; line-height: 1.2; }
+    .area { border: none; border-radius: 22px; padding: 18px 8px; background: linear-gradient(160deg,rgba(143,109,245,.22),rgba(255,122,217,.1)); }
+    .area .i { display: flex; justify-content: center; margin-bottom: 8px; }
+    .area .n { font-size: 12px; font-weight: 700; }
+    .item { border: none; border-radius: 22px; background: var(--card); padding: 12px 14px; }
+    .item h3 { font-size: 15px; font-weight: 700; }
+    .chip { border: none; background: var(--card2); border-radius: 22px; padding: 9px 16px; }
+    .chip.on { background: linear-gradient(135deg,#9a78ff,var(--pink)); color: #fff; }
+    .nav { left: 14px; right: 14px; bottom: calc(10px + var(--safe)); border: none; border-radius: 28px; padding: 8px 10px;
+      background: rgba(34,26,52,.88); backdrop-filter: blur(18px); box-shadow: 0 12px 34px rgba(0,0,0,.45); }
+    .nav button { border-radius: 20px; padding: 8px 20px; font-weight: 700; color: var(--muted); }
+    .nav button.on { color: #fff; background: linear-gradient(135deg,rgba(154,120,255,.45),rgba(255,122,217,.3)); }
+    .nav button span { font-size: 11px; display: flex; }
+    .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .confetti i { position: absolute; top: -14px; width: 9px; height: 15px; border-radius: 2px; animation: cf 3s linear forwards; }
+    @keyframes cf { to { top: 108%; transform: translateX(40px) rotate(720deg); opacity: .9; } }
+
+    .native .topbar { padding-top: max(env(safe-area-inset-top, 0px), 38px); }
+    .native .p-top { padding-top: max(env(safe-area-inset-top, 0px), 38px); }
+    .native .nav { bottom: max(env(safe-area-inset-bottom, 0px), 14px); }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div id="app">
+    <!-- HOME -->
+    <div id="home" class="screen on">
+      <div class="topbar">
+        <div class="brand">FLEXORA</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="lang-toggle" id="langBtn" onclick="toggleLang()">עב</button>
+          <button class="icon-btn" onclick="go('progress')">🔥</button>
+          <button class="icon-btn" onclick="alert(t('reminders'))">🔔</button>
+        </div>
+      </div>
+      <div class="content">
+        <div class="hero" id="heroCard">
+          <div class="badge" id="heroBadge"></div>
+          <h2 id="heroTitle"></h2>
+          <p id="heroSub"></p>
+          <div class="pose-row" id="heroPoses"></div>
+          <button class="btn btn-main" id="heroBtn" onclick="start('wake-beginner')"></button>
+        </div>
+        <div class="week" id="weekCard"></div>
+        <div class="sec" id="secFor"></div>
+        <div class="carousel" id="carousel"></div>
+        <div class="sec" id="secCare"></div>
+        <div class="carousel" id="careCarousel"></div>
+        <div class="sec" id="secArea"></div>
+        <div class="areas" id="areasGrid"></div>
+        <div class="sec" id="secDiff"></div>
+        <div class="filters" id="diffFilters">
+          <div class="chip on" data-d="all" onclick="setDiff(this)" id="chipAll"></div>
+          <div class="chip" data-d="beginner" onclick="setDiff(this)" id="chipBeg"></div>
+          <div class="chip" data-d="intermediate" onclick="setDiff(this)" id="chipInt"></div>
+          <div class="chip" data-d="advanced" onclick="setDiff(this)" id="chipAdv"></div>
+        </div>
+        <div class="sec"><span id="secRoutines"></span> <a href="#" onclick="go('library');return false" id="seeAll"></a></div>
+        <div class="list" id="homeList"></div>
+      </div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div id="library" class="screen">
+      <div class="topbar">
+        <div class="brand" style="font-size:22px" id="libTitle"></div>
+        <button class="icon-btn" onclick="go('home')">←</button>
+      </div>
+      <div class="content">
+        <div class="filters" style="margin-bottom:10px"><div class="chip on" id="modeR" onclick="setLibMode('routines')">שגרות · Routines</div><div class="chip" id="modeE" onclick="setLibMode('exercises')">תרגילים · Exercises</div></div>
+        <div class="search"><span>🔍</span><input id="q" oninput="renderLibrary()" /></div>
+        <div class="filters" id="libDiff">
+          <div class="chip on" data-d="all" onclick="setLibDiff(this)" id="lchipAll"></div>
+          <div class="chip" data-d="beginner" onclick="setLibDiff(this)" id="lchipBeg"></div>
+          <div class="chip" data-d="intermediate" onclick="setLibDiff(this)" id="lchipInt"></div>
+          <div class="chip" data-d="advanced" onclick="setLibDiff(this)" id="lchipAdv"></div>
+        </div>
+        <div class="list" id="libList"></div>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div id="progress" class="screen">
+      <div class="topbar">
+        <div class="brand" style="font-size:22px" id="progTitle"></div>
+        <button class="icon-btn" onclick="go('home')">←</button>
+      </div>
+      <div class="content">
+        <div class="flexo">
+          <div class="ring">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/>
+              <circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="url(#g)" stroke-width="9" stroke-dasharray="327" stroke-dashoffset="40" stroke-linecap="round"/>
+              <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00e5c0"/><stop offset="100%" stop-color="#7c5cff"/></linearGradient></defs>
+            </svg>
+            <div class="val" id="flexVal">92%</div>
+          </div>
+          <div style="font-family:'Outfit';font-weight:700;font-size:16px" id="flexTitle"></div>
+          <div style="color:var(--muted);font-size:12px;margin-top:2px" id="flexSub"></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="v" id="streak">12</div><div class="l" id="lStreak"></div></div>
+          <div class="stat"><div class="v" id="sessions">0</div><div class="l" id="lSessions"></div></div>
+          <div class="stat"><div class="v" id="minutes">0</div><div class="l" id="lMinutes"></div></div>
+          <div class="stat"><div class="v" id="routinesDone">0</div><div class="l" id="lRoutines"></div></div>
+        </div>
+        <div class="sec" id="secRadar"></div>
+        <div class="radar" id="radar"></div>
+        <p style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:20px" id="radarTip"></p>
+        <button class="btn btn-main" id="btnCustom" onclick="go('builder')"></button>
+      </div>
+    </div>
+
+    <!-- BUILDER -->
+    <div id="builder" class="screen">
+      <div class="topbar">
+        <div class="brand" style="font-size:20px" id="builderTitle"></div>
+        <button class="icon-btn" onclick="go('progress')">←</button>
+      </div>
+      <div class="content">
+        <div class="note" id="builderNote"></div>
+        <input id="customName" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);margin-bottom:12px;font-size:14px" />
+        <div class="builder-list" id="builderList"></div>
+        <div class="sec" id="secAdd"></div>
+        <div class="list" id="addPoses"></div>
+        <button class="btn btn-main" style="margin-top:16px" id="btnSave" onclick="saveCustom()"></button>
+      </div>
+    </div>
+
+    <!-- PLAYER -->
+    <div id="player" class="screen">
+      <div class="player">
+        <div class="p-top">
+          <button class="icon-btn" id="closeBtn" onclick="exitPlayer()" aria-label="close"></button>
+          <div class="p-bar"><div class="p-fill" id="pFill" style="width:0%"></div></div>
+          <button class="icon-btn" id="voiceBtn" onclick="toggleVoice()" aria-label="voice"></button>
+        </div>
+        <div class="p-media">
+          <div class="pose-visual" id="pVisual"></div>
+          <div class="timer-pill"><span class="timer" id="pTimer">0:30</span><span id="pTimerLabel"></span></div>
+        </div>
+        <div class="p-panel">
+          <div class="pose-title" id="pName"></div>
+          <div class="pose-meta" id="pSide"></div>
+          <div class="steps" id="pSteps"></div>
+        <div class="controls">
+          <button class="cbtn" id="prevBtn" onclick="prev()" aria-label="previous"></button>
+          <button class="cbtn play" id="playBtn" onclick="toggle()" aria-label="play"></button>
+          <button class="cbtn" id="nextBtn" onclick="next()" aria-label="next"></button>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="careModal">
+      <div class="big">🩺</div><h2 id="careTitle"></h2>
+      <p id="careText" style="color:var(--muted);max-width:320px;line-height:1.5;margin:10px 0 24px"></p>
+      <button class="btn btn-main" id="careOk" onclick="careGo(true)"></button>
+      <button class="btn" id="careNo" style="margin-top:10px;background:transparent;color:var(--muted)" onclick="careGo(false)"></button>
+    </div>
+    <div class="overlay" id="done">
+      <div class="confetti" id="confetti"></div>
+      <div class="big">🎉</div>
+      <h2 id="doneTitle"></h2>
+      <p style="color:var(--muted)" id="doneSub"></p>
+      <div class="streak-pill" id="doneStreak"></div>
+      <button class="btn btn-main" style="max-width:260px" id="doneBtn" onclick="closeDone()"></button>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="on" data-s="home" onclick="go('home')"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span><span id="navHome"></span></button>
+      <button data-s="library" onclick="go('library')"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span id="navLib"></span></button>
+      <button data-s="progress" onclick="go('progress')"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span id="navProg"></span></button>
+    </nav>
+  </div>
+
+  <script>if(window.Capacitor)document.documentElement.classList.add("native");</script>
+  <script src="exercises.js"></script>
+  <script src="bank.js"></script>
+  <script src="bank-loader.js"></script>
+  <script src="figures.js"></script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+  <script>
+// ========== Realistic pose figures (articulated human, side view) ==========
+const FIG = (() => {
+  const L = { sp: 23, hd: 17, th: 37, sh: 36, ft: 14, ua: 26, fa: 24, hn: 8 };
+  const ST = { t: 90, s: 90, f: 0, u: 90, a: 90, h: 90 };
+  const C = {
+    skin: '#e9b79b', skinF: '#c38d75', cloth: '#262631', clothF: '#17171f', edge: '#3a3a47',
+    top: '#1d1d22', topF: '#121216', hair: '#d9b565', mat: '#2a2a32'
+  };
+  let UID = 'g0', HQ = false;
+  const pt = (p, len, deg) => { const r = deg * Math.PI / 180; return [p[0] + len * Math.cos(r), p[1] + len * Math.sin(r)]; };
+  const f1 = n => Math.round(n * 10) / 10;
+
+  function limb(hip, sh, o) {
+    const knee = pt(hip, L.th, o.t), ank = pt(knee, L.sh, o.s), toe = pt(ank, L.ft, o.f);
+    const el = pt(sh, L.ua, o.u), wr = pt(el, L.fa, o.a), hand = pt(wr, L.hn, o.h);
+    return { knee, ank, toe, el, wr, hand };
+  }
+  function capsule(a, b, r1, r2, fill, stroke, shade) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
+    const q = (p, r, s) => `${f1(p[0] + s * nx * r)} ${f1(p[1] + s * ny * r)}`;
+    const st = stroke ? ` stroke="${stroke}" stroke-width=".6"` : '';
+    let o = `<path d="M${q(a, r1, 1)} L${q(b, r2, 1)} L${q(b, r2, -1)} L${q(a, r1, -1)}Z" fill="${fill}"${st}/>` +
+      `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${r1}" fill="${fill}"${st}/><circle cx="${f1(b[0])}" cy="${f1(b[1])}" r="${r2}" fill="${fill}"${st}/>`;
+    if (shade === true) {
+      // soft volume: light band on the lit side, darker band on the shadow side
+      const hl = (p, r) => `${f1(p[0] - nx * r * .52)} ${f1(p[1] - ny * r * .52)}`;
+      const sd = (p, r) => `${f1(p[0] + nx * r * .62)} ${f1(p[1] + ny * r * .62)}`;
+      o += `<path d="M${hl(a, r1)} L${hl(b, r2)}" stroke="#fff" stroke-opacity=".16" stroke-width="${f1(Math.min(r1, r2) * .55)}" stroke-linecap="round" fill="none"/>` +
+        `<path d="M${sd(a, r1)} L${sd(b, r2)}" stroke="#000" stroke-opacity=".13" stroke-width="${f1(Math.min(r1, r2) * .6)}" stroke-linecap="round" fill="none"/>`;
+    }
+    return o;
+  }
+  // ---- shaped limbs: smooth outline from a centre line + radius profile ----
+  const sm = t => t * t * (3 - 2 * t);
+  function seg(a, b, r1, r2, bulge, bp, n) {
+    const pts = [], rs = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, w = bulge ? bulge * Math.exp(-Math.pow((t - bp) / .24, 2)) : 0;
+      pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); rs.push(r1 + (r2 - r1) * sm(t) + w);
+    }
+    return { pts, rs };
+  }
+  const join = (...parts) => { const pts = [], rs = []; parts.forEach((p, k) => p.pts.forEach((q, i) => { if (k && !i) return; pts.push(q); rs.push(p.rs[i]); })); return { pts, rs }; };
+  function outline(T, grow) {
+    const n = T.pts.length, Lp = [], Rp = [];
+    for (let i = 0; i < n; i++) {
+      const p0 = T.pts[Math.max(0, i - 1)], p1 = T.pts[Math.min(n - 1, i + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy) || 1;
+      const nx = -dy / d, ny = dx / d, r = T.rs[i] + (grow || 0), p = T.pts[i];
+      Lp.push(`${f1(p[0] + nx * r)} ${f1(p[1] + ny * r)}`); Rp.push(`${f1(p[0] - nx * r)} ${f1(p[1] - ny * r)}`);
+    }
+    return 'M' + Lp.join('L') + 'L' + Rp.reverse().join('L') + 'Z';
+  }
+  function shape(T, fill, grow) {
+    const e = (i) => `<circle cx="${f1(T.pts[i][0])}" cy="${f1(T.pts[i][1])}" r="${f1(T.rs[i] + (grow || 0))}" fill="${fill}"/>`;
+    return `<path d="${outline(T, grow)}" fill="${fill}"/>` + e(0) + e(T.pts.length - 1);
+  }
+  // soft sheen running along the lit side (light comes from the upper left)
+  function sheen(T, k, op, w) {
+    const n = T.pts.length, A = [];
+    for (let i = 1; i < n - 1; i++) {
+      const p0 = T.pts[i - 1], p1 = T.pts[i + 1], dx = p1[0] - p0[0], dy = p1[1] - p0[1], d = Math.hypot(dx, dy) || 1;
+      let nx = -dy / d, ny = dx / d; if (nx * -.7 + ny * -.7 < 0) { nx = -nx; ny = -ny; }
+      A.push(`${f1(T.pts[i][0] + nx * T.rs[i] * k)} ${f1(T.pts[i][1] + ny * T.rs[i] * k)}`);
+    }
+    return `<path d="M${A.join('L')}" stroke="#fff" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  }
+  function legT(J) {
+    const af = [J.ank[0] + (J.knee[0] - J.ank[0]) * .1, J.ank[1] + (J.knee[1] - J.ank[1]) * .1];
+    return join(seg(J.hip, J.knee, 9.3, 6.2, 1.5, .3, 9), seg(J.knee, af, 6.2, 3.9, 1.9, .26, 9));
+  }
+  function leg(J, far) {
+    const sk = far ? C.skinF : C.skin, T = legT(J), den = far ? '#4f6a93' : '#6f8fbd', shoe = far ? '#cfcfd6' : '#f6f6f8';
+    const fv = [J.toe[0] - J.ank[0], J.toe[1] - J.ank[1]], fl = Math.hypot(fv[0], fv[1]) || 1;
+    const heel = [J.ank[0] - fv[0] / fl * 3, J.ank[1] - fv[1] / fl * 3];
+    const mid = [(heel[0] + J.toe[0]) / 2, (heel[1] + J.toe[1]) / 2 - .4];
+    const foot = join(seg(heel, mid, 3.8, 3.6, 0, 0, 3), seg(mid, J.toe, 3.6, 2.4, 0, 0, 3));
+    const sh = { pts: T.pts.slice(0, 4), rs: T.rs.slice(0, 4).map(r => r + .5) };
+    return `<circle cx="${f1(J.ank[0])}" cy="${f1(J.ank[1])}" r="3.3" fill="${sk}"/>` + shape(T, sk) + shape(foot, shoe) +
+      `<path d="M${f1(heel[0])} ${f1(heel[1] + .4)} L${f1(J.toe[0])} ${f1(J.toe[1] + .6)}" stroke="#bdbdc6" stroke-width=".8" stroke-linecap="round"/>` +
+      shape(sh, den) + (far ? '' : sheen(T, .5, .1, 1.4));
+  }
+  function creases(J, g) {
+    const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; };
+    const fold = (c, p, q) => {
+      const u1 = unit(c, p), u2 = unit(c, q), bx = u1[0] + u2[0], by = u1[1] + u2[1], bl = Math.hypot(bx, by);
+      if (bl > 1.55 || bl < .05) return '';
+      const ux = bx / bl, uy = by / bl, px = -uy, py = ux, k = (1.55 - bl) * 2.6 + 1.2;
+      return [-2.6, 0, 2.6].map(o => `<path d="M${f1(c[0] + ux * 2.5 + px * o)} ${f1(c[1] + uy * 2.5 + py * o)} q${f1(ux * k)} ${f1(uy * k)} ${f1(ux * k * 1.5 + px * o * .3)} ${f1(uy * k * 1.5 + py * o * .3)}" stroke="#55556a" stroke-opacity=".32" stroke-width=".8" fill="none" stroke-linecap="round"/>`).join('');
+    };
+    return fold(J.knee, J.hip, J.ank);
+  }
+  function arm(J, far) {
+    const sk = far ? C.skinF : C.skin;
+    const hv = [J.hand[0] - J.wr[0], J.hand[1] - J.wr[1]], hl = Math.hypot(hv[0], hv[1]) || 1;
+    const T = join(seg(J.sh, J.el, 4.5, 3.5, .5, .35, 7), seg(J.el, J.wr, 3.5, 2.4, .5, .3, 7), seg(J.wr, J.hand, 2.5, 1.7, .3, .3, 3));
+    const th = [J.wr[0] + hv[0] * .45 - hv[1] / hl * 1.9, J.wr[1] + hv[1] * .45 + hv[0] / hl * 1.9];
+    return shape(T, sk) + shape(seg(J.wr, th, 1.5, 1.0, 0, 0, 2), sk) + (far ? '' : sheen(T, .45, .2, 1.1));
+  }
+  function head(J, rot, sway) {
+    const sw = f1((sway || 0) * 12);
+    return `<g transform="translate(${f1(J.head[0])} ${f1(J.head[1])}) rotate(${f1(rot)}) scale(1.22)">` +
+      // ponytail (behind)
+      `<g transform="rotate(${sw} -6 -7)">` +
+      `<path d="M-5 -9 C-14 -12 -24 -4 -23 9 C-22.5 16 -19.5 20 -17.6 17.4 C-18.6 9 -15.6 1 -7 -3Z" fill="url(#${UID}h)"/>` +
+      `<path d="M-8 -9 C-15 -9.5 -21 -3 -20.6 7 M-10 -8 C-15.5 -4 -18 2 -17.4 10" stroke="#fff3cf" stroke-opacity=".6" stroke-width=".9" fill="none" stroke-linecap="round"/>` +
+      `<ellipse cx="-6.4" cy="-7" rx="2.2" ry="2.8" fill="#1d1d22"/></g>` +
+      // face
+      `<path d="M-7 -5 C-7.6 -10 7 -10.6 8 -3 C8.4 0 8.6 2.6 7.6 4.6 C6.8 7 4.6 9.6 1 10 C-3 10 -6.6 6 -7 1Z" fill="${C.skin}"/>` +
+      `<path d="M7.4 -1.6 Q10.6 1.2 8.4 3 L8 3.2" fill="${C.skin}"/>` +
+      `<ellipse cx="3.7" cy="4.2" rx="2.7" ry="1.6" fill="#e8847f" opacity=".3"/>` +
+      `<path d="M5 8.2 Q2.6 10.4 -1 9.6" stroke="#b97f67" stroke-opacity=".5" stroke-width=".8" fill="none" stroke-linecap="round"/>` +
+      // hair cap with side part
+      `<path d="M-7.6 3 C-10.4 -10.6 1.4 -13.6 8 -5.4 C4.6 -7.4 0.6 -5.8 -1.6 -2.2 C-3.2 .4 -5.8 3.4 -7.6 3Z" fill="url(#${UID}h)"/>` +
+      `<path d="M-5.6 -7 C-2.8 -10.6 2.2 -11 5.6 -8 M-3 -5 C0 -8 3 -8 5.2 -6.2" stroke="#fff3cf" stroke-opacity=".6" stroke-width=".8" fill="none" stroke-linecap="round"/>` +
+      `<ellipse cx="-2.6" cy="2" rx="1.3" ry="2.1" fill="#d19a80"/>` +
+      // brow, eye, lashes
+      `<path d="M2.2 -3.4 Q4.4 -4.7 6.4 -3.7" stroke="#3a281f" stroke-opacity=".85" stroke-width=".75" fill="none" stroke-linecap="round"/>` +
+      `<path d="M2.6 -1.3 Q4.5 -2.5 6.2 -1.4 Q4.5 -.2 2.6 -1.3Z" fill="#fff"/><circle cx="4.5" cy="-1.35" r=".95" fill="#4b3226"/><circle cx="4.5" cy="-1.35" r=".45" fill="#140c09"/><circle cx="4.9" cy="-1.7" r=".3" fill="#fff"/>` +
+      `<path d="M2.4 -1.5 Q4.4 -3.1 6.4 -1.7" stroke="#2a1a14" stroke-width=".55" fill="none" stroke-linecap="round"/>` +
+      // nose + lips
+      `<path d="M8.2 1.4 Q7.2 2.6 6.6 2.4" stroke="#b97f67" stroke-opacity=".7" stroke-width=".6" fill="none" stroke-linecap="round"/>` +
+      `<path d="M3.8 5.9 Q5.4 5.2 7 5.8 Q5.4 6.8 3.8 5.9Z" fill="#c4605f"/><path d="M3.9 6 Q5.4 7.4 6.9 5.9" stroke="#a84a4c" stroke-width=".5" fill="#d46f6c"/></g>`;
+  }
+
+  const P = {};
+  const def = (keys, spec) => keys.split(' ').forEach(k => P[k] = spec);
+  // standing family
+  def('breath', { s: [-90, -90], n: -90, N: { u: 86, a: 80, h: 78 }, F: { u: 94, a: 98, h: 100 } });
+  def('neck-roll', { s: [-90, -90], n: -42, N: { u: 88, a: 85, h: 85 }, F: { u: 92, a: 95, h: 95 } });
+  def('shoulder-roll', { s: [-90, -90], n: -90, N: { u: 78, a: -140, h: -150 }, F: { u: 100, a: 130, h: 120 } });
+  def('chin', { s: [-90, -90], n: -92, N: { u: 28, a: -112, h: -90 }, F: { u: 94, a: 98, h: 100 } });
+  def('reach', { s: [-90, -92], n: -95, N: { u: -84, a: -86, h: -86 }, F: { u: -88, a: -90, h: -90 } });
+  def('side', { s: [-96, -116], n: -128, N: { u: -138, a: -152, h: -158 }, F: { u: -128, a: -146, h: -152 } });
+  def('chest', { s: [-90, -98], n: -102, hr: -25, N: { u: 108, a: 112, h: 118 }, F: { u: 104, a: 110, h: 116 } });
+  def('cactus', { s: [-90, -95], n: -92, N: { u: 168, a: -88, h: -88 }, F: { u: 176, a: -84, h: -84 } });
+  def('blade', { s: [-90, -94], n: -92, N: { u: 128, a: 42, h: 40 }, F: { u: 122, a: 46, h: 44 } });
+  def('upperback', { s: [-90, -98], n: -94, N: { u: -160, a: -28, h: -20 }, F: { u: -150, a: -34, h: -25 } });
+  def('quad', { s: [-90, -90], n: -90, N: { t: 92, s: -106, f: -150, u: 100, a: 84, h: 80 }, F: { u: -35, a: -22, h: -22 } });
+  def('side-neck', { s: [-90, -90], n: -64, N: { u: 48, a: -118, h: -100 }, F: { u: 94, a: 98, h: 100 } });
+  def('trap', { s: [-90, -88], n: -45, N: { u: 22, a: -140, h: -110 }, F: { u: 94, a: 98, h: 100 } });
+  def('doorway', { s: [-86, -80], n: -84, N: { t: 62, s: 100, f: 0, u: 4, a: -90, h: -90 }, F: { t: 112, s: 90, f: 0, u: 90, a: 90, h: 90 }, prop: 'door' });
+  // folds
+  def('wide-fold', { s: [34, 62], n: 85, N: { u: 52, a: 58, h: 30 }, F: { u: 50, a: 56, h: 30 } });
+  def('forward-fold', { s: [40, 74], n: 100, N: { u: 48, a: 52, h: 20 }, F: { u: 44, a: 50, h: 20 } });
+  // seated
+  def('twist', { s: [-90, -92], n: -94, N: { t: -55, s: 78, f: 0, u: 40, a: -62, h: -60 }, F: { t: 0, s: 0, f: -80, u: 118, a: 106, h: 100 } });
+  def('catcow', { s: [-85, -100], n: -106, N: { t: 0, s: 90, f: 0, u: 50, a: 56, h: 30 }, F: { t: 0, s: 90, f: 0, u: 52, a: 58, h: 30 }, prop: 'chair' });
+  def('seated-fold', { s: [-42, -18], n: 12, N: { t: 0, s: 0, f: -80, u: 22, a: 14, h: 0 }, F: { t: 0, s: 0, f: -82, u: 24, a: 16, h: 0 } });
+  def('butterfly', { s: [-62, -46], n: -36, N: { t: 12, s: 178, f: -25, u: 112, a: 140, h: 150 }, F: { t: 22, s: 176, f: -25, u: 110, a: 138, h: 150 } });
+  // floor (kneeling / all fours)
+  def('child', { s: [-3, 8], n: 72, N: { t: 19, s: 180, f: 180, u: 5, a: 3, h: 3 }, F: { u: 8, a: 6, h: 6 } });
+  def('lunge', { s: [-90, -90], n: -92, N: { t: 0, s: 90, f: 0, u: -80, a: -85, h: -85 }, F: { t: 100, s: 178, f: 178, u: -86, a: -90, h: -90 } });
+  def('runner', { s: [-10, 10], n: 22, N: { t: 30, s: 85, f: 0, u: 84, a: 90, h: 10 }, F: { t: 146, s: 146, f: 70, u: 80, a: 88, h: 10 } });
+  def('pigeon', { s: [-90, -90], n: -92, N: { t: 5, s: 168, f: 168, u: 80, a: 85, h: 20 }, F: { t: 178, s: 180, f: 180, u: 80, a: 85, h: 20 } });
+  def('frog', { s: [-6, 2], n: 8, N: { t: 62, s: 176, f: 176, u: 78, a: 4, h: 4 }, F: { t: 66, s: 176, f: 176, u: 78, a: 4, h: 4 } });
+  def('floor-cat', { s: [-26, -26], n: -35, N: { t: 90, s: 180, f: 180, u: 90, a: 90, h: 0 }, F: { t: 90, s: 180, f: 180, u: 90, a: 90, h: 0 } });
+  def('downdog', { s: [42, 42], n: 70, N: { t: 120, s: 120, f: 15, u: 42, a: 42, h: 0 }, F: { t: 122, s: 122, f: 15, u: 42, a: 42, h: 0 } });
+  def('cobra', { s: [-10, -52], n: -66, hr: -5, N: { t: 180, s: 180, f: 180, u: 86, a: 0, h: 0 }, F: { t: 180, s: 180, f: 180, u: 86, a: 0, h: 0 } });
+  // lying
+  const LY = { s: [180, 180], n: 180 };
+  def('savasana', { ...LY, N: { t: 0, s: 0, f: -75, u: 8, a: 3, h: 0 }, F: { t: 0, s: 0, f: -85, u: 10, a: 5, h: 0 } });
+  def('legs-wall', { ...LY, N: { t: -90, s: -90, f: 150, u: 6, a: 0, h: 0 }, F: { t: -90, s: -90, f: 150, u: 8, a: 2, h: 0 }, prop: 'wall' });
+  def('happy', { ...LY, N: { t: -150, s: -100, f: 175, u: -70, a: -95, h: -100 }, F: { t: -154, s: -104, f: 175, u: -66, a: -92, h: -100 } });
+  def('supine-twist', { ...LY, N: { t: -48, s: 48, f: 0, u: 18, a: 6, h: 0 }, F: { t: -42, s: 52, f: 0, u: 24, a: 10, h: 0 } });
+  def('fig4', { ...LY, N: { t: -100, s: 12, f: -60, u: -48, a: -20, h: -10 }, F: { t: -55, s: 100, f: 0, u: -44, a: -20, h: -10 } });
+  def('knee-chest', { ...LY, N: { t: -145, s: 30, f: 60, u: -30, a: 40, h: 60 }, F: { t: 0, s: 0, f: -78, u: 12, a: 6, h: 0 } });
+  def('both-knees', { ...LY, N: { t: -145, s: 30, f: 60, u: -30, a: 40, h: 60 }, F: { t: -148, s: 28, f: 60, u: -28, a: 42, h: 60 } });
+
+  // ---- motion: deltas added at full amplitude (e = 0..1, or -1..1 when sym) ----
+  const DEF = { s: [0, -3], n: -2, N: { u: -4, a: -4 } };
+  const MOT = {
+    'breath': { s: [0, -3], n: -3, N: { u: -140, a: -136, h: -134 }, F: { u: -140, a: -136, h: -134 } },
+    'neck-roll': { n: -96, hr: 0 },
+    'shoulder-roll': { N: { u: 24, a: 12 }, F: { u: -20, a: -10 }, sym: true },
+    'chin': { n: -8, N: { a: 6 } },
+    'reach': { s: [-4, -8], n: -8, N: { u: -6, a: -4 } },
+    'side': { s: [12, 22], n: 32, N: { u: 28, a: 22, h: 20 }, F: { u: 30, a: 24, h: 22 } },
+    'chest': { s: [0, -6], n: -6, N: { u: 14, a: 10 }, F: { u: 14, a: 10 } },
+    'cactus': { N: { u: 22, a: -4 }, F: { u: 14, a: -4 } },
+    'blade': { N: { u: 24, a: -24, h: -24 }, F: { u: 24, a: -24, h: -24 } },
+    'upperback': { s: [0, -10], n: -8, N: { u: -20 }, F: { u: -20 } },
+    'quad': { s: [-2, -4], N: { s: -12, f: -10 }, F: { u: -14, a: -10 } },
+    'side-neck': { n: 34, N: { u: 6 } },
+    'trap': { n: 26, N: { u: 6 } },
+    'doorway': { s: [6, 8], n: 6, N: { t: 4 }, F: { t: -4 } },
+    'wide-fold': { s: [16, 14], n: 8, N: { u: 10, a: 8 }, F: { u: 10, a: 8 } },
+    'forward-fold': { s: [16, 14], n: 8, N: { u: 10, a: 6 }, F: { u: 10, a: 6 } },
+    'twist': { s: [3, 3], n: 10, F: { u: 12, a: 10 } },
+    'catcow': { s: [-14, 24], n: 38, N: { u: 4, a: 4 } },
+    'seated-fold': { s: [30, 26], n: 6, N: { u: 4, a: 8 } },
+    'butterfly': { s: [22, 20], n: 14, N: { t: 12, u: 10 }, F: { t: 10, u: 10 } },
+    'child': { s: [-5, 2], n: 2, N: { u: 3 } },
+    'lunge': { s: [-6, -10], n: -8, N: { u: -6 }, F: { u: -6 } },
+    'runner': { s: [8, 6], n: 6, N: { t: -6 }, F: { t: -4 } },
+    'pigeon': { s: [30, 32], n: 26, N: { u: -40, a: -50, h: -10 }, F: { u: -40, a: -50, h: -10 } },
+    'frog': { N: { t: -16 }, F: { t: -16 }, s: [4, 2] },
+    'floor-cat': { s: [-22, 24], n: 62, N: {}, F: {} },
+    'downdog': { N: { t: 14, s: -6 }, F: { t: -14, s: 6 }, sym: true },
+    'cobra': { s: [-4, -10], n: -6, N: { u: -4 }, F: { u: -4 } },
+    'savasana': { s: [0, -3], n: 0, N: { u: 3 } },
+    'legs-wall': { N: { f: -50 }, F: { f: -46 } },
+    'happy': { N: { t: 12, s: 6, u: 8 }, F: { t: 12, s: 6, u: 8 } },
+    'supine-twist': { N: { t: 28, s: -28 }, F: { t: 28, s: -28 } },
+    'fig4': { N: { t: -10, u: -12, a: -6 }, F: { t: -16, u: -12, a: -6 } },
+    'knee-chest': { N: { t: -12, s: 10, u: -8, a: 6 } },
+    'both-knees': { N: { t: -12, s: 8, u: -8, a: 6 }, F: { t: -12, s: 8, u: -8, a: 6 } }
+  };
+
+  Object.entries(window.FIG_EXTRA || {}).forEach(([k, v]) => {
+    const base = v.alias ? P[v.alias] : {};
+    P[k] = { ...base, ...v.p };
+    MOT[k] = v.mot || (v.alias && MOT[v.alias]) || DEF;
+  });
+  Object.entries(window.FIG_ALIAS || {}).forEach(([k, base]) => { if (!P[k] && P[base]) { P[k] = P[base]; MOT[k] = MOT[base] || DEF; } });
+  function geom(key, e, tb) {
+    const p = P[key] || P.breath, m = MOT[key] || DEF;
+    const d = (v, dv) => v + (dv || 0) * e;
+    const sp = [d(p.s[0], m.s && m.s[0]), d(p.s[1], m.s && m.s[1])], n = d(p.n, m.n);
+    const N0 = { ...ST, ...p.N }, F0 = { ...ST, ...N0, ...(p.F || {}) };
+    const N = {}, F = {};
+    Object.keys(ST).forEach(k => {
+      N[k] = d(N0[k], m.N && m.N[k]);
+      const fd = m.F && m.F[k] !== undefined ? m.F[k] : (m.N && m.N[k]);
+      F[k] = d(F0[k], fd);
+    });
+    const br = tb ? Math.sin(tb / 3800 * Math.PI * 2) : 0; sp[0] += br * .35; sp[1] += br * .9;
+    const hip = [0, 0], mid = pt(hip, L.sp, sp[0]), sh = pt(mid, L.sp, sp[1]), headC = pt(sh, L.hd, n);
+    const hrBase = p.hr !== undefined ? p.hr : P0hr(p);
+    const hr = p.hr !== undefined ? d(p.hr, m.hr) : d(p.n + 90, m.hr !== undefined ? m.hr : m.n);
+    return { p, hip, mid, sh, headC, nj: limb(hip, sh, N), fj: limb(hip, sh, F), hr };
+  }
+  function P0hr(p) { return p.n + 90; }
+  const LAYOUT = {};
+  function layout(key) {
+    if (LAYOUT[key]) return LAYOUT[key];
+    const g = geom(key, 0), pts = [[g.hip, 10.5], [g.mid, 8.5], [g.sh, 9.5], [g.headC, 10]];
+    [g.nj, g.fj].forEach(j => { pts.push([j.knee, 7.4], [j.ank, 4], [j.toe, 3], [j.el, 4], [j.wr, 3], [j.hand, 2.4]); });
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    pts.forEach(([q, r]) => { x0 = Math.min(x0, q[0] - r); x1 = Math.max(x1, q[0] + r); y0 = Math.min(y0, q[1] - r); y1 = Math.max(y1, q[1] + r); });
+    const w = x1 - x0, h = y1 - y0;
+    return LAYOUT[key] = { x0, x1, y0, y1, w, h, s: Math.min(1.2, 200 / w, 96 / h), cx: (x0 + x1) / 2 };
+  }
+  // torso: skin core + fitted high-waist leggings + sports top, with a natural waist / bust / glute silhouette
+  function spineT(g, u0, u1, keys, n) {
+    const A = g.hip, B = g.mid, Cc = g.sh, l1 = Math.hypot(B[0] - A[0], B[1] - A[1]), l2 = Math.hypot(Cc[0] - B[0], Cc[1] - B[1]), tot = l1 + l2;
+    const at = u => { const d = u * tot; return d <= l1 ? [A[0] + (B[0] - A[0]) * d / l1, A[1] + (B[1] - A[1]) * d / l1] : [B[0] + (Cc[0] - B[0]) * (d - l1) / l2, B[1] + (Cc[1] - B[1]) * (d - l1) / l2]; };
+    const rad = u => { for (let i = 1; i < keys.length; i++) if (u <= keys[i][0]) { const k0 = keys[i - 1], k1 = keys[i]; return k0[1] + (k1[1] - k0[1]) * sm((u - k0[0]) / (k1[0] - k0[0])); } return keys[keys.length - 1][1]; };
+    const pts = [], rs = [];
+    for (let i = 0; i <= n; i++) { const u = u0 + (u1 - u0) * i / n; pts.push(at(u)); rs.push(rad(u)); }
+    return { pts, rs, at };
+  }
+  const KEYS = [[0, 9.6], [.2, 8.6], [.4, 6.7], [.62, 7.6], [.82, 8.4], [1, 7.2]];
+  function torso(g) {
+    const full = spineT(g, 0, 1, KEYS, 14), low = spineT(g, 0, .36, KEYS, 7), up = spineT(g, .5, .97, KEYS, 8);
+    const dx = g.sh[0] - g.hip[0], dy = g.sh[1] - g.hip[1], d = Math.hypot(dx, dy) || 1;
+    let fx = -dy / d, fy = dx / d; if (fx < 0) { fx = -fx; fy = -fy; }   // forward direction (side view, facing right)
+    const bc = full.at(.76), gl = full.at(.04), neck = seg(g.sh, g.headC, 3.5, 3.1, 0, 0, 3);
+    return shape(neck, C.skin) + shape(full, C.skin, -.2) +
+      shape(spineT(g, 0, .16, KEYS, 4), '#6f8fbd', .4) + `<circle cx="${f1(gl[0] - fx * 5)}" cy="${f1(gl[1] - fy * 5)}" r="7.4" fill="#6f8fbd"/>` +
+      `<path d="M${f1(gl[0] - fx * 8 - fy * 3)} ${f1(gl[1] - fy * 8 + fx * 3)} q-1.6 -1 -2.4 1" stroke="#fff" stroke-opacity=".1" stroke-width="1.2" fill="none" stroke-linecap="round"/>` +
+      shape(spineT(g, .14, .18, KEYS, 2), '#4f6a93', .45) +
+      shape(up, C.top, .45) + `<ellipse cx="${f1(bc[0] + fx * 2.6)}" cy="${f1(bc[1] + fy * 2.6)}" rx="3.9" ry="3.6" fill="${C.top}"/>` +
+      `<ellipse cx="${f1(bc[0] + fx * 3.2 - .8)}" cy="${f1(bc[1] + fy * 3.2 - 1.2)}" rx="1.4" ry="1" fill="#fff" opacity=".16"/>` +
+      shape(spineT(g, .5, .52, KEYS, 2), '#0e0e12', .55) + sheen(low, .45, .1, 1.4);
+  }
+  function contact(x, y, rx, ry, op) { return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${rx}" ry="${ry}" fill="#000" opacity="${op}"${HQ ? ` filter="url(#${UID}b)"` : ''}/>`; }
+  function body(key, e, tb) {
+    const g = geom(key, e, tb), Y = layout(key), p = g.p;
+    let prop = '';
+    const wallTop = f1(Y.y0 - 60), wallH = f1(Y.h + 62);
+    if (p.prop === 'wall') { const wx = f1(Y.x1 + 1); prop = `<ellipse cx="${f1(Y.x1 + 22)}" cy="${f1(Y.y1 + 1)}" rx="30" ry="4" fill="#000" opacity=".26"${HQ ? ` filter="url(#${UID}b)"` : ''}/>` +
+      `<rect x="${wx}" y="${wallTop}" width="27" height="${wallH}" fill="url(#${UID}w)"/><rect x="${f1(Y.x1 + 28)}" y="${wallTop}" width="11" height="${wallH}" fill="url(#${UID}ws)"/>` +
+      `<rect x="${wx}" y="${wallTop}" width="1.6" height="${wallH}" fill="#f4ecf6"/><rect x="${wx}" y="${f1(Y.y1 - 3)}" width="38" height="3" fill="#a994b0" opacity=".5"/>`; }
+    if (p.prop === 'door') prop = `<rect x="${f1(Y.x1 + 6)}" y="${f1(Y.y0 - 40)}" width="7" height="${f1(Y.h + 42)}" fill="#d9c9de"/><rect x="${f1(Y.x1 + 13)}" y="${f1(Y.y0 - 40)}" width="40" height="${f1(Y.h + 42)}" fill="#efe6f2"/>`;
+    if (p.prop === 'chair') prop = `<rect x="-16" y="9" width="52" height="5" rx="2" fill="#8b7a94"/><rect x="-12" y="14" width="4" height="${f1(Y.y1 - 14)}" fill="#75647e"/><rect x="28" y="14" width="4" height="${f1(Y.y1 - 14)}" fill="#75647e"/>`;
+    if (p.prop === 'wallL') prop = `<rect x="${f1(Y.x0 - 42)}" y="${wallTop}" width="40" height="${wallH}" fill="url(#${UID}w)"/><rect x="${f1(Y.x0 - 2.4)}" y="${wallTop}" width="2.4" height="${wallH}" fill="#c9b6ce"/>`;
+    const JN = { hip: g.hip, sh: g.sh, ...g.nj }, JF = { hip: g.hip, sh: g.sh, ...g.fj };
+    let dy = 0;
+    if (p.pin) { const low = q => Math.max(q.nj.ank[1], q.nj.toe[1], q.fj.ank[1], q.fj.toe[1]); dy = low(geom(key, 0)) - low(g); }
+    let cs = '';
+    const gy = Y.y1 - .4;
+    [JF, JN].forEach((J, i) => {
+      const op = i ? .42 : .3;
+      const yy = Math.max(J.ank[1], J.toe[1]) + dy; if (yy > Y.y1 - 6) cs += contact((J.ank[0] + J.toe[0]) / 2, gy, 8.5, 1.7, op);
+      const hy = J.hand[1] + dy;
+      if (hy > Y.y1 - 6) cs += contact(J.hand[0], gy, 6, 1.4, op);
+      if (p.prop === 'wall' && Math.abs(J.hand[0] - (Y.x1 + 1)) < 5) cs += `<ellipse cx="${f1(Y.x1 + 2)}" cy="${f1(hy)}" rx="1.8" ry="6" fill="#000" opacity="${i ? .2 : .13}"${HQ ? ` filter="url(#${UID}b)"` : ''}/>`;
+    });
+    const fig = arm(JF, true) + leg(JF, true) + torso(g) + head({ head: g.headC }, g.hr, e - 0.5) + leg(JN, false) + creases(JN, g) + arm(JN, false);
+    return `<g transform="translate(0 ${f1(dy)})">` + prop + cs + (HQ ? `<g filter="url(#${UID}s)">${fig}</g>` : fig) + '</g>';
+  }
+  function torsoDetail(g) {
+    const dx = g.sh[0] - g.hip[0], dy = g.sh[1] - g.hip[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
+    const at = (t, off) => [g.hip[0] + dx * t + nx * off, g.hip[1] + dy * t + ny * off];
+    const w0 = at(.06, 0), w1 = at(.1, 0);
+    const front = at(.72, 7.5);        // chest volume (front = +normal side of a right-facing figure)
+    return `<circle cx="${f1(front[0])}" cy="${f1(front[1])}" r="5.2" fill="${C.cloth}"/>` +
+      `<path d="M${f1(at(.1, -8.5)[0])} ${f1(at(.1, -8.5)[1])} L${f1(at(.1, 8.5)[0])} ${f1(at(.1, 8.5)[1])}" stroke="#4a4a5a" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>` +
+      `<path d="M${f1(at(.25, 6.5)[0])} ${f1(at(.25, 6.5)[1])} L${f1(at(.8, 7)[0])} ${f1(at(.8, 7)[1])}" stroke="#fff" stroke-opacity=".08" stroke-width="2.6" stroke-linecap="round"/>`;
+  }
+  function wrap(key, inner) {
+    const Y = layout(key);
+    return `<g class="figG" transform="translate(120 160) scale(${f1(Y.s * 100) / 100}) translate(${f1(-Y.cx)} ${f1(-Y.y1)})">${inner}</g>`;
+  }
+  const build = key => wrap(key, body(key, 0));
+
+  // ---- animation ----
+  let raf = 0, t0 = 0, paused = false, curVid = null;
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (curVid) curVid.pause(); }
+  function setPaused(v) { paused = v; if (curVid) { if (v) curVid.pause(); else curVid.play().catch(() => {}); } }
+  const VID = () => (window.POSE_VIDEOS || {});
+  function play(el, key) {
+    stop(); curVid = null;
+    const src = VID()[key];
+    if (src) {
+      el.innerHTML = `<video src="${src}" autoplay loop muted playsinline preload="auto"></video>`;
+      const v = el.firstChild; curVid = v;
+      v.onerror = () => { curVid = null; playSvg(el, key); };
+      if (paused) v.pause();
+      return;
+    }
+    playSvg(el, key);
+  }
+  // easing: smootherstep with a short dwell at both ends (never linear / robotic)
+  const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
+  const easeLoop = ph => { const u = ph / (2 * Math.PI), tri = u < .5 ? u * 2 : 2 - 2 * u; return smoother(Math.min(1, Math.max(0, (tri - .12) / .76))); };
+  function playSvg(el, key) {
+    stop(); HQ = true; el.innerHTML = svg(key); const uid = UID; HQ = false;
+    const gEl = el.querySelector(".figG"); if (!gEl) return;
+    const m = MOT[key] || DEF, T = 7600; let acc = 0, last = performance.now(), tAll = 0;
+    const tick = now => {
+      if (!document.body.contains(el)) { raf = 0; return; }
+      const dt = Math.min(64, now - last); last = now;
+      tAll += dt; if (!paused) acc += dt;
+      const ph = (acc % T) / T * 2 * Math.PI;
+      const e = m.sym ? Math.sin(ph) * (1 - .12 * Math.cos(ph * 2)) : easeLoop(ph);
+      UID = uid; HQ = true; gEl.innerHTML = body(key, e, tAll); HQ = false;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  function svg(key, e = 0) {
+    if (!P[key] && window.fallbackPose) return window.fallbackPose(key);
+    const id = 'g' + Math.random().toString(36).slice(2, 7); UID = id;
+    const filt = HQ ? `<filter id="${id}s" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.1" result="b"/>` +
+      `<feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1.18" lighting-color="#fff" result="df"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>` +
+      `<feComposite in="SourceGraphic" in2="df" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="lit"/>` +
+      `<feSpecularLighting in="b" surfaceScale="3.4" specularConstant=".5" specularExponent="22" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>` +
+      `<feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="lit" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".38" k4="0"/></filter>` +
+      `<filter id="${id}b" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="1.1"/></filter>` : '';
+    return `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img">` +
+      `<defs><radialGradient id="${id}" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#faf5fc"/><stop offset="1" stop-color="#e6d9ee"/></radialGradient>` +
+      `<linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9cade"/><stop offset=".12" stop-color="#e9deed"/><stop offset="1" stop-color="#f1e9f4"/></linearGradient>` +
+      `<linearGradient id="${id}ws" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9a5c0"/><stop offset="1" stop-color="#a38fab"/></linearGradient><linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d89a"/><stop offset=".55" stop-color="#d9b565"/><stop offset="1" stop-color="#a77f3a"/></linearGradient><linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#24242c"/></linearGradient>` + filt + `</defs>` +
+      `<rect width="240" height="180" fill="url(#${id})"/>` +
+      `<ellipse cx="120" cy="172" rx="96" ry="6" fill="#000" opacity=".14"/>` +
+      `<path d="M26 156 L214 156 L234 176 L6 176Z" fill="url(#${id}m)" stroke="#2a2a32" stroke-width="2" stroke-linejoin="round"/>` +
+      `<path d="M6 176 L234 176 L234 178.5 L6 178.5Z" fill="#17171d"/>` +
+      `<path d="M26 156.6 L214 156.6" stroke="#5a5a68" stroke-width="1.1" opacity=".8"/>` +
+      `<path d="M20 162 L220 162 M14 168 L226 168" stroke="#fff" stroke-opacity=".035" stroke-width=".8"/>` +
+      `<ellipse cx="120" cy="157.8" rx="74" ry="3.4" fill="rgba(0,0,0,.30)"/>` +
+      wrap(key, body(key, e)) + `</svg>`;
+  }
+  return { svg, play, stop, setPaused, keys: () => Object.keys(P) };
+})();
+function poseSVG(key) { return FIG.svg(key); }
+
+    window.POSE_VIDEOS = { 'forward-fold': 'videos/forward-fold.mp4', 'quad': 'videos/quad.mp4', 'chest': 'videos/chest.mp4', 'twist': 'videos/twist.mp4', 'side': 'videos/side.mp4', 'neck-roll': 'videos/neck-roll.mp4', 'reach': 'videos/reach.mp4', 'child': 'videos/child.mp4', 'shoulder-roll': 'videos/shoulder-roll.mp4', 'upperback': 'videos/upperback.mp4', 'fl-easy-pose': 'videos/fl-easy-pose.mp4', 'lg-hero-pose': 'videos/lg-hero-pose.mp4' };
+    const thumb = id => window.POSE_VIDEOS[id] ? `<img src="videos/${id}.jpg" alt="" loading="lazy">` : poseSVG(id);
+    const IC = {
+      prev:'<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>',
+      next:'<svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>',
+      play:'<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M8 5v14l11-7z"/></svg>',
+      pause:'<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+      close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+      vol:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>',
+      mute:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'
+    };
+    (function(){const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
+      set('closeBtn',IC.close);set('voiceBtn',IC.vol);set('prevBtn',IC.prev);set('playBtn',IC.play);set('nextBtn',IC.next);})();
+    // ========== i18n ==========
+    const I18N = {
+      en: {
+        upgrade: '✨ Upgraded: SVG poses · Difficulty · Body Radar · Voice · Drag&Drop custom · Hebrew/RTL',
+        daily: '⚡ DAILY · BEGINNER', wake: 'Wake Up Flow', wakeSub: '5 min · 8 moves · Start the day mobile', start: 'Start →',
+        byArea: 'By body area', difficulty: 'Difficulty', all: 'All', beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced',
+        routines: 'Routines', seeAll: 'See all', library: 'Library', progress: 'Progress', home: 'Home', lib: 'Library', prog: 'Progress',
+        flex: 'Flexometer', flexSub: 'Aim for 90%+ consistency', streak: 'Day streak 🔥', sessions: 'Sessions', minutes: 'Minutes', routinesDone: 'Routines',
+        radar: 'Body Radar (this week)', custom: '+ Create Custom Routine', builder: 'Custom Builder',
+        builderNote: 'Drag ☰ to reorder. Tap + to add. Save to library.', addPoses: 'Add poses', save: 'Save Custom Routine',
+        how: 'How to do it', secLeft: 'seconds left', done: 'Done!', doneSub: 'You just invested in your mobility', back: 'Back home',
+        reminders: 'Reminders: 08:00 & 20:00 (demo)', search: 'Search routines...', namePh: 'Routine name...',
+        areas: { neck:'Neck', shoulders:'Shoulders', back:'Back', hips:'Hips', hamstrings:'Hamstrings', full:'Full Body', hands:'Hands', legs:'Legs & Feet' },
+        tip: a => `Tip: try a ${a} routine to balance your week`, balanced: 'Nice balance this week!',
+        saved: 'Saved! Find it in Library.', need2: 'Add at least 2 poses'
+      },
+      he: {
+        upgrade: '✨ משודרג: איורי SVG · דרגות קושי · Body Radar · קול · Drag&Drop · עברית/RTL',
+        daily: '⚡ יומי · מתחילים', wake: 'זרימה להתעוררות', wakeSub: '5 דק׳ · 8 תרגילים · התחל את היום בגמישות', start: 'התחל ←',
+        byArea: 'לפי אזור בגוף', difficulty: 'רמת קושי', all: 'הכל', beginner: 'מתחילים', intermediate: 'בינוני', advanced: 'מתקדמים',
+        routines: 'שגרות', seeAll: 'הכל', library: 'ספרייה', progress: 'התקדמות', home: 'בית', lib: 'ספרייה', prog: 'התקדמות',
+        flex: 'מד גמישות', flexSub: 'שאפו ל-90%+ עקביות', streak: 'רצף ימים 🔥', sessions: 'אימונים', minutes: 'דקות', routinesDone: 'שגרות',
+        radar: 'מפת גוף (השבוע)', custom: '+ צור שגרה מותאמת', builder: 'בונה שגרות',
+        builderNote: 'גרור ☰ לסידור מחדש. לחץ + להוספה. שמור לספרייה.', addPoses: 'הוסף תרגילים', save: 'שמור שגרה',
+        how: 'איך לבצע', secLeft: 'שניות נותרו', done: 'סיימת!', doneSub: 'השקעת בגמישות שלך', back: 'חזרה הביתה',
+        reminders: 'תזכורות: 08:00 ו-20:00 (הדגמה)', search: 'חפש שגרות...', namePh: 'שם השגרה...',
+        areas: { neck:'צוואר', shoulders:'כתפיים', back:'גב', hips:'ירכיים', hamstrings:'מסטרינגס', full:'כל הגוף', hands:'ידיים', legs:'רגליים וכף רגל' },
+        tip: a => `טיפ: נסה שגרת ${a} לאיזון השבוע`, balanced: 'איזון יפה השבוע!',
+        saved: 'נשמר! תמצא בספרייה.', need2: 'הוסף לפחות 2 תרגילים'
+      }
+    };
+    let lang = localStorage.getItem('flexora-lang') || 'en';
+    function t(k) { return I18N[lang][k] || I18N.en[k] || k; }
+
+    function applyLang() {
+      document.getElementById('htmlRoot').dir = lang === 'he' ? 'rtl' : 'ltr';
+      document.getElementById('htmlRoot').lang = lang;
+      document.getElementById('langBtn').textContent = lang === 'he' ? 'EN' : 'עב';
+      document.getElementById('heroBadge').textContent = t('daily');
+      document.getElementById('heroTitle').textContent = t('wake');
+      document.getElementById('heroSub').textContent = t('wakeSub');
+      document.getElementById('heroBtn').textContent = t('start');
+      document.getElementById('secArea').textContent = t('byArea');
+      document.getElementById('secDiff').textContent = t('difficulty');
+      document.getElementById('chipAll').textContent = t('all');
+      document.getElementById('chipBeg').textContent = t('beginner');
+      document.getElementById('chipInt').textContent = t('intermediate');
+      document.getElementById('chipAdv').textContent = t('advanced');
+      document.getElementById('secRoutines').textContent = t('routines');
+      document.getElementById('seeAll').textContent = t('seeAll');
+      document.getElementById('libTitle').textContent = t('library');
+      document.getElementById('lchipAll').textContent = t('all');
+      document.getElementById('lchipBeg').textContent = t('beginner');
+      document.getElementById('lchipInt').textContent = t('intermediate');
+      document.getElementById('lchipAdv').textContent = t('advanced');
+      document.getElementById('q').placeholder = t('search');
+      document.getElementById('progTitle').textContent = t('progress');
+      document.getElementById('flexTitle').textContent = t('flex');
+      document.getElementById('flexSub').textContent = t('flexSub');
+      document.getElementById('lStreak').textContent = t('streak');
+      document.getElementById('lSessions').textContent = t('sessions');
+      document.getElementById('lMinutes').textContent = t('minutes');
+      document.getElementById('lRoutines').textContent = t('routinesDone');
+      document.getElementById('secRadar').textContent = t('radar');
+      document.getElementById('btnCustom').textContent = t('custom');
+      document.getElementById('builderTitle').textContent = t('builder');
+      document.getElementById('builderNote').textContent = t('builderNote');
+      document.getElementById('customName').placeholder = t('namePh');
+      document.getElementById('secAdd').textContent = t('addPoses');
+      document.getElementById('btnSave').textContent = t('save');
+      document.getElementById('pTimerLabel').textContent = t('secLeft');
+      document.getElementById('doneTitle').textContent = t('done');
+      document.getElementById('doneSub').textContent = t('doneSub');
+      document.getElementById('doneBtn').textContent = t('back');
+      document.getElementById('navHome').textContent = t('home');
+      document.getElementById('navLib').textContent = t('lib');
+      document.getElementById('navProg').textContent = t('prog');
+      // areas
+      const ag = document.getElementById('areasGrid');
+      const areas = ['neck','shoulders','back','hips','hamstrings','hands','legs','full'];
+      const sv = p => `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#d9c7ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+      const icons = {
+        neck: sv('<circle cx="12" cy="6" r="3.2"/><path d="M10.6 9.4v2.6M13.4 9.4v2.6M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>'),
+        shoulders: sv('<circle cx="12" cy="5.5" r="3"/><path d="M3 20l2.2-7c.4-1.3 1.6-2.2 3-2.2h7.6c1.4 0 2.6.9 3 2.2L21 20"/>'),
+        back: sv('<path d="M12 3v18M8.5 6h7M9 10h6M8.5 14h7M9 18h6"/>'),
+        hips: sv('<path d="M3.5 8.5c3.2-2.2 5.800-2.200 8.500 0 2.700-2.200 5.300-2.200 8.500 0V12c0 4-3.200 6.800-8.500 9-5.300-2.200-8.500-5-8.500-9z"/>'),
+        hamstrings: sv('<path d="M9 3h5c1.200 5.500.2 9.500-1 12.500L14.500 21H9.500M9 3c0 5.500 1 9 2.500 12L10 21"/>'),
+        hands: sv('<path d="M8 21v-8.500L6.500 10a1.300 1.300 0 012.200-1.300L10 11V4.500a1.300 1.300 0 012.600 0V10.500V3.800a1.300 1.300 0 012.600 0V10.500V5a1.300 1.300 0 012.600 0V15c0 3.500-2 6-5.500 6z"/>'),
+        legs: sv('<path d="M7 3h6l.5 9-1 4.500 3 1.500c1.500.8 2 2.500.8 3.500H6c-1 0-1.500-1-1-2l2.500-2.500z"/>'),
+        full: sv('<circle cx="12" cy="4.5" r="2.300"/><path d="M12 8v7M12 11l-4.500 3M12 11l4.500 3M12 15l-3 6M12 15l3 6"/>')
+      };
+      ag.innerHTML = areas.map(a => `<div class="area" onclick="filterArea('${a}')"><div class="i">${icons[a]}</div><div class="n">${t('areas')[a]}</div></div>`).join('');
+      renderHome(); renderLibrary(); renderProgress();
+    }
+    function toggleLang() {
+      lang = lang === 'en' ? 'he' : 'en';
+      localStorage.setItem('flexora-lang', lang);
+      applyLang();
+    }
+
+    // ========== DATA ==========
+    const POSES = {
+      "wide-fold":{emoji:"🌅",name:{en:"Wide Leg Fold",he:"כפיפה רחבה"},side:{en:"Both",he:"שני הצדדים"},time:30,area:"hamstrings",steps:{en:["Feet wider than shoulders","Hinge at hips, soft knees","Let head hang, breathe"],he:["רגליים רחבות מהכתפיים","התכופף מהמותניים, ברכיים רכות","תן לראש ליפול, נשום"]}},
+      "quad":{emoji:"🦵",name:{en:"Standing Quad",he:"מתיחת ירך קדמית"},side:{en:"R then L",he:"ימין ואז שמאל"},time:25,area:"hips",steps:{en:["Grab ankle behind you","Knees close","Stand tall"],he:["תפוס את הקרסול מאחור","ברכיים קרובות","עמוד זקוף"]}},
+      "chest":{emoji:"🙆",name:{en:"Chest Opener",he:"פתיחת חזה"},side:{en:"Both",he:"שני הצדדים"},time:30,area:"shoulders",steps:{en:["Clasp hands behind","Open chest","Look up if ok"],he:["חבר ידיים מאחור","פתח חזה","הבט למעלה אם נוח"]}},
+      "twist":{emoji:"🧘",name:{en:"Seated Twist",he:"סיבוב בישיבה"},side:{en:"R then L",he:"ימין ואז שמאל"},time:25,area:"back",steps:{en:["Sit tall, cross leg","Twist toward knee","Hand on thigh"],he:["שב זקוף, רגל מעל","סובב לכיוון הברך","יד על הירך"]}},
+      "reach":{emoji:"🙌",name:{en:"Overhead Reach",he:"מתיחה למעלה"},side:{en:"Both",he:"שני הצדדים"},time:20,area:"shoulders",steps:{en:["Arms up, interlace","Push palms up","Lengthen sides"],he:["ידיים למעלה, שלב אצבעות","דחוף כפות ידיים למעלה","הארך את הצדדים"]}},
+      "side":{emoji:"🤸",name:{en:"Side Body",he:"מתיחת צד"},side:{en:"R then L",he:"ימין ואז שמאל"},time:25,area:"back",steps:{en:["Feet wide, lean side","Arm overhead","Feel long side"],he:["רגליים רחבות, הטה לצד","יד מעל הראש","הרגש את הצד הארוך"]}},
+      "neck-roll":{emoji:"😌",name:{en:"Neck Rolls",he:"סיבובי צוואר"},side:{en:"Slow circles",he:"עיגולים איטיים"},time:30,area:"neck",steps:{en:["Gently roll head","Never force","3 each way"],he:["גלגל ראש בעדינות","אל תכריח","3 לכל כיוון"]}},
+      "breath":{emoji:"✨",name:{en:"Final Breath",he:"נשימה אחרונה"},side:{en:"Standing",he:"בעמידה"},time:20,area:"full",steps:{en:["Feet hip-width","Arms by sides","5 deep breaths"],he:["רגליים ברוחב אגן","ידיים בצדדים","5 נשימות עמוקות"]}},
+      "catcow":{emoji:"🪑",name:{en:"Seated Cat-Cow",he:"חתול-פרה בישיבה"},side:{en:"Flow",he:"זרימה"},time:40,area:"back",steps:{en:["Sit tall, hands on knees","Arch and round","Move with breath"],he:["שב זקוף, ידיים על ברכיים","קשת ועיגול","נוע עם הנשימה"]}},
+      "chin":{emoji:"📱",name:{en:"Chin Tucks",he:"הכנסת סנטר"},side:{en:"10–12 reps",he:"10–12 חזרות"},time:30,area:"neck",steps:{en:["Draw chin straight back","Like double chin","Hold 2 sec"],he:["הכנס סנטר ישר אחורה","כמו סנטר כפול","החזק 2 שניות"]}},
+      "cactus":{emoji:"🙆",name:{en:"Cactus Arms",he:"ידי קקטוס"},side:{en:"Hold",he:"החזקה"},time:30,area:"shoulders",steps:{en:["Arms at 90°","Open chest","Squeeze blades"],he:["ידיים ב-90°","פתח חזה","לחץ שכמות"]}},
+      "upperback":{emoji:"🦴",name:{en:"Upper Back Opener",he:"פתיחת גב עליון"},side:{en:"Both",he:"שני הצדדים"},time:35,area:"back",steps:{en:["Hands behind head","Elbows wide","Gently arch"],he:["ידיים מאחורי הראש","מרפקים רחבים","קשת עדינה"]}},
+      "shoulder-roll":{emoji:"😌",name:{en:"Shoulder Rolls",he:"סיבובי כתפיים"},side:{en:"10 each way",he:"10 לכל כיוון"},time:30,area:"shoulders",steps:{en:["Big slow circles","Up back down","Release tension"],he:["עיגולים גדולים ואיטיים","למעלה אחורה למטה","שחרר מתח"]}},
+      "child":{emoji:"🌙",name:{en:"Child's Pose",he:"תנוחת הילד"},side:{en:"Hold",he:"החזקה"},time:45,area:"back",steps:{en:["Knees wide or together","Fold forward","Arms stretched"],he:["ברכיים רחבות או יחד","התכופף קדימה","ידיים מתוחות"]}},
+      "happy":{emoji:"🧘",name:{en:"Happy Baby",he:"תינוק מאושר"},side:{en:"Hold",he:"החזקה"},time:40,area:"hips",steps:{en:["On back, grab feet","Knees to armpits","Rock gently"],he:["על הגב, תפוס רגליים","ברכיים לבתי שחי","נדנד בעדינות"]}},
+      "supine-twist":{emoji:"🦴",name:{en:"Supine Twist",he:"סיבוב על הגב"},side:{en:"R then L",he:"ימין ואז שמאל"},time:40,area:"back",steps:{en:["Knees to chest, drop side","Arms in T","Gaze opposite"],he:["ברכיים לחזה, הורד לצד","ידיים ב-T","מבט לכיוון ההפוך"]}},
+      "legs-wall":{emoji:"😌",name:{en:"Legs Up Wall",he:"רגליים על הקיר"},side:{en:"Rest",he:"מנוחה"},time:60,area:"hamstrings",steps:{en:["Hips near wall","Legs straight up","Arms relaxed"],he:["אגן ליד הקיר","רגליים ישרות למעלה","ידיים רגועות"]}},
+      "savasana":{emoji:"✨",name:{en:"Savasana",he:"שאוואסנה"},side:{en:"Stillness",he:"שקט"},time:45,area:"full",steps:{en:["Lie flat, palms up","Scan body","Release"],he:["שכב שטוח, כפות ידיים למעלה","סרוק את הגוף","שחרר"]}},
+      "fig4":{emoji:"🍑",name:{en:"Figure-4",he:"דמות 4"},side:{en:"R then L",he:"ימין ואז שמאל"},time:35,area:"hips",steps:{en:["Lie on back","Cross ankle over knee","Pull thigh in"],he:["שכב על הגב","הצלב קרסול מעל ברך","משוך ירך פנימה"]}},
+      "pigeon":{emoji:"🧘",name:{en:"Pigeon Prep",he:"יונה"},side:{en:"R then L",he:"ימין ואז שמאל"},time:40,area:"hips",steps:{en:["Bring knee forward","Extend other leg","Square hips"],he:["הבא ברך קדימה","הארך רגל שנייה","יישר אגן"]}},
+      "lunge":{emoji:"🦵",name:{en:"Low Lunge",he:"לאנג' נמוך"},side:{en:"R then L",he:"ימין ואז שמאל"},time:30,area:"hips",steps:{en:["Step one foot forward","Knee over ankle","Hips forward"],he:["צעד רגל אחת קדימה","ברך מעל קרסול","אגן קדימה"]}},
+      "butterfly":{emoji:"🦴",name:{en:"Butterfly",he:"פרפר"},side:{en:"Hold",he:"החזקה"},time:40,area:"hips",steps:{en:["Soles together","Knees open","Hinge forward"],he:["כפות רגליים יחד","ברכיים פתוחות","התכופף קדימה"]}},
+      "frog":{emoji:"✨",name:{en:"Frog",he:"צפרדע"},side:{en:"Hold",he:"החזקה"},time:35,area:"hips",steps:{en:["Widen knees on all fours","Ankles in line","Lower hips"],he:["הרחב ברכיים על ארבע","קרסוליים בקו","הורד אגן"]}},
+      "knee-chest":{emoji:"🦴",name:{en:"Knee to Chest",he:"ברך לחזה"},side:{en:"R then L",he:"ימין ואז שמאל"},time:30,area:"back",steps:{en:["Lie on back","Hug one knee","Other leg long"],he:["שכב על הגב","חבק ברך אחת","רגל שנייה ארוכה"]}},
+      "both-knees":{emoji:"🧘",name:{en:"Both Knees to Chest",he:"שתי ברכיים לחזה"},side:{en:"Hold",he:"החזקה"},time:35,area:"back",steps:{en:["Hug both knees","Rock gently","Massage back"],he:["חבק שתי ברכיים","נדנד בעדינות","עסה את הגב"]}},
+      "floor-cat":{emoji:"🦴",name:{en:"Cat-Cow Floor",he:"חתול-פרה על הרצפה"},side:{en:"Flow",he:"זרימה"},time:40,area:"back",steps:{en:["All fours","Arch and round","With breath"],he:["על ארבע","קשת ועיגול","עם הנשימה"]}},
+      "side-neck":{emoji:"📱",name:{en:"Side Neck Stretch",he:"מתיחת צוואר לצד"},side:{en:"R then L",he:"ימין ואז שמאל"},time:30,area:"neck",steps:{en:["Ear toward shoulder","Hand can assist","No force"],he:["אוזן לכתף","יד יכולה לעזור","בלי כוח"]}},
+      "trap":{emoji:"😌",name:{en:"Upper Trap Stretch",he:"מתיחת טרפז"},side:{en:"R then L",he:"ימין ואז שמאל"},time:30,area:"neck",steps:{en:["Look down to armpit","Hand on head","Breathe"],he:["הבט למטה לבית שחי","יד על הראש","נשום"]}},
+      "doorway":{emoji:"🙆",name:{en:"Doorway Chest",he:"פתיחת חזה בפתח"},side:{en:"Hold",he:"החזקה"},time:35,area:"shoulders",steps:{en:["Forearm on frame","Step through","Open chest"],he:["אמה על המשקוף","צעד דרך","פתח חזה"]}},
+      "blade":{emoji:"✨",name:{en:"Blade Squeezes",he:"לחיצת שכמות"},side:{en:"15 reps",he:"15 חזרות"},time:30,area:"shoulders",steps:{en:["Sit or stand tall","Squeeze blades","Release"],he:["שב או עמוד זקוף","לחץ שכמות","שחרר"]}},
+      "forward-fold":{emoji:"🌅",name:{en:"Standing Forward Fold",he:"כפיפה קדימה"},side:{en:"Hold",he:"החזקה"},time:40,area:"hamstrings",steps:{en:["Hinge at hips","Soft knees","Let head hang"],he:["התכופף מהמותניים","ברכיים רכות","תן לראש ליפול"]}},
+      "runner":{emoji:"🦵",name:{en:"Runner's Lunge",he:"לאנג' רץ"},side:{en:"R then L",he:"ימין ואז שמאל"},time:35,area:"hips",steps:{en:["Step one foot back","Lower knee if wanted","Hands frame foot"],he:["צעד רגל אחורה","הורד ברך אם רוצה","ידיים ליד הרגל"]}},
+      "downdog":{emoji:"🧘",name:{en:"Downward Dog",he:"כלב מביט למטה"},side:{en:"Hold",he:"החזקה"},time:40,area:"full",steps:{en:["Hands and feet planted","Hips high","Pedal feet"],he:["ידיים ורגליים על הרצפה","אגן גבוה","דווש ברגליים"]}},
+      "cobra":{emoji:"🙆",name:{en:"Cobra / Sphinx",he:"קוברה / ספינקס"},side:{en:"Hold",he:"החזקה"},time:30,area:"back",steps:{en:["Lie on belly","Lift chest","Pelvis grounded"],he:["שכב על הבטן","הרם חזה","אגן על הרצפה"]}},
+      "seated-fold":{emoji:"🦴",name:{en:"Seated Forward Fold",he:"כפיפה בישיבה"},side:{en:"Hold",he:"החזקה"},time:40,area:"hamstrings",steps:{en:["Legs extended","Hinge from hips","Reach toward feet"],he:["רגליים מתוחות","התכופף מהמותניים","הושט לכיוון הרגליים"]}}
+    };
+
+    const ROUTINES = {
+      "wake-beginner":{name:{en:"Wake Up Flow",he:"זרימה להתעוררות"},area:"full",difficulty:"beginner",duration:5,poses:["wide-fold","quad","chest","twist","reach","side","neck-roll","breath"]},
+      "posture-beginner":{name:{en:"Posture Reset",he:"איפוס יציבה"},area:"shoulders",difficulty:"beginner",duration:4,poses:["catcow","chin","cactus","upperback","shoulder-roll"]},
+      "sleep-beginner":{name:{en:"Sleep Flow",he:"זרימת שינה"},area:"full",difficulty:"beginner",duration:8,poses:["child","happy","supine-twist","legs-wall","savasana"]},
+      "hips-beginner":{name:{en:"Hip Opener",he:"פתיחת ירכיים"},area:"hips",difficulty:"beginner",duration:6,poses:["fig4","lunge","butterfly","knee-chest","child"]},
+      "hips-intermediate":{name:{en:"Deep Hips",he:"ירכיים עמוקות"},area:"hips",difficulty:"intermediate",duration:8,poses:["fig4","pigeon","lunge","butterfly","frog","happy"]},
+      "hips-advanced":{name:{en:"Hip Mobility Pro",he:"גמישות ירכיים מתקדמת"},area:"hips",difficulty:"advanced",duration:10,poses:["pigeon","frog","lunge","fig4","butterfly","runner","downdog"]},
+      "back-beginner":{name:{en:"Lower Back Relief",he:"הקלת גב תחתון"},area:"back",difficulty:"beginner",duration:5,poses:["knee-chest","both-knees","supine-twist","floor-cat","child"]},
+      "back-intermediate":{name:{en:"Spine Flow",he:"זרימת עמוד שדרה"},area:"back",difficulty:"intermediate",duration:7,poses:["floor-cat","cobra","supine-twist","child","seated-fold","twist"]},
+      "neck-beginner":{name:{en:"Tech Neck Fix",he:"תיקון צוואר טק"},area:"neck",difficulty:"beginner",duration:4,poses:["chin","side-neck","trap","doorway","blade"]},
+      "shoulders-beginner":{name:{en:"Shoulder Release",he:"שחרור כתפיים"},area:"shoulders",difficulty:"beginner",duration:5,poses:["shoulder-roll","cactus","chest","doorway","blade"]},
+      "ham-beginner":{name:{en:"Hamstring Ease",he:"הקלת מסטרינגס"},area:"hamstrings",difficulty:"beginner",duration:5,poses:["wide-fold","forward-fold","legs-wall","seated-fold","breath"]},
+      "full-intermediate":{name:{en:"Full Body Flow",he:"זרימת כל הגוף"},area:"full",difficulty:"intermediate",duration:12,poses:["forward-fold","runner","downdog","cobra","seated-fold","supine-twist","savasana"]},
+      "full-advanced":{name:{en:"Expert Mobility",he:"גמישות מומחים"},area:"full",difficulty:"advanced",duration:15,poses:["downdog","pigeon","frog","cobra","runner","seated-fold","supine-twist","legs-wall","savasana"]}
+    };
+
+    Object.assign(POSES, window.EXTRA_POSES||{}); Object.assign(ROUTINES, window.EXTRA_ROUTINES||{});
+    window.AREA_ICON={
+      neck:'<circle cx="12" cy="6" r="3.2"/><path d="M10.6 9.4v2.6M13.4 9.4v2.6M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>',
+      shoulders:'<circle cx="12" cy="5.5" r="3"/><path d="M3 20l2.2-7c.4-1.3 1.6-2.2 3-2.2h7.6c1.4 0 2.6.9 3 2.2L21 20"/>',
+      back:'<path d="M12 3v18M8.5 6h7M9 10h6M8.5 14h7M9 18h6"/>',
+      hips:'<path d="M3.5 8.5c3.2-2.2 5.8-2.2 8.5 0 2.7-2.2 5.3-2.2 8.5 0V12c0 4-3.2 6.8-8.5 9-5.3-2.2-8.5-5-8.5-9z"/>',
+      hamstrings:'<path d="M9 3h5c1.2 5.5.2 9.5-1 12.5L14.5 21h-5M9 3c0 5.5 1 9 2.500 12L10 21"/>',
+      hands:'<path d="M8 21v-8.5L6.500 10a1.300 1.300 0 012.200-1.300L10 11V4.500a1.300 1.300 0 012.600 0V10.500V3.800a1.300 1.300 0 012.600 0V10.500V5a1.300 1.300 0 012.600 0V15c0 3.500-2 6-5.500 6z"/>',
+      legs:'<path d="M7 3h6l.5 9-1 4.500 3 1.500c1.500.8 2 2.500.8 3.500H6c-1 0-1.500-1-1-2l2.500-2.500z"/>',
+      full:'<circle cx="12" cy="4.500" r="2.300"/><path d="M12 8v7M12 11l-4.500 3M12 11l4.500 3M12 15l-3 6M12 15l3 6"/>'};
+    window.fallbackPose=function(key){
+      const p=(window.POSES_REF||{})[key], a=(p&&p.area)||'full';
+      const gid='fb'+Math.random().toString(36).slice(2,7);
+      return `<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a63"/><stop offset="1" stop-color="#6b3f8f"/></linearGradient></defs><rect width="240" height="180" fill="url(#${gid})"/><circle cx="120" cy="82" r="46" fill="rgba(255,255,255,.1)"/><g transform="translate(90 52) scale(2.5)" fill="none" stroke="#f1e8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${window.AREA_ICON[a]||window.AREA_ICON.full}</g></svg>`;
+    };
+    window.POSES_REF=POSES;
+    function startPose(id){const p=POSES[id];if(!p)return;current={name:p.name,area:p.area,difficulty:"beginner",duration:Math.ceil(p.time/60),poses:[id]};idx=0;go("player");loadPose();setTimeout(()=>{if(!playing)toggle();},500);}
+    function showCare(id,cb){const r=ROUTINES[id];if(!r||!r.care){cb();return;}
+      const m=document.getElementById("careModal");document.getElementById("careTitle").textContent=routName(r);
+      document.getElementById("careText").textContent=(r.note&&(r.note[lang]||r.note.en))||"";
+      document.getElementById("careOk").textContent=lang==='he'?'הבנתי, מתחילים':'I understand, start';
+      document.getElementById("careNo").textContent=lang==='he'?'ביטול':'Cancel';
+      m.classList.add("show");history.pushState({o:1},"");window._careCb=cb;}
+    function careGo(ok){document.getElementById("careModal").classList.remove("show");const cb=window._careCb;window._careCb=null;if(ok&&cb)cb();}
+
+    history.replaceState({s:"home"},"");
+    window.addEventListener("popstate",e=>{
+      const ov=document.querySelectorAll(".overlay.show");
+      if(ov.length){ov.forEach(o=>o.classList.remove("show"));window._careCb=null;return;}
+      const st=e.state||{s:"home"};
+      if(!st.s)return;
+      const cur=document.querySelector(".screen.on");
+      if(cur&&cur.id==="player"){clearInterval(timer);playing=false;FIG.stop();}
+      go(st.s,true);
+    });
+
+    // ---- native (Android) back button: always go back one screen; exit only from home with double press ----
+    let _lastBack=0;
+    function showToast(msg){let t=document.getElementById("bkToast");if(!t){t=document.createElement("div");t.id="bkToast";t.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(30,26,38,.92);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:9999;transition:opacity .3s";document.body.appendChild(t);}t.textContent=msg;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,1800);}
+    function nativeBack(){
+      const ov=document.querySelectorAll(".overlay.show");
+      if(ov.length){ov.forEach(o=>o.classList.remove("show"));window._careCb=null;return;}
+      const cur=document.querySelector(".screen.on");
+      if(cur&&cur.id!=="home"){
+        if(cur.id==="player"){clearInterval(timer);playing=false;FIG.stop();}
+        navStack.pop();let prev=navStack[navStack.length-1]||"home";if(prev==="player")prev="home";
+        go(prev,true);navStack.pop();if(navStack[navStack.length-1]!==prev)navStack.push(prev);return;
+      }
+      if(Date.now()-_lastBack<2000){const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(A&&A.exitApp)A.exitApp();return;}
+      _lastBack=Date.now();showToast(lang==="he"?"לחץ שוב ליציאה":"Press back again to exit");
+    }
+    (function(){const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",nativeBack);})();
+    let libMode="routines";
+    function setLibMode(m){libMode=m;document.getElementById("modeR").classList.toggle("on",m==="routines");document.getElementById("modeE").classList.toggle("on",m==="exercises");document.getElementById("libDiff").style.display=m==="exercises"?"none":"";renderLibrary();}
+    let current=null,idx=0,left=0,playing=false,timer=null,voice=true;
+    let activeDiff="all",libDiff="all",areaFilter=null,customPoses=[];
+    function load(){try{const s=JSON.parse(localStorage.getItem("flexora")||"{}");return{streak:s.streak||0,sessions:s.sessions||0,minutes:s.minutes||0,routines:s.routines||0,lastDate:s.lastDate||null,areas:s.areas||{},customs:s.customs||{},days:s.days||[]};}catch{return{streak:12,sessions:0,minutes:0,routines:0,lastDate:null,areas:{},customs:{}}};}
+    function save(d){localStorage.setItem("flexora",JSON.stringify(d));}
+    let store=load();
+    (function(){const today=new Date().toDateString();if(store.lastDate&&store.lastDate!==today){const y=new Date();y.setDate(y.getDate()-1);if(store.lastDate!==y.toDateString())store.streak=0;}})();
+
+    const navStack=["home"];
+    function go(name,fromPop){if(navStack[navStack.length-1]!==name){navStack.push(name);if(navStack.length>30)navStack.shift();}document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(name).classList.add("on");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===name));document.getElementById("nav").style.display=(name==="player"||name==="builder")?"none":"flex";if(name==="library")renderLibrary();if(name==="progress")renderProgress();if(name==="builder")renderBuilder();if(name==="home")renderHome();if(!fromPop&&(history.state||{}).s!==name)history.pushState({s:name},"");}
+    function setDiff(el){document.querySelectorAll("#diffFilters .chip").forEach(c=>c.classList.remove("on"));el.classList.add("on");activeDiff=el.dataset.d;renderHome();}
+    function setLibDiff(el){document.querySelectorAll("#libDiff .chip").forEach(c=>c.classList.remove("on"));el.classList.add("on");libDiff=el.dataset.d;renderLibrary();}
+    function filterArea(a){areaFilter=a;activeDiff="all";document.querySelectorAll("#diffFilters .chip").forEach(c=>c.classList.toggle("on",c.dataset.d==="all"));go("library");renderLibrary();}
+
+    function poseName(p){return p.name[lang]||p.name.en;}
+    function poseSide(p){return p.side[lang]||p.side.en;}
+    function poseSteps(p){return p.steps[lang]||p.steps.en;}
+    function routName(r){return r.name[lang]||r.name.en;}
+
+    function makeItem(id,r){
+      const first=POSES[r.poses[0]]||{emoji:"🧘"};
+      return `<div class="item" onclick="start('${id}')">
+        <div class="ico" style="background:rgba(143,109,245,.15)">${thumb(r.poses[0])}</div>
+        <div class="info"><h3>${routName(r)}</h3><p>${r.poses.length} · ${t('areas')[r.area]||r.area}</p></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <span class="diff ${r.difficulty}">${t(r.difficulty)}</span>
+          <span class="time">${r.duration} ${lang==='he'?'דק׳':'min'}</span>
+        </div></div>`;
+    }
+    function renderHome(){
+      const list=document.getElementById("homeList");let html="";
+      Object.entries(ROUTINES).forEach(([id,r])=>{if(r.care||r.auto)return;if(activeDiff!=="all"&&r.difficulty!==activeDiff)return;html+=makeItem(id,r);});
+      Object.entries(store.customs).forEach(([id,r])=>{html+=makeItem(id,r);});
+      list.innerHTML=html||`<p style='color:var(--muted);font-size:13px'>—</p>`;
+      const wake=ROUTINES["wake-beginner"];
+      document.getElementById("heroPoses").innerHTML="";
+      const hv=wake.poses.find(p=>window.POSE_VIDEOS[p])||Object.keys(window.POSE_VIDEOS)[0];
+      document.getElementById("heroCard").style.backgroundImage=`linear-gradient(0deg,rgba(15,12,21,.96) 22%,rgba(15,12,21,.35) 62%,rgba(15,12,21,.1)),url(videos/${hv}.jpg)`;
+      // week dots
+      const he=lang==='he',names=he?['א','ב','ג','ד','ה','ו','ש']:['S','M','T','W','T','F','S'];
+      const now=new Date(),sun=new Date(now);sun.setDate(now.getDate()-now.getDay());
+      let wk="";for(let i=0;i<7;i++){const d=new Date(sun);d.setDate(sun.getDate()+i);const done=store.days.includes(d.toDateString()),isT=d.toDateString()===now.toDateString();
+        wk+=`<div class="wd ${done?'done':''} ${isT?'today':''}"><div class="dot">${done?'✓':''}</div><span>${names[i]}</span></div>`;}
+      document.getElementById("weekCard").innerHTML=`<div class="wk-h"><b>${he?'השבוע שלך':'Your week'}</b><span>🔥 ${store.streak}</span></div><div class="wk-r">${wk}</div>`;
+      // carousel
+      document.getElementById("secFor").textContent=he?'שגרות בשבילך':'Picked for you';
+      document.getElementById("carousel").innerHTML=Object.entries(ROUTINES).filter(([id,r])=>!r.care&&!r.auto&&r.difficulty==="beginner").map(([id,r])=>{const vp=r.poses.find(p=>window.POSE_VIDEOS[p]);
+        const bg=vp?`<img src="videos/${vp}.jpg" alt="">`:thumb(r.poses[0]);
+        return `<div class="rcard" onclick="start('${id}')"><div class="rbg">${bg}</div><div class="rtx"><b>${routName(r)}</b><span>${r.duration} ${he?'דק׳':'min'} · ${t(r.difficulty)}</span></div></div>`;}).join("");
+      document.getElementById("secCare").textContent=he?'כאבים וטיפול':'Pain relief';
+      document.getElementById("careCarousel").innerHTML=Object.entries(ROUTINES).filter(([id,r])=>r.care).map(([id,r])=>`<div class="rcard care" onclick="start('${id}')"><div class="rbg">${thumb(r.poses[0])}</div><div class="rtx"><b>${routName(r)}</b><span>${r.duration} ${he?'דק׳':'min'}</span></div></div>`).join("");
+      document.querySelectorAll("#carousel .rbg svg, #careCarousel .rbg svg").forEach(v=>v.setAttribute("preserveAspectRatio","xMidYMid slice"));
+    }
+    function renderLibrary(){
+      const q=(document.getElementById("q").value||"").toLowerCase();
+      const list=document.getElementById("libList");let html="";
+      if(libMode==="exercises"){
+        const ex=Object.entries(POSES).filter(([id,p])=>(!areaFilter||p.area===areaFilter)&&(!q||poseName(p).toLowerCase().includes(q)||id.includes(q)));
+        list.innerHTML=ex.map(([id,p])=>`<div class="item" onclick="startPose('${id}')"><div class="ico" style="background:rgba(143,109,245,.15)">${thumb(id)}</div><div class="info"><h3>${poseName(p)}</h3><p>${poseSide(p)} · ${t('areas')[p.area]||p.area}</p></div><span class="time">${p.time}${lang==='he'?' שנ׳':'s'}</span></div>`).join("")||`<p style='color:var(--muted)'>—</p>`;
+        return;
+      }
+      const all={...ROUTINES,...store.customs};
+      Object.entries(all).forEach(([id,r])=>{
+        if(libDiff!=="all"&&r.difficulty!==libDiff)return;
+        if(areaFilter&&r.area!==areaFilter&&r.area!=="full")return;
+        const nm=routName(r).toLowerCase();
+        if(q&&!nm.includes(q)&&!r.area.includes(q))return;
+        html+=makeItem(id,r);
+      });
+      list.innerHTML=html||`<p style='color:var(--muted)'>—</p>`;
+    }
+    function renderProgress(){
+      document.getElementById("streak").textContent=store.streak;
+      document.getElementById("sessions").textContent=store.sessions;
+      document.getElementById("minutes").textContent=store.minutes;
+      document.getElementById("routinesDone").textContent=store.routines;
+      const areas=["neck","shoulders","back","hips","hamstrings","full"];
+      let miss=[];
+      document.getElementById("radar").innerHTML=areas.map(a=>{
+        const done=store.areas[a]; if(!done)miss.push(t('areas')[a]);
+        return `<div class="rchip ${done?"ok":"miss"}">${t('areas')[a]} ${done?"✓":"·"}</div>`;
+      }).join("");
+      document.getElementById("radarTip").textContent=miss.length?t('tip')(miss[0]):t('balanced');
+      const pct=Math.min(99,70+store.sessions*2);
+      document.getElementById("flexVal").textContent=pct+"%";
+      document.getElementById("ringArc").setAttribute("stroke-dashoffset",327-(327*pct/100));
+    }
+
+    function start(id){
+      const go2=()=>{current=ROUTINES[id]||store.customs[id]; if(!current)return;
+        idx=0; go("player"); loadPose();
+        setTimeout(()=>{if(!playing)toggle();},500);};
+      showCare(id,go2);
+    }
+    function loadPose(){
+      const pid=current.poses[idx];
+      const p=POSES[pid]||{emoji:"🧘",name:{en:pid,he:pid},side:{en:"Hold",he:"החזקה"},time:30,steps:{en:["Hold"],he:["החזק"]}};
+      FIG.play(document.getElementById("pVisual"),pid);
+      document.getElementById("pName").textContent=poseName(p);
+      document.getElementById("pSide").textContent=poseSide(p);
+      document.getElementById("pSteps").innerHTML=`<strong>${t('how')}</strong><ol>${poseSteps(p).map(s=>`<li>${s}</li>`).join("")}</ol>`;
+      left=p.time; updateTimer();
+      document.getElementById("pFill").style.width=((idx/current.poses.length)*100)+"%";
+      if(voice)speak(poseName(p)+". "+poseSide(p));
+    }
+    function updateTimer(){const m=Math.floor(left/60),s=left%60;document.getElementById("pTimer").textContent=m+":"+s.toString().padStart(2,"0");}
+    function toggle(){playing=!playing;document.getElementById("playBtn").innerHTML=playing?IC.pause:IC.play;FIG.setPaused(!playing);if(playing){timer=setInterval(()=>{left--;updateTimer();if(left<=0){if(idx<current.poses.length-1){idx++;loadPose();}else{clearInterval(timer);playing=false;finish();}}},1000);}else clearInterval(timer);}
+    function next(){if(idx<current.poses.length-1){idx++;loadPose();}else finish();}
+    function prev(){if(idx>0){idx--;loadPose();}}
+    function exitPlayer(){clearInterval(timer);playing=false;FIG.stop();go("home");}
+    function finish(){
+      clearInterval(timer);playing=false;FIG.stop();
+      const today=new Date().toDateString();
+      if(!store.days.includes(today)){store.days.push(today);store.days=store.days.slice(-30);}
+      if(store.lastDate!==today){store.streak=(store.lastDate?store.streak+1:1);store.lastDate=today;}
+      store.sessions++;store.minutes+=current.duration||5;store.routines++;
+      store.areas[current.area]=true;
+      if(current.area==="full")["neck","shoulders","back","hips","hamstrings"].forEach(a=>store.areas[a]=true);
+      save(store);
+      document.getElementById("doneStreak").textContent=`🔥 ${store.streak} ${lang==='he'?'ימים ברצף':'day streak'}`;
+document.getElementById("done").classList.add("show");history.pushState({o:1},"");
+      (function(){const c=document.getElementById("confetti");if(!c)return;c.innerHTML="";const cols=["#9a78ff","#ff7ad9","#ffd166","#7ae7ff","#fff"];
+        for(let i=0;i<46;i++){const e=document.createElement("i");e.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*0.6}s;animation-duration:${2+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)`;c.appendChild(e);}
+        setTimeout(()=>c.innerHTML="",4500);})();
+      if(voice)speak(lang==='he'?"כל הכבוד. האימון הסתיים.":"Amazing work. Session complete.");
+    }
+    function closeDone(){document.getElementById("done").classList.remove("show");go("home");renderHome();}
+    function toggleVoice(){voice=!voice;document.getElementById("voiceBtn").innerHTML=voice?IC.vol:IC.mute;}
+    function speak(t){if(!voice||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang==='he'?'he-IL':'en-US';u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}
+
+    // ========== Drag & Drop Builder ==========
+    let dragIdx = null;
+    function renderBuilder(){
+      const list=document.getElementById("builderList");
+      list.innerHTML=customPoses.map((pid,i)=>{
+        const p=POSES[pid];
+        return `<div class="b-item" draggable="true" data-i="${i}" ondragstart="onDragStart(event)" ondragover="onDragOver(event)" ondrop="onDrop(event)" ondragend="onDragEnd(event)">
+          <span class="handle">☰</span>
+          <span class="name">${p.emoji} ${poseName(p)}</span>
+          <span class="sec">${p.time}s</span>
+          <button onclick="removePose(${i})">✕</button>
+        </div>`;
+      }).join("") || `<p style='color:var(--muted);font-size:13px'>—</p>`;
+      document.getElementById("addPoses").innerHTML=Object.entries(POSES).map(([id,p])=>
+        `<div class="item" onclick="addPose('${id}')"><div class="ico">${thumb(id)}</div><div class="info"><h3>${poseName(p)}</h3><p>${t('areas')[p.area]} · ${p.time}s</p></div><span style="color:var(--teal);font-weight:700">+</span></div>`
+      ).join("");
+    }
+    function onDragStart(e){ dragIdx=+e.currentTarget.dataset.i; e.currentTarget.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; }
+    function onDragOver(e){ e.preventDefault(); e.currentTarget.classList.add('drop-target'); }
+    function onDrop(e){
+      e.preventDefault();
+      const to=+e.currentTarget.dataset.i;
+      if(dragIdx===null||dragIdx===to)return;
+      const item=customPoses.splice(dragIdx,1)[0];
+      customPoses.splice(to,0,item);
+      renderBuilder();
+    }
+    function onDragEnd(e){ document.querySelectorAll('.b-item').forEach(el=>{el.classList.remove('dragging','drop-target');}); dragIdx=null; }
+    function addPose(id){customPoses.push(id);renderBuilder();}
+    function removePose(i){customPoses.splice(i,1);renderBuilder();}
+    function saveCustom(){
+      if(customPoses.length<2){alert(t('need2'));return;}
+      const name=document.getElementById("customName").value|| (lang==='he'?'שגרה שלי':'My Custom');
+      const id="custom-"+Date.now();
+      const dur=Math.round(customPoses.reduce((s,p)=>s+(POSES[p].time||30),0)/60)||5;
+      store.customs[id]={name:{en:name,he:name},area:"full",difficulty:"beginner",duration:dur,poses:[...customPoses]};
+      save(store); customPoses=[]; alert(t('saved')); go("library");
+    }
+
+    applyLang();
+  </script>
+<script>addEventListener('load',()=>setTimeout(()=>{try{startPose('calf-wall')}catch(e){}},500));</script></body>
+</html>
