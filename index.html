@@ -372,6 +372,7 @@ const FIG = (() => {
     skin: '#e8b99f', skinF: '#c99a82', cloth: '#1c1c23', clothF: '#121217', edge: '#3a3a47',
     hair: '#3b2a23', mat: '#2a2a32'
   };
+  let UID = 'g0', HQ = false;
   const pt = (p, len, deg) => { const r = deg * Math.PI / 180; return [p[0] + len * Math.cos(r), p[1] + len * Math.sin(r)]; };
   const f1 = n => Math.round(n * 10) / 10;
 
@@ -396,38 +397,46 @@ const FIG = (() => {
     return o;
   }
   function leg(J, far) {
-    const cl = far ? C.clothF : C.cloth, sk = far ? C.skinF : C.skin, e = far ? null : C.edge;
+    const cl = far ? C.clothF : C.cloth, sk = far ? C.skinF : C.skin;
     const fv = [J.toe[0] - J.ank[0], J.toe[1] - J.ank[1]], fl = Math.hypot(fv[0], fv[1]) || 1;
     const heel = [J.ank[0] - fv[0] / fl * 2.2, J.ank[1] - fv[1] / fl * 2.2];
-    return capsule(J.hip, J.knee, 10.2, 7.4, cl, e) + capsule(J.knee, J.ank, 7, 4.8, cl, e) +
-      `<circle cx="${f1(J.knee[0])}" cy="${f1(J.knee[1])}" r="6.6" fill="${cl}"/>` +
-      capsule(heel, J.toe, 3.7, 2.3, sk, null, false) + `<circle cx="${f1(J.toe[0])}" cy="${f1(J.toe[1])}" r="1.5" fill="${sk}"/>` +
-      `<circle cx="${f1(J.ank[0])}" cy="${f1(J.ank[1])}" r="3.5" fill="${sk}"/>`;
+    return capsule(J.hip, J.knee, 9.4, 6.9, cl, null, false) + capsule(J.knee, J.ank, 6.7, 4.4, cl, null, false) +
+      capsule(heel, J.toe, 3.5, 2.2, sk, null, false) + `<circle cx="${f1(J.toe[0])}" cy="${f1(J.toe[1])}" r="1.5" fill="${sk}"/>` +
+      `<circle cx="${f1(J.ank[0])}" cy="${f1(J.ank[1])}" r="3.4" fill="${sk}"/>`;
+  }
+  function creases(J, g) {
+    const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; };
+    const fold = (c, p, q) => {
+      const u1 = unit(c, p), u2 = unit(c, q), bx = u1[0] + u2[0], by = u1[1] + u2[1], bl = Math.hypot(bx, by);
+      if (bl > 1.55 || bl < .05) return '';
+      const ux = bx / bl, uy = by / bl, px = -uy, py = ux, k = (1.55 - bl) * 2.6 + 1.2;
+      return [-2.6, 0, 2.6].map(o => `<path d="M${f1(c[0] + ux * 2.5 + px * o)} ${f1(c[1] + uy * 2.5 + py * o)} q${f1(ux * k)} ${f1(uy * k)} ${f1(ux * k * 1.5 + px * o * .3)} ${f1(uy * k * 1.5 + py * o * .3)}" stroke="#55556a" stroke-opacity=".32" stroke-width=".8" fill="none" stroke-linecap="round"/>`).join('');
+    };
+    return fold(J.knee, J.hip, J.ank);
   }
   function arm(J, far) {
     const sk = far ? C.skinF : C.skin;
     const hv = [J.hand[0] - J.wr[0], J.hand[1] - J.wr[1]], hl = Math.hypot(hv[0], hv[1]) || 1;
     const th = [J.wr[0] + hv[0] * .45 - hv[1] / hl * 1.8, J.wr[1] + hv[1] * .45 + hv[0] / hl * 1.8];
-    return capsule(J.sh, J.el, 4.8, 3.8, sk) + capsule(J.el, J.wr, 3.8, 2.8, sk) +
-      capsule(J.wr, J.hand, 3, 1.9, sk, null, false) + capsule(J.wr, th, 1.6, 1.1, sk, null, false) +
-      `<circle cx="${f1(J.el[0])}" cy="${f1(J.el[1])}" r="3.6" fill="${sk}"/>`;
+    return capsule(J.sh, J.el, 4.5, 3.6, sk, null, false) + capsule(J.el, J.wr, 3.6, 2.7, sk, null, false) +
+      capsule(J.wr, J.hand, 2.9, 1.9, sk, null, false) + capsule(J.wr, th, 1.5, 1.1, sk, null, false);
   }
   function head(J, rot, sway) {
-    const sw = f1((sway || 0) * 14);
+    const sw = f1((sway || 0) * 12);
     return `<g transform="translate(${f1(J.head[0])} ${f1(J.head[1])}) rotate(${f1(rot)})">` +
-      `<g transform="rotate(${sw} -6 -5)"><path d="M-6 -5 C-18 -6 -22 4 -18 15" stroke="${C.hair}" stroke-width="5" fill="none" stroke-linecap="round"/>` +
-      `<path d="M-7 -5 C-17 -5.5 -20 3 -17 12" stroke="#6b4a3a" stroke-opacity=".55" stroke-width="1.2" fill="none" stroke-linecap="round"/>` +
-      `<ellipse cx="-6.4" cy="-5.4" rx="2" ry="2.3" fill="#c0392b" opacity=".0"/></g>` +
-      `<ellipse cx="0" cy="0" rx="8" ry="9.2" fill="${C.skin}"/>` +
-      `<path d="M6.6 0.6 L11.4 4.8 L6.4 5.4Z" fill="${C.skin}"/>` +
-      `<ellipse cx="3.6" cy="3.6" rx="2.3" ry="1.5" fill="#e58e86" opacity=".38"/>` +
-      `<path d="M-8 3 C-10 -9 1 -11.8 7.2 -6 C3 -6.8 0 -3.2 -2.6 0.6 C-4.6 2.6 -6.6 4.6 -8 3Z" fill="${C.hair}"/>` +
-      `<path d="M-6 -6 C-3 -9.6 2 -10 5 -7.4" stroke="#7a5543" stroke-opacity=".6" stroke-width="1" fill="none" stroke-linecap="round"/>` +
-      `<ellipse cx="-2.8" cy="1.6" rx="1.5" ry="2.1" fill="#d9a58b"/>` +
-      `<path d="M2.2 -3.2 L5.6 -3.5" stroke="#3a2a22" stroke-width=".9" stroke-linecap="round"/>` +
-      `<ellipse cx="4.2" cy="-1.2" rx="1.35" ry="1.1" fill="#fff"/><circle cx="4.5" cy="-1.2" r=".78" fill="#3a2a22"/>` +
-      `<path d="M2.7 -2.4 Q4.2 -3.2 5.7 -2.4" stroke="#2a1d17" stroke-width=".7" fill="none" stroke-linecap="round"/>` +
-      `<path d="M3.2 5.7 Q5 6.5 6.7 5.5" stroke="#c0655f" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`;
+      `<g transform="rotate(${sw} -6 -6)">` +
+      `<path d="M-5 -8.4 C-13 -10.5 -22 -4 -21.5 8 C-21 14.5 -18 17.5 -16.6 15.2 C-17.6 8 -15.4 0.5 -7 -3.2Z" fill="${C.hair}"/>` +
+      `<path d="M-7 -8 C-14 -9 -19.5 -3 -19.2 6" stroke="#8a634f" stroke-opacity=".5" stroke-width="1" fill="none" stroke-linecap="round"/>` +
+      `<ellipse cx="-6.2" cy="-6.6" rx="2.1" ry="2.6" fill="#2a1f1a"/></g>` +
+      `<ellipse cx="0" cy="0.4" rx="7.7" ry="9" fill="${C.skin}"/>` +
+      `<path d="M6.4 1.8 Q9.6 3.4 7.6 5 L6.2 4.8Z" fill="${C.skin}"/>` +
+      `<ellipse cx="3.4" cy="3.6" rx="2.4" ry="1.5" fill="#e58e86" opacity=".32"/>` +
+      `<path d="M-8 2.6 C-10.4 -9.4 1 -12 7 -5.6 C3.4 -7 0 -4.4 -2.4 -0.4 C-4.2 2 -6.4 4 -8 2.6Z" fill="${C.hair}"/>` +
+      `<path d="M-5.5 -6.4 C-3 -9.6 1.5 -10 4.6 -7.6" stroke="#8a634f" stroke-opacity=".55" stroke-width=".9" fill="none" stroke-linecap="round"/>` +
+      `<ellipse cx="-2.6" cy="1.8" rx="1.4" ry="2" fill="#d9a58b"/>` +
+      `<path d="M2.4 -3.3 Q4.2 -4.3 5.8 -3.5" stroke="#4a3328" stroke-opacity=".8" stroke-width=".65" fill="none" stroke-linecap="round"/>` +
+      `<ellipse cx="4.3" cy="-1" rx="1.4" ry="1.15" fill="#fff"/><circle cx="4.55" cy="-1" r=".85" fill="#4a3328"/><circle cx="4.85" cy="-1.3" r=".28" fill="#fff"/>` +
+      `<path d="M3.4 5.7 Q5.1 6.9 6.9 5.5" stroke="#c0655f" stroke-width="1" fill="none" stroke-linecap="round"/></g>`;
   }
 
   const P = {};
@@ -520,7 +529,7 @@ const FIG = (() => {
     MOT[k] = v.mot || (v.alias && MOT[v.alias]) || DEF;
   });
   Object.entries(window.FIG_ALIAS || {}).forEach(([k, base]) => { if (!P[k] && P[base]) { P[k] = P[base]; MOT[k] = MOT[base] || DEF; } });
-  function geom(key, e) {
+  function geom(key, e, tb) {
     const p = P[key] || P.breath, m = MOT[key] || DEF;
     const d = (v, dv) => v + (dv || 0) * e;
     const sp = [d(p.s[0], m.s && m.s[0]), d(p.s[1], m.s && m.s[1])], n = d(p.n, m.n);
@@ -531,6 +540,7 @@ const FIG = (() => {
       const fd = m.F && m.F[k] !== undefined ? m.F[k] : (m.N && m.N[k]);
       F[k] = d(F0[k], fd);
     });
+    const br = tb ? Math.sin(tb / 1500 * Math.PI * 2) : 0; sp[0] += br * .35; sp[1] += br * .9;
     const hip = [0, 0], mid = pt(hip, L.sp, sp[0]), sh = pt(mid, L.sp, sp[1]), headC = pt(sh, L.hd, n);
     const hrBase = p.hr !== undefined ? p.hr : P0hr(p);
     const hr = p.hr !== undefined ? d(p.hr, m.hr) : d(p.n + 90, m.hr !== undefined ? m.hr : m.n);
@@ -547,20 +557,32 @@ const FIG = (() => {
     const w = x1 - x0, h = y1 - y0;
     return LAYOUT[key] = { x0, x1, y0, y1, w, h, s: Math.min(1.2, 200 / w, 136 / h), cx: (x0 + x1) / 2 };
   }
-  function body(key, e) {
-    const g = geom(key, e), Y = layout(key), p = g.p;
+  function contact(x, y, rx, ry, op) { return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${rx}" ry="${ry}" fill="#000" opacity="${op}"${HQ ? ` filter="url(#${UID}b)"` : ''}/>`; }
+  function body(key, e, tb) {
+    const g = geom(key, e, tb), Y = layout(key), p = g.p;
     let prop = '';
-    if (p.prop === 'wall') prop = `<rect x="${f1(Y.x1 + 1)}" y="${f1(Y.y0 - 60)}" width="40" height="${f1(Y.h + 62)}" fill="#e2d4e6"/><rect x="${f1(Y.x1 + 1)}" y="${f1(Y.y0 - 60)}" width="2.2" height="${f1(Y.h + 62)}" fill="#c9b6ce"/>`;
+    const wallTop = f1(Y.y0 - 60), wallH = f1(Y.h + 62);
+    if (p.prop === 'wall') prop = `<rect x="${f1(Y.x1 + 1)}" y="${wallTop}" width="40" height="${wallH}" fill="url(#${UID}w)"/><rect x="${f1(Y.x1 + 1)}" y="${wallTop}" width="2.4" height="${wallH}" fill="#c9b6ce"/><rect x="${f1(Y.x1 + 1)}" y="${f1(Y.y1 - 3)}" width="40" height="3" fill="#bba7c2" opacity=".55"/>`;
     if (p.prop === 'door') prop = `<rect x="${f1(Y.x1 + 6)}" y="${f1(Y.y0 - 40)}" width="7" height="${f1(Y.h + 42)}" fill="#d9c9de"/><rect x="${f1(Y.x1 + 13)}" y="${f1(Y.y0 - 40)}" width="40" height="${f1(Y.h + 42)}" fill="#efe6f2"/>`;
     if (p.prop === 'chair') prop = `<rect x="-16" y="9" width="52" height="5" rx="2" fill="#8b7a94"/><rect x="-12" y="14" width="4" height="${f1(Y.y1 - 14)}" fill="#75647e"/><rect x="28" y="14" width="4" height="${f1(Y.y1 - 14)}" fill="#75647e"/>`;
-    if (p.prop === 'wallL') prop = `<rect x="${f1(Y.x0 - 42)}" y="${f1(Y.y0 - 60)}" width="40" height="${f1(Y.h + 62)}" fill="#e2d4e6"/><rect x="${f1(Y.x0 - 2.2)}" y="${f1(Y.y0 - 60)}" width="2.2" height="${f1(Y.h + 62)}" fill="#c9b6ce"/>`;
+    if (p.prop === 'wallL') prop = `<rect x="${f1(Y.x0 - 42)}" y="${wallTop}" width="40" height="${wallH}" fill="url(#${UID}w)"/><rect x="${f1(Y.x0 - 2.4)}" y="${wallTop}" width="2.4" height="${wallH}" fill="#c9b6ce"/>`;
     const JN = { hip: g.hip, sh: g.sh, ...g.nj }, JF = { hip: g.hip, sh: g.sh, ...g.fj };
     let dy = 0;
     if (p.pin) { const low = q => Math.max(q.nj.ank[1], q.nj.toe[1], q.fj.ank[1], q.fj.toe[1]); dy = low(geom(key, 0)) - low(g); }
-    return `<g transform="translate(0 ${f1(dy)})">` + prop + arm(JF, true) + leg(JF, true) +
-      capsule(g.hip, g.mid, 10, 8, C.cloth, C.edge) + capsule(g.mid, g.sh, 8, 9.4, C.cloth, C.edge) +
-      capsule(g.sh, g.headC, 3.8, 3.6, C.skin) + head({ head: g.headC }, g.hr, e - 0.5) +
-      leg(JN, false) + arm(JN, false) + '</g>';
+    let cs = '';
+    const gy = Y.y1 - .4;
+    [JF, JN].forEach((J, i) => {
+      const op = i ? .42 : .3;
+      const yy = Math.max(J.ank[1], J.toe[1]) + dy; if (yy > Y.y1 - 6) cs += contact((J.ank[0] + J.toe[0]) / 2, gy, 8.5, 1.7, op);
+      const hy = J.hand[1] + dy;
+      if (hy > Y.y1 - 6) cs += contact(J.hand[0], gy, 6, 1.4, op);
+      if (p.prop === 'wall' && Math.abs(J.hand[0] - (Y.x1 + 1)) < 5) cs += `<ellipse cx="${f1(Y.x1 + 2)}" cy="${f1(hy)}" rx="1.8" ry="6" fill="#000" opacity="${i ? .2 : .13}"${HQ ? ` filter="url(#${UID}b)"` : ''}/>`;
+    });
+    const fig = arm(JF, true) + leg(JF, true) +
+      capsule(g.hip, g.mid, 9.6, 7.6, C.cloth, null, false) + capsule(g.mid, g.sh, 7.6, 8.8, C.cloth, null, false) +
+      capsule(g.sh, g.headC, 3.4, 3.2, C.skin, null, false) + head({ head: g.headC }, g.hr, e - 0.5) +
+      leg(JN, false) + creases(JN, g) + creases(JF, g) + arm(JN, false);
+    return `<g transform="translate(0 ${f1(dy)})">` + prop + cs + (HQ ? `<g filter="url(#${UID}s)">${fig}</g>` : fig) + '</g>';
   }
   function torsoDetail(g) {
     const dx = g.sh[0] - g.hip[0], dy = g.sh[1] - g.hip[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
@@ -594,30 +616,42 @@ const FIG = (() => {
     }
     playSvg(el, key);
   }
+  // easing: smootherstep with a short dwell at both ends (never linear / robotic)
+  const smoother = t => t * t * t * (t * (t * 6 - 15) + 10);
+  const easeLoop = ph => { const u = ph / (2 * Math.PI), tri = u < .5 ? u * 2 : 2 - 2 * u; return smoother(Math.min(1, Math.max(0, (tri - .1) / .8))); };
   function playSvg(el, key) {
-    stop(); el.innerHTML = svg(key);
+    stop(); HQ = true; el.innerHTML = svg(key); const uid = UID; HQ = false;
     const gEl = el.querySelector(".figG"); if (!gEl) return;
-    const m = MOT[key] || DEF, T = 4200; let acc = 0, last = performance.now();
+    const m = MOT[key] || DEF, T = 4600; let acc = 0, last = performance.now(), tAll = 0;
     const tick = now => {
       if (!document.body.contains(el)) { raf = 0; return; }
-      const dt = now - last; last = now;
-      if (!paused) acc += dt;
+      const dt = Math.min(64, now - last); last = now;
+      tAll += dt; if (!paused) acc += dt;
       const ph = (acc % T) / T * 2 * Math.PI;
-      const e = m.sym ? Math.sin(ph) : 0.5 - 0.5 * Math.cos(ph);
-      gEl.innerHTML = body(key, e);
+      const e = m.sym ? Math.sin(ph) * (1 - .12 * Math.cos(ph * 2)) : easeLoop(ph);
+      UID = uid; HQ = true; gEl.innerHTML = body(key, e, tAll); HQ = false;
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
   }
   function svg(key, e = 0) {
     if (!P[key] && window.fallbackPose) return window.fallbackPose(key);
-    const id = 'g' + Math.random().toString(36).slice(2, 7);
+    const id = 'g' + Math.random().toString(36).slice(2, 7); UID = id;
+    const filt = HQ ? `<filter id="${id}s" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.3" result="b"/>` +
+      `<feSpecularLighting in="b" surfaceScale="3.2" specularConstant=".55" specularExponent="16" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>` +
+      `<feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="SourceGraphic" in2="sp2" operator="arithmetic" k1="0" k2="1" k3=".42" k4="0"/></filter>` +
+      `<filter id="${id}b" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="1.1"/></filter>` : '';
     return `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img">` +
-      `<defs><radialGradient id="${id}" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#f9f3fb"/><stop offset="1" stop-color="#e9ddef"/></radialGradient></defs>` +
+      `<defs><radialGradient id="${id}" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#faf5fc"/><stop offset="1" stop-color="#e6d9ee"/></radialGradient>` +
+      `<linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9cade"/><stop offset=".12" stop-color="#e9deed"/><stop offset="1" stop-color="#f1e9f4"/></linearGradient>` +
+      `<linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#24242c"/></linearGradient>` + filt + `</defs>` +
       `<rect width="240" height="180" fill="url(#${id})"/>` +
-      `<path d="M26 156 L214 156 L234 176 L6 176Z" fill="${C.mat}"/><path d="M26 156 L214 156" stroke="#4a4a56" stroke-width="1.4"/>` +
-      `<path d="M26 156 L214 156 L224 166 L16 166Z" fill="#fff" opacity=".05"/>` +
-      `<ellipse cx="120" cy="158.5" rx="70" ry="4.6" fill="rgba(0,0,0,.32)"/><ellipse cx="120" cy="158" rx="40" ry="2.4" fill="rgba(0,0,0,.25)"/>` +
+      `<ellipse cx="120" cy="172" rx="96" ry="6" fill="#000" opacity=".14"/>` +
+      `<path d="M26 156 L214 156 L234 176 L6 176Z" fill="url(#${id}m)" stroke="#2a2a32" stroke-width="2" stroke-linejoin="round"/>` +
+      `<path d="M6 176 L234 176 L234 178.5 L6 178.5Z" fill="#17171d"/>` +
+      `<path d="M26 156.6 L214 156.6" stroke="#5a5a68" stroke-width="1.1" opacity=".8"/>` +
+      `<path d="M20 162 L220 162 M14 168 L226 168" stroke="#fff" stroke-opacity=".035" stroke-width=".8"/>` +
+      `<ellipse cx="120" cy="157.8" rx="74" ry="3.4" fill="rgba(0,0,0,.30)"/>` +
       wrap(key, body(key, e)) + `</svg>`;
   }
   return { svg, play, stop, setPaused, keys: () => Object.keys(P) };
