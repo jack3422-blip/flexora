@@ -854,7 +854,7 @@ function poseSVG(key) { return FIG.svg(key); }
     (function(){const today=new Date().toDateString();if(store.lastDate&&store.lastDate!==today){const y=new Date();y.setDate(y.getDate()-1);if(store.lastDate!==y.toDateString())store.streak=0;}})();
 
     const navStack=["home"];
-    function go(name,fromPop){if(name!=="player"){try{stopSpeech()}catch(e){}try{clearInterval(timer);playing=false;FIG.stop();}catch(e){}}if(navStack[navStack.length-1]!==name){navStack.push(name);if(navStack.length>30)navStack.shift();}document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(name).classList.add("on");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===name));document.getElementById("nav").style.display=(name==="player"||name==="builder")?"none":"flex";if(name==="library")renderLibrary();if(name==="progress")renderProgress();if(name==="builder")renderBuilder();if(name==="home")renderHome();if(!fromPop&&(history.state||{}).s!==name)history.pushState({s:name},"");}
+    function go(name,fromPop){if(name!=="player"){try{musicStop()}catch(e){}try{stopSpeech()}catch(e){}try{clearInterval(timer);playing=false;FIG.stop();}catch(e){}}if(navStack[navStack.length-1]!==name){navStack.push(name);if(navStack.length>30)navStack.shift();}document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(name).classList.add("on");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===name));document.getElementById("nav").style.display=(name==="player"||name==="builder")?"none":"flex";if(name==="library")renderLibrary();if(name==="progress")renderProgress();if(name==="builder")renderBuilder();if(name==="home")renderHome();if(!fromPop&&(history.state||{}).s!==name)history.pushState({s:name},"");}
     function setDiff(el){document.querySelectorAll("#diffFilters .chip").forEach(c=>c.classList.remove("on"));el.classList.add("on");activeDiff=el.dataset.d;renderHome();}
     function setLibDiff(el){document.querySelectorAll("#libDiff .chip").forEach(c=>c.classList.remove("on"));el.classList.add("on");libDiff=el.dataset.d;renderLibrary();}
     function filterArea(a){areaFilter=a;activeDiff="all";document.querySelectorAll("#diffFilters .chip").forEach(c=>c.classList.toggle("on",c.dataset.d==="all"));go("library");renderLibrary();}
@@ -952,12 +952,12 @@ function poseSVG(key) { return FIG.svg(key); }
       const ps=document.getElementById("pSteps");ps.style.cursor="pointer";ps.onclick=()=>{if(!voice)return;speak(poseSteps(p).map((x,i)=>(lang==='he'?"שלב ":"Step ")+(i+1)+". "+x).join(". "));};
     }
     function updateTimer(){const m=Math.floor(left/60),s=left%60;document.getElementById("pTimer").textContent=m+":"+s.toString().padStart(2,"0");}
-    function toggle(){playing=!playing;document.getElementById("playBtn").innerHTML=playing?IC.pause:IC.play;FIG.setPaused(!playing);if(playing){timer=setInterval(()=>{left--;updateTimer();if(left<=0){if(idx<current.poses.length-1){idx++;loadPose();}else{clearInterval(timer);playing=false;finish();}}},1000);}else clearInterval(timer);}
+    function toggle(){playing=!playing;document.getElementById("playBtn").innerHTML=playing?IC.pause:IC.play;FIG.setPaused(!playing);if(playing){musicStart();timer=setInterval(()=>{left--;updateTimer();cue(left);if(left<=0){if(idx<current.poses.length-1){idx++;loadPose();}else{clearInterval(timer);playing=false;finish();}}},1000);}else{clearInterval(timer);musicStop();}}
     function next(){if(idx<current.poses.length-1){idx++;loadPose();}else finish();}
     function prev(){if(idx>0){idx--;loadPose();}}
     function exitPlayer(){stopSpeech();clearInterval(timer);playing=false;FIG.stop();go("home");}
     function finish(){
-      clearInterval(timer);playing=false;FIG.stop();
+      clearInterval(timer);playing=false;FIG.stop();try{musicStop()}catch(e){}
       const today=new Date().toDateString();
       if(!store.days.includes(today)){store.days.push(today);store.days=store.days.slice(-30);}
       if(store.lastDate!==today){store.streak=(store.lastDate?store.streak+1:1);store.lastDate=today;}
@@ -973,10 +973,37 @@ document.getElementById("done").classList.add("show");history.pushState({o:1},""
       if(voice)speak(lang==='he'?"כל הכבוד. האימון הסתיים.":"Amazing work. Session complete.");
     }
     function closeDone(){document.getElementById("done").classList.remove("show");go("home");renderHome();}
-    function toggleVoice(){voice=!voice;if(!voice){stopSpeech();}document.getElementById("voiceBtn").innerHTML=voice?IC.vol:IC.mute;}
+    function toggleVoice(){voice=!voice;try{voice?(playing&&musicStart()):musicStop()}catch(e){}if(!voice){stopSpeech();}document.getElementById("voiceBtn").innerHTML=voice?IC.vol:IC.mute;}
     function nativeTTS(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;}
     function stopSpeech(){const T=nativeTTS();try{if(T)T.stop();}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}}
-    function speak(t){if(!voice)return;const T=nativeTTS();if(T){try{T.stop();}catch(e){}T.speak({text:t,lang:lang==='he'?'he-IL':'en-US',rate:0.95,pitch:1,volume:1,category:'playback'}).catch(e=>{try{showToast('שגיאת הקראה: '+((e&&e.message)||e))}catch(_){}});return;}if(!window.speechSynthesis){try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())showToast('אין מנוע הקראה באפליקציה')}catch(_){}return;}const u=new SpeechSynthesisUtterance(t);u.lang=lang==='he'?'he-IL':'en-US';u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}
+    // gentle, unhurried delivery; commas/periods become natural pauses
+    const SP={rate:0.86,pitch:1.04};
+    let webVoice=null;
+    function pickVoice(){if(!window.speechSynthesis)return null;const want=lang==='he'?'he':'en';const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith(want));return vs.find(v=>/google|natural|neural|enhanced|premium/i.test(v.name))||vs.find(v=>!v.localService)||vs[0]||null;}
+    function speak(t,quick){if(!voice)return;const T=nativeTTS();const L=lang==='he'?'he-IL':'en-US';const rate=quick?0.95:SP.rate;
+      if(T){try{T.stop();}catch(e){}T.speak({text:t,lang:L,rate:rate,pitch:SP.pitch,volume:1,category:'playback'}).catch(e=>{try{showToast('שגיאת הקראה: '+((e&&e.message)||e))}catch(_){}});return;}
+      if(!window.speechSynthesis){return;}const u=new SpeechSynthesisUtterance(t);u.lang=L;u.rate=rate;u.pitch=SP.pitch;const v=pickVoice();if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}
+    // countdown cues: last 10 seconds, then 5..1, then a short praise
+    function cue(n){if(!voice)return;const he=lang==='he';
+      if(n===10)speak(he?"עשר שניות אחרונות":"Last ten seconds",true);
+      else if(n>=1&&n<=5)speak(he?["","אחת","שתיים","שלוש","ארבע","חמש"][n]:String(n),true);
+      else if(n===0)speak(he?"מעולה":"Well done",true);}
+    // calm ambient pad, generated live in the app (no audio files, so no copyright to worry about)
+    let AC=null,mGain=null,mTimer=0,mOn=false,mNodes=[],mStep=0;
+    const CH=[[110,164.8,220,261.6,329.6,493.9],[87.3,130.8,174.6,220,261.6,329.6],[130.8,196,261.6,329.6,392,493.9],[98,146.8,196,246.9,293.7,440]];
+    function musicChord(){if(!mOn||!AC)return;const t=AC.currentTime,ch=CH[mStep++%CH.length],dur=9;
+      ch.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=i<2?'sine':'triangle';o.frequency.value=f*(1+(i%2?.0018:-.0018));
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(i<2?.16:.07,t+3.5);g.gain.linearRampToValueAtTime(0,t+dur+3);
+        o.connect(g);g.connect(mFilter);o.start(t);o.stop(t+dur+3.2);mNodes.push(o);o.onended=()=>{mNodes=mNodes.filter(x=>x!==o)};});
+      mTimer=setTimeout(musicChord,dur*1000-1500);}
+    let mFilter=null;
+    function musicStart(){if(!voice||mOn)return;try{
+      AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+      if(!mGain){mGain=AC.createGain();mGain.gain.value=0;mFilter=AC.createBiquadFilter();mFilter.type='lowpass';mFilter.frequency.value=1100;
+        const d=AC.createDelay(1);d.delayTime.value=.42;const fb=AC.createGain();fb.gain.value=.38;const wet=AC.createGain();wet.gain.value=.45;
+        mFilter.connect(mGain);mFilter.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(mGain);mGain.connect(AC.destination);}
+      mOn=true;mGain.gain.cancelScheduledValues(AC.currentTime);mGain.gain.setValueAtTime(mGain.gain.value,AC.currentTime);mGain.gain.linearRampToValueAtTime(.2,AC.currentTime+3);musicChord();}catch(e){}}
+    function musicStop(){if(!mOn&&!mGain)return;mOn=false;clearTimeout(mTimer);try{const t=AC.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setValueAtTime(mGain.gain.value,t);mGain.gain.linearRampToValueAtTime(0,t+.8);setTimeout(()=>{mNodes.forEach(o=>{try{o.stop()}catch(e){}});mNodes=[];},900);}catch(e){}}
 
     // ========== Drag & Drop Builder ==========
     let dragIdx = null;
