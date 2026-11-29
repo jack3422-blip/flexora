@@ -632,7 +632,9 @@ const FIG = (() => {
     const g = geom(key, e, tb), Y = layout(key), p = g.p;
     let prop = '';
     const wallTop = f1(Y.y0 - 60), wallH = f1(Y.h + 62);
-    if (p.prop === 'wall') prop = `<rect x="${f1(Y.x1 + 1)}" y="${wallTop}" width="40" height="${wallH}" fill="url(#${UID}w)"/><rect x="${f1(Y.x1 + 1)}" y="${wallTop}" width="2.4" height="${wallH}" fill="#c9b6ce"/><rect x="${f1(Y.x1 + 1)}" y="${f1(Y.y1 - 3)}" width="40" height="3" fill="#bba7c2" opacity=".55"/>`;
+    if (p.prop === 'wall') { const wx = f1(Y.x1 + 1); prop = `<ellipse cx="${f1(Y.x1 + 22)}" cy="${f1(Y.y1 + 1)}" rx="30" ry="4" fill="#000" opacity=".26"${HQ ? ` filter="url(#${UID}b)"` : ''}/>` +
+      `<rect x="${wx}" y="${wallTop}" width="27" height="${wallH}" fill="url(#${UID}w)"/><rect x="${f1(Y.x1 + 28)}" y="${wallTop}" width="11" height="${wallH}" fill="url(#${UID}ws)"/>` +
+      `<rect x="${wx}" y="${wallTop}" width="1.6" height="${wallH}" fill="#f4ecf6"/><rect x="${wx}" y="${f1(Y.y1 - 3)}" width="38" height="3" fill="#a994b0" opacity=".5"/>`; }
     if (p.prop === 'door') prop = `<rect x="${f1(Y.x1 + 6)}" y="${f1(Y.y0 - 40)}" width="7" height="${f1(Y.h + 42)}" fill="#d9c9de"/><rect x="${f1(Y.x1 + 13)}" y="${f1(Y.y0 - 40)}" width="40" height="${f1(Y.h + 42)}" fill="#efe6f2"/>`;
     if (p.prop === 'chair') prop = `<rect x="-16" y="9" width="52" height="5" rx="2" fill="#8b7a94"/><rect x="-12" y="14" width="4" height="${f1(Y.y1 - 14)}" fill="#75647e"/><rect x="28" y="14" width="4" height="${f1(Y.y1 - 14)}" fill="#75647e"/>`;
     if (p.prop === 'wallL') prop = `<rect x="${f1(Y.x0 - 42)}" y="${wallTop}" width="40" height="${wallH}" fill="url(#${UID}w)"/><rect x="${f1(Y.x0 - 2.4)}" y="${wallTop}" width="2.4" height="${wallH}" fill="#c9b6ce"/>`;
@@ -713,7 +715,7 @@ const FIG = (() => {
     return `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img">` +
       `<defs><radialGradient id="${id}" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#faf5fc"/><stop offset="1" stop-color="#e6d9ee"/></radialGradient>` +
       `<linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9cade"/><stop offset=".12" stop-color="#e9deed"/><stop offset="1" stop-color="#f1e9f4"/></linearGradient>` +
-      `<linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4636"/><stop offset=".55" stop-color="#4a3026"/><stop offset="1" stop-color="#2b1b15"/></linearGradient><linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#24242c"/></linearGradient>` + filt + `</defs>` +
+      `<linearGradient id="${id}ws" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9a5c0"/><stop offset="1" stop-color="#a38fab"/></linearGradient><linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b4636"/><stop offset=".55" stop-color="#4a3026"/><stop offset="1" stop-color="#2b1b15"/></linearGradient><linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#24242c"/></linearGradient>` + filt + `</defs>` +
       `<rect width="240" height="180" fill="url(#${id})"/>` +
       `<ellipse cx="120" cy="172" rx="96" ry="6" fill="#000" opacity=".14"/>` +
       `<path d="M26 156 L214 156 L234 176 L6 176Z" fill="url(#${id}m)" stroke="#2a2a32" stroke-width="2" stroke-linejoin="round"/>` +
