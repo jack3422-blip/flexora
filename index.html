@@ -976,7 +976,7 @@ document.getElementById("done").classList.add("show");history.pushState({o:1},""
     function toggleVoice(){voice=!voice;if(!voice){stopSpeech();}document.getElementById("voiceBtn").innerHTML=voice?IC.vol:IC.mute;}
     function nativeTTS(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;}
     function stopSpeech(){const T=nativeTTS();try{if(T)T.stop();}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}}
-    function speak(t){if(!voice)return;const T=nativeTTS();if(T){try{T.stop();}catch(e){}T.speak({text:t,lang:lang==='he'?'he-IL':'en-US',rate:0.95,pitch:1,volume:1,category:'playback'}).catch(()=>{});return;}if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang==='he'?'he-IL':'en-US';u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}
+    function speak(t){if(!voice)return;const T=nativeTTS();if(T){try{T.stop();}catch(e){}T.speak({text:t,lang:lang==='he'?'he-IL':'en-US',rate:0.95,pitch:1,volume:1,category:'playback'}).catch(e=>{try{showToast('שגיאת הקראה: '+((e&&e.message)||e))}catch(_){}});return;}if(!window.speechSynthesis){try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())showToast('אין מנוע הקראה באפליקציה')}catch(_){}return;}const u=new SpeechSynthesisUtterance(t);u.lang=lang==='he'?'he-IL':'en-US';u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}
 
     // ========== Drag & Drop Builder ==========
     let dragIdx = null;
