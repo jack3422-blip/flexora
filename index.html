@@ -380,30 +380,54 @@ const FIG = (() => {
     const el = pt(sh, L.ua, o.u), wr = pt(el, L.fa, o.a), hand = pt(wr, L.hn, o.h);
     return { knee, ank, toe, el, wr, hand };
   }
-  function capsule(a, b, r1, r2, fill, stroke) {
+  function capsule(a, b, r1, r2, fill, stroke, shade) {
     const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
     const q = (p, r, s) => `${f1(p[0] + s * nx * r)} ${f1(p[1] + s * ny * r)}`;
     const st = stroke ? ` stroke="${stroke}" stroke-width=".6"` : '';
-    return `<path d="M${q(a, r1, 1)} L${q(b, r2, 1)} L${q(b, r2, -1)} L${q(a, r1, -1)}Z" fill="${fill}"${st}/>` +
+    let o = `<path d="M${q(a, r1, 1)} L${q(b, r2, 1)} L${q(b, r2, -1)} L${q(a, r1, -1)}Z" fill="${fill}"${st}/>` +
       `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${r1}" fill="${fill}"${st}/><circle cx="${f1(b[0])}" cy="${f1(b[1])}" r="${r2}" fill="${fill}"${st}/>`;
+    if (shade === true) {
+      // soft volume: light band on the lit side, darker band on the shadow side
+      const hl = (p, r) => `${f1(p[0] - nx * r * .52)} ${f1(p[1] - ny * r * .52)}`;
+      const sd = (p, r) => `${f1(p[0] + nx * r * .62)} ${f1(p[1] + ny * r * .62)}`;
+      o += `<path d="M${hl(a, r1)} L${hl(b, r2)}" stroke="#fff" stroke-opacity=".16" stroke-width="${f1(Math.min(r1, r2) * .55)}" stroke-linecap="round" fill="none"/>` +
+        `<path d="M${sd(a, r1)} L${sd(b, r2)}" stroke="#000" stroke-opacity=".13" stroke-width="${f1(Math.min(r1, r2) * .6)}" stroke-linecap="round" fill="none"/>`;
+    }
+    return o;
   }
   function leg(J, far) {
     const cl = far ? C.clothF : C.cloth, sk = far ? C.skinF : C.skin, e = far ? null : C.edge;
+    const fv = [J.toe[0] - J.ank[0], J.toe[1] - J.ank[1]], fl = Math.hypot(fv[0], fv[1]) || 1;
+    const heel = [J.ank[0] - fv[0] / fl * 2.2, J.ank[1] - fv[1] / fl * 2.2];
     return capsule(J.hip, J.knee, 10.2, 7.4, cl, e) + capsule(J.knee, J.ank, 7, 4.8, cl, e) +
-      capsule(J.ank, J.toe, 3.6, 2.4, sk) + `<circle cx="${f1(J.ank[0])}" cy="${f1(J.ank[1])}" r="3.6" fill="${sk}"/>`;
+      `<circle cx="${f1(J.knee[0])}" cy="${f1(J.knee[1])}" r="6.6" fill="${cl}"/>` +
+      capsule(heel, J.toe, 3.7, 2.3, sk, null, false) + `<circle cx="${f1(J.toe[0])}" cy="${f1(J.toe[1])}" r="1.5" fill="${sk}"/>` +
+      `<circle cx="${f1(J.ank[0])}" cy="${f1(J.ank[1])}" r="3.5" fill="${sk}"/>`;
   }
   function arm(J, far) {
     const sk = far ? C.skinF : C.skin;
-    return capsule(J.sh, J.el, 4.8, 3.8, sk) + capsule(J.el, J.wr, 3.8, 2.8, sk) + capsule(J.wr, J.hand, 2.8, 2, sk);
+    const hv = [J.hand[0] - J.wr[0], J.hand[1] - J.wr[1]], hl = Math.hypot(hv[0], hv[1]) || 1;
+    const th = [J.wr[0] + hv[0] * .45 - hv[1] / hl * 1.8, J.wr[1] + hv[1] * .45 + hv[0] / hl * 1.8];
+    return capsule(J.sh, J.el, 4.8, 3.8, sk) + capsule(J.el, J.wr, 3.8, 2.8, sk) +
+      capsule(J.wr, J.hand, 3, 1.9, sk, null, false) + capsule(J.wr, th, 1.6, 1.1, sk, null, false) +
+      `<circle cx="${f1(J.el[0])}" cy="${f1(J.el[1])}" r="3.6" fill="${sk}"/>`;
   }
-  function head(J, rot) {
+  function head(J, rot, sway) {
+    const sw = f1((sway || 0) * 14);
     return `<g transform="translate(${f1(J.head[0])} ${f1(J.head[1])}) rotate(${f1(rot)})">` +
-      `<path d="M-6 -5 C-17 -5 -20 4 -17 14" stroke="${C.hair}" stroke-width="4.6" fill="none" stroke-linecap="round"/>` +
+      `<g transform="rotate(${sw} -6 -5)"><path d="M-6 -5 C-18 -6 -22 4 -18 15" stroke="${C.hair}" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+      `<path d="M-7 -5 C-17 -5.5 -20 3 -17 12" stroke="#6b4a3a" stroke-opacity=".55" stroke-width="1.2" fill="none" stroke-linecap="round"/>` +
+      `<ellipse cx="-6.4" cy="-5.4" rx="2" ry="2.3" fill="#c0392b" opacity=".0"/></g>` +
       `<ellipse cx="0" cy="0" rx="8" ry="9.2" fill="${C.skin}"/>` +
-      `<path d="M7 1 L11.2 4.6 L6.6 5Z" fill="${C.skin}"/>` +
-      `<path d="M-8 3 C-10 -9 1 -11.5 7 -6 C3 -6.5 0 -3 -2.5 0.5 C-4.5 2.5 -6.5 4.5 -8 3Z" fill="${C.hair}"/>` +
-      `<path d="M2.6 -1.6 L5.4 -1.6" stroke="#4a3328" stroke-width=".9" stroke-linecap="round"/>` +
-      `<path d="M3.8 5.6 L6.2 5.4" stroke="#b5655f" stroke-width=".9" stroke-linecap="round"/></g>`;
+      `<path d="M6.6 0.6 L11.4 4.8 L6.4 5.4Z" fill="${C.skin}"/>` +
+      `<ellipse cx="3.6" cy="3.6" rx="2.3" ry="1.5" fill="#e58e86" opacity=".38"/>` +
+      `<path d="M-8 3 C-10 -9 1 -11.8 7.2 -6 C3 -6.8 0 -3.2 -2.6 0.6 C-4.6 2.6 -6.6 4.6 -8 3Z" fill="${C.hair}"/>` +
+      `<path d="M-6 -6 C-3 -9.6 2 -10 5 -7.4" stroke="#7a5543" stroke-opacity=".6" stroke-width="1" fill="none" stroke-linecap="round"/>` +
+      `<ellipse cx="-2.8" cy="1.6" rx="1.5" ry="2.1" fill="#d9a58b"/>` +
+      `<path d="M2.2 -3.2 L5.6 -3.5" stroke="#3a2a22" stroke-width=".9" stroke-linecap="round"/>` +
+      `<ellipse cx="4.2" cy="-1.2" rx="1.35" ry="1.1" fill="#fff"/><circle cx="4.5" cy="-1.2" r=".78" fill="#3a2a22"/>` +
+      `<path d="M2.7 -2.4 Q4.2 -3.2 5.7 -2.4" stroke="#2a1d17" stroke-width=".7" fill="none" stroke-linecap="round"/>` +
+      `<path d="M3.2 5.7 Q5 6.5 6.7 5.5" stroke="#c0655f" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`;
   }
 
   const P = {};
@@ -535,8 +559,17 @@ const FIG = (() => {
     if (p.pin) { const low = q => Math.max(q.nj.ank[1], q.nj.toe[1], q.fj.ank[1], q.fj.toe[1]); dy = low(geom(key, 0)) - low(g); }
     return `<g transform="translate(0 ${f1(dy)})">` + prop + arm(JF, true) + leg(JF, true) +
       capsule(g.hip, g.mid, 10, 8, C.cloth, C.edge) + capsule(g.mid, g.sh, 8, 9.4, C.cloth, C.edge) +
-      capsule(g.sh, g.headC, 3.8, 3.6, C.skin) + head({ head: g.headC }, g.hr) +
+      capsule(g.sh, g.headC, 3.8, 3.6, C.skin) + head({ head: g.headC }, g.hr, e - 0.5) +
       leg(JN, false) + arm(JN, false) + '</g>';
+  }
+  function torsoDetail(g) {
+    const dx = g.sh[0] - g.hip[0], dy = g.sh[1] - g.hip[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
+    const at = (t, off) => [g.hip[0] + dx * t + nx * off, g.hip[1] + dy * t + ny * off];
+    const w0 = at(.06, 0), w1 = at(.1, 0);
+    const front = at(.72, 7.5);        // chest volume (front = +normal side of a right-facing figure)
+    return `<circle cx="${f1(front[0])}" cy="${f1(front[1])}" r="5.2" fill="${C.cloth}"/>` +
+      `<path d="M${f1(at(.1, -8.5)[0])} ${f1(at(.1, -8.5)[1])} L${f1(at(.1, 8.5)[0])} ${f1(at(.1, 8.5)[1])}" stroke="#4a4a5a" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>` +
+      `<path d="M${f1(at(.25, 6.5)[0])} ${f1(at(.25, 6.5)[1])} L${f1(at(.8, 7)[0])} ${f1(at(.8, 7)[1])}" stroke="#fff" stroke-opacity=".08" stroke-width="2.6" stroke-linecap="round"/>`;
   }
   function wrap(key, inner) {
     const Y = layout(key);
@@ -583,7 +616,8 @@ const FIG = (() => {
       `<defs><radialGradient id="${id}" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#f9f3fb"/><stop offset="1" stop-color="#e9ddef"/></radialGradient></defs>` +
       `<rect width="240" height="180" fill="url(#${id})"/>` +
       `<path d="M26 156 L214 156 L234 176 L6 176Z" fill="${C.mat}"/><path d="M26 156 L214 156" stroke="#4a4a56" stroke-width="1.4"/>` +
-      `<ellipse cx="120" cy="161" rx="62" ry="3.4" fill="rgba(0,0,0,.28)"/>` +
+      `<path d="M26 156 L214 156 L224 166 L16 166Z" fill="#fff" opacity=".05"/>` +
+      `<ellipse cx="120" cy="158.5" rx="70" ry="4.6" fill="rgba(0,0,0,.32)"/><ellipse cx="120" cy="158" rx="40" ry="2.4" fill="rgba(0,0,0,.25)"/>` +
       wrap(key, body(key, e)) + `</svg>`;
   }
   return { svg, play, stop, setPaused, keys: () => Object.keys(P) };
