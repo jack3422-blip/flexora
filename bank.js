@@ -481,3 +481,9 @@ sh-cow-face-arms|🐄|30|R then L|ימין ואז שמאל|Cow Face Arms|ידי�
 sh-shoulder-circle-wall|🧱|30|Flow|זרימה|Wall Arm Circles|עיגולי זרועות ליד קיר|Stand sideways near a wall;Make slow arm circles;Keep neck and shoulders relaxed|עמוד בצד ליד קיר;עשה עיגולי זרוע איטיים;שמור צוואר וכתפיים רפויים|arm-circles
 sh-puppy-pose|🐶|40|Hold|החזקה|Puppy Pose|תנוחת גור|Start on hands and knees;Walk hands forward, hips stay up;Lower chest toward the floor gently|התחל על ארבע;הליכה עם הידיים קדימה, ירכיים נשארות למעלה;הנמך חזה לרצפה בעדינות|child
 `);
+window.BANK.push(`
+#full
+fl-easy-pose|🧘|60|Hold|החזקה|Easy Pose (Sukhasana)|ישיבה מזרחית|Sit cross-legged, hands on the knees;Lengthen the spine, soften the shoulders;Breathe slowly and fold slightly forward|שב בישיבה מזרחית, ידיים על הברכיים;הארך את עמוד השדרה, הרפה כתפיים;נשום לאט והתכופף מעט קדימה|breath
+#legs
+lg-hero-pose|🧎|50|Hold|החזקה|Hero Pose (Vajrasana)|תנוחת הגיבור|Kneel and sit back on the heels;Back tall, hands on the knees;Lean slightly forward, breathe|כרע ושב על העקבים;גב זקוף, ידיים על הברכיים;הישען מעט קדימה ונשום|child
+`);
