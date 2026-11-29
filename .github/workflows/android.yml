@@ -21,7 +21,7 @@ jobs:
         working-directory: apkbuild
         run: |
           npm init -y
-          npm i @capacitor/core @capacitor/cli @capacitor/android
+          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/app
           npx cap init Flexora com.jack3422.flexora --web-dir www
           npx cap add android
           npx cap sync android
