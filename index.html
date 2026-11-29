@@ -602,7 +602,7 @@ const FIG = (() => {
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     pts.forEach(([q, r]) => { x0 = Math.min(x0, q[0] - r); x1 = Math.max(x1, q[0] + r); y0 = Math.min(y0, q[1] - r); y1 = Math.max(y1, q[1] + r); });
     const w = x1 - x0, h = y1 - y0;
-    return LAYOUT[key] = { x0, x1, y0, y1, w, h, s: Math.min(1.2, 200 / w, 136 / h), cx: (x0 + x1) / 2 };
+    return LAYOUT[key] = { x0, x1, y0, y1, w, h, s: Math.min(1.2, 200 / w, 96 / h), cx: (x0 + x1) / 2 };
   }
   // torso: skin core + fitted high-waist leggings + sports top, with a natural waist / bust / glute silhouette
   function spineT(g, u0, u1, keys, n) {
