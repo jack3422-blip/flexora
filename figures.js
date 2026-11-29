@@ -85,5 +85,11 @@
   E('spine-wave', { ...STD, N: AD }, { s: [128, 124], n: 168 });
   E('side-lunge', { ...STD, N: { t: 55, s: 100, f: 0, u: 40, a: -40, h: -40 }, F: { t: 115, s: 115, f: 0 } }, { N: { t: 8, s: -4 }, F: { t: -4, s: -4 } });
 
+  // ---- dedicated figures (added to replace approximate aliases) ----
+  A('easy', 'butterfly', { s: [-90, -90], n: -90 }, { s: [-4, -8], n: -6, N: { u: 4 } });
+  A('hero', 'child', { s: [-90, -90], n: -90, N: { t: 19, s: 180, f: 180, u: 50, a: 14, h: 10 }, F: { u: 50, a: 14, h: 10 } }, { s: [-6, 6], n: 2, N: { u: 6 } });
+  E('march', { ...STD, pin: 1, N: { t: 0, s: 90, f: 0, u: 70, a: 30, h: 20 }, F: { u: 30, a: 10, h: 10 } }, { N: { t: -12, s: 6 }, F: { u: 8 } });
+  E('donkey', { s: [-26, -26], n: -35, N: { t: 90, s: 180, f: 180, u: 90, a: 90, h: 0 }, F: { t: 172, s: -90, f: -90, u: 90, a: 90, h: 0 } }, { F: { t: -18, s: 10, f: 10 } });
+
   window.FIG_EXTRA = X;
 })();

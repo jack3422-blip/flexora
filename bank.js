@@ -192,7 +192,7 @@ hp-squat-rock|🧘|40|10 reps|10 חזרות|Squat Side Rock|נדנוד צדדי 
 hp-squat-support|🧱|40|Hold|החזקה|Supported Squat|כריעה נתמכת|Hold a door frame;Sink into a squat;Chest tall|החזק משקוף;שקע לכריעה;חזה גבוה|squat
 hp-hip-circles-stand|🔄|35|8 each way|8 לכל כיוון|Standing Hip Circles|עיגולי ירך בעמידה|Hold a support;Draw big knee circles;Switch direction|החזק משהו יציב;צייר עיגולי ברך גדולים;החלף כיוון|side-lunge
 hp-fire-hydrant|🐕|35|10 each|10 לכל צד|Fire Hydrant|ברז כיבוי|On all fours;Lift one knee out to the side;Lower slowly|על ארבע;הרם ברך הצידה;הורד לאט|hip-circles
-hp-donkey|🐴|35|10 each|10 לכל צד|Donkey Kick|בעיטת חמור|On all fours;Press one heel to the sky;Keep the hips level|על ארבע;דחוף עקב לשמיים;אגן ישר|hip-circles
+hp-donkey|🐴|35|10 each|10 לכל צד|Donkey Kick|בעיטת חמור|On all fours;Press one heel to the sky;Keep the hips level|על ארבע;דחוף עקב לשמיים;אגן ישר|donkey
 hp-clamshell-hold|🐚|40|R then L|ימין ואז שמאל|Clamshell Hold|החזקת צדפה|Side-lying, knees bent;Open the top knee;Hold 3 seconds|שכב על הצד, ברכיים כפופות;פתח ברך עליונה;החזק 3 שניות|clamshell
 hp-side-leg-raise|🛏️|35|10 each|10 לכל צד|Side Leg Raise|הרמת רגל לצד|Lie on your side;Lift the top leg;Lower slowly|שכב על הצד;הרם רגל עליונה;הורד לאט|clamshell
 hp-glute-bridge-single|🌉|40|R then L|ימין ואז שמאל|Single-Leg Bridge|גשר ברגל אחת|Bridge position;Extend one leg;Keep the hips level|תנוחת גשר;הושט רגל אחת;אגן ישר|bridge
@@ -204,7 +204,7 @@ hp-side-lunge-slow|🦵|40|R then L|ימין ואז שמאל|Slow Side Lunge|ל�
 hp-cossack|🦵|40|R then L|ימין ואז שמאל|Cossack Squat|כריעה קוזאקית|Feet wide;Shift into a deep side squat;Heel stays down|רגליים רחבות;עבור לכריעה צדדית עמוקה;עקב למטה|side-lunge
 hp-seated-fig4-hinge|🪑|40|R then L|ימין ואז שמאל|Seated Figure-4 Fold|דמות 4 בישיבה עם כפיפה|Sit tall, ankle over knee;Hinge forward;Spine long|שב זקוף, קרסול מעל ברך;התכופף קדימה;עמוד שדרה ארוך|fig4-seated
 hp-seated-pigeon|🪑|40|R then L|ימין ואז שמאל|Chair Pigeon|יונה בכיסא|Ankle across the knee;Press the knee gently away;Lean forward|קרסול על הברך ההפוכה;דחוף ברך בעדינות;הישען קדימה|fig4-seated
-hp-knee-to-chest-stand|🧍|30|R then L|ימין ואז שמאל|Standing Knee Hug|חיבוק ברך בעמידה|Hold a support;Hug one knee up;Stand tall|החזק משהו יציב;חבק ברך למעלה;עמוד זקוף|quad
+hp-knee-to-chest-stand|🧍|30|R then L|ימין ואז שמאל|Standing Knee Hug|חיבוק ברך בעמידה|Hold a support;Hug one knee up;Stand tall|החזק משהו יציב;חבק ברך למעלה;עמוד זקוף|march
 hp-hip-opener-flow|🌊|50|Flow|זרימה|Hip Opener Flow|זרימת פתיחת ירכיים|Lunge, then lizard;Shift back to a half split;Repeat on the other side|לאנג', ואז לטאה;עבור לחצי ספליט;חזור בצד השני|runner
 hp-psoas-lying|🛏️|40|R then L|ימין ואז שמאל|Lying Psoas Stretch|מתיחת פסואס בשכיבה|Lie on your back;Hug one knee;Press the other thigh down|שכב על הגב;חבק ברך אחת;לחץ ירך שנייה למטה|knee-chest
 hp-it-band|🛏️|40|R then L|ימין ואז שמאל|IT Band Stretch|מתיחת רצועת ה-IT|Cross one leg behind;Lean to the side;Hold and breathe|שלב רגל אחת מאחור;הטה לצד;החזק ונשום|side
@@ -331,8 +331,8 @@ lg-ankle-pump|🦶|30|20 reps|20 חזרות|Ankle Pumps|משאבות קרסול|
 lg-ankle-band-in|🎗️|35|12 each|12 לכל רגל|Band Ankle Inversion|היפוך קרסול עם גומייה|Sit, band around the foot;Turn the sole inward;Return slowly|שב, גומייה סביב כף הרגל;סובב כף פנימה;חזור לאט|ankle-circles
 lg-ankle-band-out|🎗️|35|12 each|12 לכל רגל|Band Ankle Eversion|אברסיה בקרסול עם גומייה|Sit, band around the foot;Turn the sole outward;Return slowly|שב, גומייה סביב כף הרגל;סובב כף החוצה;חזור לאט|ankle-circles
 lg-ankle-knee-wall|🧱|35|10 each|10 לכל רגל|Knee-to-Wall Ankle|ברך לקיר לקרסול|Foot a hand-length from the wall;Push the knee to the wall;Heel stays down|כף רגל במרחק יד מהקיר;דחוף ברך לקיר;עקב למטה|calf-wall
-lg-single-leg-balance|🦩|35|R then L|ימין ואז שמאל|Single-Leg Balance|שיווי משקל על רגל אחת|Stand on one foot;Eyes forward;Hold steady|עמוד על רגל אחת;מבט קדימה;החזק יציב|calf-hold
-lg-balance-eyes-closed|🦩|30|R then L|ימין ואז שמאל|Balance Eyes Closed|שיווי משקל בעיניים עצומות|Near a wall for safety;Stand on one foot;Close the eyes briefly|ליד קיר לביטחון;עמוד על רגל אחת;עצום עיניים לרגע|calf-hold
+lg-single-leg-balance|🦩|35|R then L|ימין ואז שמאל|Single-Leg Balance|שיווי משקל על רגל אחת|Stand on one foot;Eyes forward;Hold steady|עמוד על רגל אחת;מבט קדימה;החזק יציב|march
+lg-balance-eyes-closed|🦩|30|R then L|ימין ואז שמאל|Balance Eyes Closed|שיווי משקל בעיניים עצומות|Near a wall for safety;Stand on one foot;Close the eyes briefly|ליד קיר לביטחון;עמוד על רגל אחת;עצום עיניים לרגע|march
 lg-tandem-stand|🧍|30|R then L|ימין ואז שמאל|Tandem Stand|עמידת עקב לבהונות|One foot in front of the other;Stand tall;Hold steady|רגל אחת לפני השנייה;עמוד זקוף;החזק יציב|calf-hold
 lg-foot-short|🦶|35|10 reps|10 חזרות|Short Foot|כף רגל קצרה|Sit, foot flat;Draw the ball toward the heel;Lift the arch slightly|שב, כף רגל שטוחה;משוך כרית לכיוון העקב;הרם קשת מעט|towel-scrunch
 lg-toe-spread|🦶|30|10 reps|10 חזרות|Toe Spread|פתיחת בהונות|Sit, foot flat;Spread the toes wide;Hold 3 seconds|שב, כף רגל שטוחה;פתח בהונות לרווחה;החזק 3 שניות|towel-scrunch
@@ -350,7 +350,7 @@ lg-knee-extension|🪑|35|10 each|10 לכל רגל|Seated Knee Extension|פשי�
 lg-knee-flex-heel|🪑|35|10 each|10 לכל רגל|Seated Heel Slide|החלקת עקב בישיבה|Sit tall;Slide the heel back under the chair;Return|שב זקוף;החלק עקב אחורה מתחת לכיסא;חזור|ankle-circles
 lg-terminal-ext|🎗️|35|12 reps|12 חזרות|Terminal Knee Extension|פשיטת ברך סופית|Band behind the knee;Straighten the knee;Squeeze the thigh|גומייה מאחורי הברך;ישר את הברך;כווץ ירך|calf-hold
 lg-mini-squat|🧍|35|10 reps|10 חזרות|Mini Squat|כריעה קטנה|Hold a support;Bend the knees slightly;Stand tall|החזק משהו יציב;כופף ברכיים מעט;עמוד זקוף|wall-sit
-lg-step-up|🪜|40|8 each|8 לכל רגל|Low Step-Up|עלייה על מדרגה נמוכה|Hold a rail;Step up with one foot;Lower slowly|החזק מעקה;עלה עם רגל אחת;רד לאט|calf-hold
+lg-step-up|🪜|40|8 each|8 לכל רגל|Low Step-Up|עלייה על מדרגה נמוכה|Hold a rail;Step up with one foot;Lower slowly|החזק מעקה;עלה עם רגל אחת;רד לאט|march
 lg-step-down|🪜|40|8 each|8 לכל רגל|Slow Step-Down|ירידה איטית ממדרגה|Stand on a low step;Lower the other heel slowly;Tap and return|עמוד על מדרגה נמוכה;הורד עקב שני לאט;גע וחזור|heel-drop
 lg-quad-set|🦵|30|10 reps|10 חזרות|Quad Set|כיווץ ארבע-ראשי|Sit or lie, leg straight;Tighten the thigh;Hold 5 seconds|שב או שכב, רגל ישרה;כווץ ירך;החזק 5 שניות|slr
 lg-slr-side|🛏️|35|10 each|10 לכל רגל|Side Lying Leg Raise|הרמת רגל בשכיבה צידית|Lie on your side;Lift the top leg;Lower slowly|שכב על הצד;הרם רגל עליונה;הורד לאט|clamshell
@@ -483,7 +483,7 @@ sh-puppy-pose|🐶|40|Hold|החזקה|Puppy Pose|תנוחת גור|Start on hand
 `);
 window.BANK.push(`
 #full
-fl-easy-pose|🧘|60|Hold|החזקה|Easy Pose (Sukhasana)|ישיבה מזרחית|Sit cross-legged, hands on the knees;Lengthen the spine, soften the shoulders;Breathe slowly and fold slightly forward|שב בישיבה מזרחית, ידיים על הברכיים;הארך את עמוד השדרה, הרפה כתפיים;נשום לאט והתכופף מעט קדימה|breath
+fl-easy-pose|🧘|60|Hold|החזקה|Easy Pose (Sukhasana)|ישיבה מזרחית|Sit cross-legged, hands on the knees;Lengthen the spine, soften the shoulders;Breathe slowly and fold slightly forward|שב בישיבה מזרחית, ידיים על הברכיים;הארך את עמוד השדרה, הרפה כתפיים;נשום לאט והתכופף מעט קדימה|easy
 #legs
-lg-hero-pose|🧎|50|Hold|החזקה|Hero Pose (Vajrasana)|תנוחת הגיבור|Kneel and sit back on the heels;Back tall, hands on the knees;Lean slightly forward, breathe|כרע ושב על העקבים;גב זקוף, ידיים על הברכיים;הישען מעט קדימה ונשום|child
+lg-hero-pose|🧎|50|Hold|החזקה|Hero Pose (Vajrasana)|תנוחת הגיבור|Kneel and sit back on the heels;Back tall, hands on the knees;Lean slightly forward, breathe|כרע ושב על העקבים;גב זקוף, ידיים על הברכיים;הישען מעט קדימה ונשום|hero
 `);
