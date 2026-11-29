@@ -955,7 +955,7 @@ function poseSVG(key) { return FIG.svg(key); }
     function toggle(){playing=!playing;document.getElementById("playBtn").innerHTML=playing?IC.pause:IC.play;FIG.setPaused(!playing);if(playing){timer=setInterval(()=>{left--;updateTimer();if(left<=0){if(idx<current.poses.length-1){idx++;loadPose();}else{clearInterval(timer);playing=false;finish();}}},1000);}else clearInterval(timer);}
     function next(){if(idx<current.poses.length-1){idx++;loadPose();}else finish();}
     function prev(){if(idx>0){idx--;loadPose();}}
-    function exitPlayer(){try{speechSynthesis.cancel()}catch(e){}clearInterval(timer);playing=false;FIG.stop();go("home");}
+    function exitPlayer(){stopSpeech();clearInterval(timer);playing=false;FIG.stop();go("home");}
     function finish(){
       clearInterval(timer);playing=false;FIG.stop();
       const today=new Date().toDateString();
@@ -973,8 +973,10 @@ document.getElementById("done").classList.add("show");history.pushState({o:1},""
       if(voice)speak(lang==='he'?"כל הכבוד. האימון הסתיים.":"Amazing work. Session complete.");
     }
     function closeDone(){document.getElementById("done").classList.remove("show");go("home");renderHome();}
-    function toggleVoice(){voice=!voice;if(!voice){try{speechSynthesis.cancel()}catch(e){}}document.getElementById("voiceBtn").innerHTML=voice?IC.vol:IC.mute;}
-    function speak(t){if(!voice||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang==='he'?'he-IL':'en-US';u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}
+    function toggleVoice(){voice=!voice;if(!voice){stopSpeech();}document.getElementById("voiceBtn").innerHTML=voice?IC.vol:IC.mute;}
+    function nativeTTS(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech;}
+    function stopSpeech(){const T=nativeTTS();try{if(T)T.stop();}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}}
+    function speak(t){if(!voice)return;const T=nativeTTS();if(T){try{T.stop();}catch(e){}T.speak({text:t,lang:lang==='he'?'he-IL':'en-US',rate:0.95,pitch:1,volume:1,category:'playback'}).catch(()=>{});return;}if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang==='he'?'he-IL':'en-US';u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}
 
     // ========== Drag & Drop Builder ==========
     let dragIdx = null;

@@ -21,10 +21,17 @@ jobs:
         working-directory: apkbuild
         run: |
           npm init -y
-          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/app
+          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/app @capacitor-community/text-to-speech
           npx cap init Flexora com.jack3422.flexora --web-dir www
           npx cap add android
           npx cap sync android
+          python3 - <<'PY'
+          p='android/app/src/main/AndroidManifest.xml'
+          s=open(p).read()
+          if 'TTS_SERVICE' not in s:
+              s=s.replace('</manifest>','    <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>\n</manifest>')
+              open(p,'w').write(s)
+          PY
       - name: Build debug APK
         working-directory: apkbuild/android
         run: ./gradlew assembleDebug --no-daemon
