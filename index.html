@@ -948,13 +948,14 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById("pSteps").innerHTML=`<strong>${t('how')}</strong><ol>${poseSteps(p).map(s=>`<li>${s}</li>`).join("")}</ol>`;
       left=p.time; updateTimer();
       document.getElementById("pFill").style.width=((idx/current.poses.length)*100)+"%";
-      if(voice)speak(poseName(p)+". "+poseSide(p));
+      if(voice)speak(poseName(p)+". "+poseSide(p)+". "+poseSteps(p).map((x,i)=>(lang==='he'?"שלב ":"Step ")+(i+1)+". "+x).join(". "));
+      const ps=document.getElementById("pSteps");ps.style.cursor="pointer";ps.onclick=()=>{if(!voice)return;speak(poseSteps(p).map((x,i)=>(lang==='he'?"שלב ":"Step ")+(i+1)+". "+x).join(". "));};
     }
     function updateTimer(){const m=Math.floor(left/60),s=left%60;document.getElementById("pTimer").textContent=m+":"+s.toString().padStart(2,"0");}
     function toggle(){playing=!playing;document.getElementById("playBtn").innerHTML=playing?IC.pause:IC.play;FIG.setPaused(!playing);if(playing){timer=setInterval(()=>{left--;updateTimer();if(left<=0){if(idx<current.poses.length-1){idx++;loadPose();}else{clearInterval(timer);playing=false;finish();}}},1000);}else clearInterval(timer);}
     function next(){if(idx<current.poses.length-1){idx++;loadPose();}else finish();}
     function prev(){if(idx>0){idx--;loadPose();}}
-    function exitPlayer(){clearInterval(timer);playing=false;FIG.stop();go("home");}
+    function exitPlayer(){try{speechSynthesis.cancel()}catch(e){}clearInterval(timer);playing=false;FIG.stop();go("home");}
     function finish(){
       clearInterval(timer);playing=false;FIG.stop();
       const today=new Date().toDateString();
@@ -972,7 +973,7 @@ document.getElementById("done").classList.add("show");history.pushState({o:1},""
       if(voice)speak(lang==='he'?"כל הכבוד. האימון הסתיים.":"Amazing work. Session complete.");
     }
     function closeDone(){document.getElementById("done").classList.remove("show");go("home");renderHome();}
-    function toggleVoice(){voice=!voice;document.getElementById("voiceBtn").innerHTML=voice?IC.vol:IC.mute;}
+    function toggleVoice(){voice=!voice;if(!voice){try{speechSynthesis.cancel()}catch(e){}}document.getElementById("voiceBtn").innerHTML=voice?IC.vol:IC.mute;}
     function speak(t){if(!voice||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang=lang==='he'?'he-IL':'en-US';u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}
 
     // ========== Drag & Drop Builder ==========
