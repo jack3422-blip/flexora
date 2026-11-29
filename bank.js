@@ -420,3 +420,64 @@ fl-full-stretch|🌍|60|Flow|זרימה|Head-to-Toe Stretch|מתיחה מהרא�
 fl-kids-play|🧒|40|Flow|זרימה|Playful Stretch|מתיחה משחקית|Reach like a tree;Fold like a ragdoll;Squat like a frog|הושט כמו עץ;התכופף כמו בובה;כרע כמו צפרדע|squat
 fl-senior-gentle|🧓|45|Flow|זרימה|Gentle Seated Flow|זרימה עדינה בישיבה|Seated arm lifts;Gentle twist;Ankle circles|הרמת ידיים בישיבה;סיבוב עדין;עיגולי קרסול|twist
 `);
+
+window.BANK.push(`
+#hamstrings
+hs-standing-toe-reach|🦵|30|Hold|החזקה|Standing Toe Reach|הושטה לבהונות בעמידה|Stand with feet hip-width;Hinge forward with a soft knee;Hold and breathe, no bouncing|עמוד ברוחב ירכיים;התכופף קדימה עם ברך רכה;החזק ונשום, בלי קפיצות|forward-fold
+hs-chair-fold|🪑|30|Hold|החזקה|Chair Hamstring Fold|כפיפת מסטרינג על כיסא|Sit at the edge of a chair;Extend one leg, heel on floor;Lean forward with a long spine|שב בקצה כיסא;ישר רגל אחת, עקב על הרצפה;התכופף קדימה בגב ארוך|seated-fold
+hs-doorway-leg|🚪|40|R then L|ימין ואז שמאל|Doorway Leg Raise|הרמת רגל בפתח דלת|Lie by a doorway;Rest one heel up the frame;Let the leg relax and hold|שכב ליד פתח דלת;הנח עקב אחד על המשקוף;הרפה את הרגל והחזק|legs-wall
+hs-towel-lift|🧣|30|R then L|ימין ואז שמאל|Towel Leg Lift|הרמת רגל עם מגבת|Lie on your back with a towel around the foot;Raise the leg gently;Hold, keep the other leg relaxed|שכב על הגב עם מגבת סביב כף הרגל;הרם את הרגל בעדינות;החזק, הרגל השנייה רפויה|ham-strap
+hs-bent-knee-fold|🙇|30|Hold|החזקה|Bent-Knee Fold|כפיפה עם ברכיים כפופות|Stand with knees slightly bent;Fold forward and hang;Slowly straighten a little at a time|עמוד עם ברכיים מעט כפופות;התכופף קדימה ותלה;ישר את הברכיים מעט בכל פעם|forward-fold
+hs-step-stretch|🪜|30|R then L|ימין ואז שמאל|Low Step Hamstring Stretch|מתיחת מסטרינג על מדרגה|Place one heel on a low step;Keep the leg straight;Hinge forward from the hips|הנח עקב אחד על מדרגה נמוכה;שמור על רגל ישרה;התכופף קדימה מהירכיים|single-fold
+hs-wall-slide|🧱|40|Hold|החזקה|Wall Leg Slide|החלקת רגליים על הקיר|Lie with legs up the wall;Slide feet slightly apart;Breathe and let the backs of the legs soften|שכב עם רגליים על הקיר;הרחק את הרגליים מעט;נשום והרפה את גב הרגליים|legs-wall
+hs-sit-wide-fold|🧘|40|Hold|החזקה|Seated Wide Fold|כפיפה בישיבה פסוקה|Sit with legs wide;Walk hands forward;Stay where it feels comfortable|שב עם רגליים פסוקות;הליכה עם הידיים קדימה;הישאר במקום נוח|wide-fold
+hs-dynamic-sweep|🌬️|30|Flow|זרימה|Gentle Leg Swings|נדנוד רגל עדין|Hold a wall for support;Swing one leg forward and back;Keep it small and smooth|החזק קיר לתמיכה;נדנד רגל קדימה ואחורה;שמור על תנועה קטנה וחלקה|slr
+#back
+bk-wall-roll-down|🧱|40|Flow|זרימה|Wall Roll-Down|גלגול לאורך הקיר|Stand with back near a wall;Tuck chin and roll down slowly;Roll back up one vertebra at a time|עמוד עם הגב ליד קיר;קפל סנטר וגלגל למטה לאט;גלגל למעלה חוליה אחר חוליה|forward-fold
+bk-seated-cat-cow|🐈|40|Flow|זרימה|Seated Cat-Cow|חתול-פרה בישיבה|Sit tall with hands on knees;Arch the back and look up;Round the back and look down|שב זקוף עם ידיים על הברכיים;קמר את הגב והבט למעלה;עגל את הגב והבט למטה|catcow
+bk-knee-sway|🌊|40|Flow|זרימה|Knee Sway|נדנוד ברכיים|Lie on your back with knees bent;Let both knees sway to one side;Sway to the other side slowly|שכב על הגב עם ברכיים כפופות;הנח את הברכיים לצד אחד;עבור לצד השני לאט|both-knees
+bk-childs-side-reach|🧒|30|R then L|ימין ואז שמאל|Child's Pose Side Reach|תנוחת ילד עם הושטה לצד|Start in child's pose;Walk both hands to one side;Breathe into the opposite ribs|התחל בתנוחת ילד;הליכה עם הידיים לצד אחד;נשום אל הצלעות בצד הנגדי|child
+bk-prone-elbow-rock|🪑|30|Flow|זרימה|Prone Elbow Rock|נדנוד על המרפקים|Lie on your belly on forearms;Rock very gently forward and back;Keep the neck long and breathe|שכב על הבטן על האמות;נדנד בעדינות רבה קדימה ואחורה;שמור צוואר ארוך ונשום|cobra
+bk-standing-side-bend|🌳|30|R then L|ימין ואז שמאל|Standing Side Bend|הטיה לצד בעמידה|Stand with feet hip-width;Reach one arm overhead;Bend gently to the side|עמוד ברוחב ירכיים;הושט יד אחת מעל הראש;התכופף לצד בעדינות|side
+bk-reclined-twist-hug|🔄|40|R then L|ימין ואז שמאל|Reclined Twist and Hug|סיבוב שכיבה וחיבוק|Lie on your back;Draw one knee across the body;Hold the knee gently and breathe|שכב על הגב;משוך ברך אחת לרוחב הגוף;החזק את הברך בעדינות ונשום|supine-twist
+#hips
+hp-low-lunge-reach|🏃|40|R then L|ימין ואז שמאל|Low Lunge Reach|לאנג' נמוך עם הושטה|Step into a low lunge;Reach the arms overhead;Sink the hips forward gently|צעד ללאנג' נמוך;הושט ידיים מעל הראש;הנמך את הירכיים קדימה בעדינות|lunge
+hp-seated-fig4-chair|🪑|40|R then L|ימין ואז שמאל|Chair Figure-4|דמות 4 על כיסא|Sit tall on a chair;Cross ankle over opposite knee;Lean forward until you feel a stretch|שב זקוף על כיסא;הצלב קרסול מעל הברך הנגדית;התכופף קדימה עד שתרגיש מתיחה|fig4-seated
+hp-windshield-wipers|🚗|40|Flow|זרימה|Hip Windshield Wipers|מגבי שמשה לירכיים|Lie on your back, knees bent and feet wide;Drop both knees to one side;Sweep slowly to the other side|שכב על הגב, ברכיים כפופות ורגליים פסוקות;הפל שתי ברכיים לצד אחד;עבור לצד השני לאט|both-knees
+hp-butterfly-pulse|🦋|40|Flow|זרימה|Butterfly Lean|פרפר עם הטיה|Sit with soles together;Hold the feet;Lean forward with a long spine|שב עם כפות רגליים צמודות;אחוז בכפות הרגליים;התכופף קדימה בגב ארוך|butterfly
+hp-lying-fig4|🛌|40|R then L|ימין ואז שמאל|Lying Figure-4|דמות 4 בשכיבה|Lie on your back with knees bent;Cross one ankle over the other knee;Draw the legs toward you|שכב על הגב עם ברכיים כפופות;הצלב קרסול מעל הברך השנייה;משוך את הרגליים אליך|fig4
+hp-frog-rock|🐸|40|Flow|זרימה|Frog Rock|נדנוד צפרדע|Come to hands and knees;Widen the knees;Rock hips back slowly|עבור לארבע;הרחב את הברכיים;נדנד את הירכיים אחורה לאט|frog
+hp-ninety-ninety-switch|🔀|40|Flow|זרימה|90-90 Hip Switch|החלפת 90-90 בירכיים|Sit with both knees bent at 90 degrees;Rotate knees to the other side;Keep the spine tall as you switch|שב עם שתי ברכיים כפופות ב-90 מעלות;סובב ברכיים לצד השני;שמור גב זקוף בזמן ההחלפה|ninety
+#neck
+nk-chin-tuck-wall|🧱|20|Hold|החזקה|Wall Chin Tuck|משיכת סנטר מול קיר|Stand with head near a wall;Glide chin gently back;Hold and release|עמוד עם הראש ליד קיר;החלק את הסנטר אחורה בעדינות;החזק ושחרר|chin
+nk-half-circles|🌙|30|Flow|זרימה|Neck Half Circles|חצאי עיגולים בצוואר|Sit tall;Roll ear to shoulder then chin to chest;Continue to the other ear slowly|שב זקוף;גלגל אוזן לכתף ואז סנטר לחזה;המשך לאוזן השנייה לאט|neck-roll
+nk-look-over-shoulder|👀|30|R then L|ימין ואז שמאל|Look Over Shoulder|הבטה מעל הכתף|Sit tall;Turn head to look behind you;Hold gently, keep shoulders level|שב זקוף;סובב ראש להביט אחורה;החזק בעדינות, כתפיים ישרות|neck-rotate
+nk-shoulder-drop-tilt|🪶|30|R then L|ימין ואז שמאל|Shoulder Drop Tilt|הטיה עם הורדת כתף|Sit tall;Let one hand reach toward the floor;Tilt the head to the opposite side|שב זקוף;תן יד אחת להימתח לכיוון הרצפה;הטה את הראש לצד הנגדי|side-neck
+nk-upper-trap-hand|🖐️|30|R then L|ימין ואז שמאל|Hand-Assisted Trap Stretch|מתיחת טרפז בעזרת יד|Sit tall;Rest a hand lightly on the head;Let the weight of the hand ease the tilt|שב זקוף;הנח יד קלות על הראש;תן למשקל היד להקל על ההטיה|trap
+nk-scalene-breathing|🌬️|40|Hold|החזקה|Scalene Breath Stretch|מתיחת סקאלן עם נשימה|Sit tall;Tilt head slightly away from one side;Breathe slowly into the upper chest|שב זקוף;הטה ראש מעט הרחק מצד אחד;נשום לאט אל החזה העליון|scalene
+#hands
+hd-prayer-wrist-press|🙏|30|Hold|החזקה|Prayer Wrist Press|לחיצת פרקי ידיים בתפילה|Press palms together at chest;Lower hands slowly;Hold when you feel a stretch|הצמד כפות ידיים בחזה;הורד ידיים לאט;החזק כשמרגישים מתיחה|wrist-flex
+hd-reverse-prayer-gentle|🤲|30|Hold|החזקה|Reverse Prayer Wrists|פרקי ידיים בתפילה הפוכה|Place backs of hands together;Point fingers down;Raise elbows gently|הצמד גב כפות הידיים;כוון אצבעות מטה;הרם מרפקים בעדינות|wrist-ext
+hd-desk-finger-press|⌨️|30|Flow|זרימה|Desk Finger Press|לחיצת אצבעות על שולחן|Place fingertips on a desk;Press gently and spread the fingers;Release and repeat|הנח קצות אצבעות על שולחן;לחץ בעדינות ופרוש אצבעות;שחרר וחזור|finger-fan
+hd-thumb-tuck-fist|👍|30|R then L|ימין ואז שמאל|Thumb Tuck Fist|אגרוף עם אגודל פנימה|Tuck the thumb into a soft fist;Gently tilt the wrist toward the little finger;Release and shake out|הכנס אגודל לאגרוף רך;הטה את פרק היד בעדינות לכיוון הזרת;שחרר ונער|tendon-glide
+hd-wrist-figure-eight|♾️|30|Flow|זרימה|Wrist Figure-Eights|שמיניות בפרק היד|Clasp hands together;Draw slow figure-eights;Keep elbows relaxed|שלב ידיים;צייר שמיניות איטיות;שמור מרפקים רפויים|wrist-circles
+hd-forearm-table-stretch|🪵|30|R then L|ימין ואז שמאל|Table Forearm Stretch|מתיחת אמה על שולחן|Place palm on a table, fingers back;Straighten the elbow gently;Lean slightly into the stretch|הנח כף יד על שולחן, אצבעות אחורה;ישר מרפק בעדינות;הישען מעט אל המתיחה|forearm-rot
+#legs
+lg-toe-raise-lower|🦶|30|Flow|זרימה|Toe Raise and Lower|הרמת והורדת בהונות|Sit with feet flat;Lift only the toes, heels stay down;Lower slowly and repeat|שב עם כפות רגליים על הרצפה;הרם רק בהונות, עקבים נשארים למטה;הורד לאט וחזור|towel-scrunch
+lg-seated-calf-pull|🪑|30|R then L|ימין ואז שמאל|Seated Calf Pull|משיכת שוק בישיבה|Sit with one leg extended;Loop a towel around the foot;Pull toes toward you gently|שב עם רגל אחת ישרה;העבר מגבת סביב כף הרגל;משוך בהונות אליך בעדינות|calf-hold
+lg-heel-toe-rock|⚖️|30|Flow|זרימה|Heel-Toe Rock|נדנוד עקב-בהונות|Stand holding a wall;Rock weight back onto the heels;Rock forward onto the toes slowly|עמוד אחוז בקיר;העבר משקל לעקבים;העבר משקל לבהונות לאט|heel-drop
+lg-deep-squat-hold|🏋️|30|Hold|החזקה|Supported Deep Squat|כריעה עמוקה בתמיכה|Hold a door frame or post;Lower into a comfortable squat;Breathe and keep heels down|אחוז במשקוף או עמוד;ירד לכריעה נוחה;נשום ושמור עקבים על הרצפה|squat
+lg-wall-calf-bent|🧱|30|R then L|ימין ואז שמאל|Bent-Knee Wall Calf|שוק בקיר עם ברך כפופה|Place hands on a wall;Step one foot back;Bend the back knee slightly and press the heel down|הנח ידיים על קיר;צעד רגל אחת אחורה;כופף מעט את הברך האחורית ולחץ עקב למטה|calf-wall
+lg-quad-wall|🦵|30|R then L|ימין ואז שמאל|Standing Quad Hold|החזקת ירך קדמית בעמידה|Hold a wall for balance;Bend one knee and hold the foot;Keep knees close together|החזק קיר לאיזון;כופף ברך אחת ואחוז בכף הרגל;שמור ברכיים קרובות|quad
+#full
+fb-sun-reach|☀️|40|Flow|זרימה|Sun Reach Flow|זרימת הושטה לשמש|Stand tall and inhale arms up;Exhale and fold forward;Inhale rise back up|עמוד זקוף ושאף עם ידיים למעלה;נשוף והתכופף קדימה;שאף וקום חזרה|reach
+fb-downdog-pedal|🐕|40|Flow|זרימה|Downward Dog Pedal|כלב מביט מטה עם דיווש|Come into downward dog;Bend one knee at a time;Pedal the feet slowly|עבור לכלב מביט מטה;כופף ברך אחת בכל פעם;דווש עם הרגליים לאט|downdog
+fb-hinge-reach|🔁|40|Flow|זרימה|Hinge and Reach|כפיפת ירכיים והושטה|Stand with soft knees;Hinge hips back;Reach arms forward then stand tall|עמוד עם ברכיים רכות;דחוף ירכיים אחורה;הושט ידיים קדימה וחזור לעמידה|hinge
+fb-lunge-twist|🌀|40|R then L|ימין ואז שמאל|Lunge with Twist|לאנג' עם סיבוב|Step into a lunge;Place hands together at chest;Twist gently toward the front leg|צעד ללאנג';הצמד ידיים בחזה;סובב בעדינות לכיוון הרגל הקדמית|lunge
+fb-breath-reset|🌿|60|Hold|החזקה|Standing Breath Reset|איפוס נשימה בעמידה|Stand with feet hip-width;Inhale and lift arms;Exhale and lower hands slowly|עמוד ברוחב ירכיים;שאף והרם ידיים;נשוף והורד ידיים לאט|breath
+fb-rest-scan|😴|60|Hold|החזקה|Rest and Body Scan|מנוחה וסריקת גוף|Lie on your back;Soften each body part in turn;Breathe slowly and stay still|שכב על הגב;הרפה כל חלק בגוף בתורו;נשום לאט והישאר בשקט|savasana
+#shoulders
+sh-cow-face-arms|🐄|30|R then L|ימין ואז שמאל|Cow Face Arms|ידיים של פרה|Reach one arm overhead and bend it down;Reach the other arm up behind;Clasp fingers or hold a towel|הושט יד אחת מעל הראש וכופף אותה למטה;הושט את השנייה מאחור למעלה;שלב אצבעות או החזק מגבת|cactus
+sh-shoulder-circle-wall|🧱|30|Flow|זרימה|Wall Arm Circles|עיגולי זרועות ליד קיר|Stand sideways near a wall;Make slow arm circles;Keep neck and shoulders relaxed|עמוד בצד ליד קיר;עשה עיגולי זרוע איטיים;שמור צוואר וכתפיים רפויים|arm-circles
+sh-puppy-pose|🐶|40|Hold|החזקה|Puppy Pose|תנוחת גור|Start on hands and knees;Walk hands forward, hips stay up;Lower chest toward the floor gently|התחל על ארבע;הליכה עם הידיים קדימה, ירכיים נשארות למעלה;הנמך חזה לרצפה בעדינות|child
+`);
