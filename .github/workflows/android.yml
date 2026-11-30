@@ -85,5 +85,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: SAVE-THIS-signing-key
-          path: apkbuild/keyout/
+          path: keyout/
           if-no-files-found: ignore
