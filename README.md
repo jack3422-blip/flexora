@@ -1,13 +1,13 @@
 # FLEXORA
 
-Modern daily stretching & mobility app (Hebrew + English): routines, video guides, and pain-relief programs. Installable as a PWA, works offline.
+Modern daily stretching & mobility app (Hebrew, English, Arabic, Russian, Spanish): routines, video guides, and pain-relief programs. Installable as a PWA, works offline.
 
 ## Features
 
 - **SVG pose illustrations** (clean stick-figure style for every move)
 - **Difficulty levels**: Beginner / Intermediate / Advanced
 - **Body area filters** + Body Radar
-- **Full Hebrew + RTL** (toggle EN / עב)
+- **5 languages** (EN / עב / عر / RU / ES) with full RTL for Hebrew and Arabic; auto-detects the phone language
 - **Custom Builder with Drag & Drop** reorder
 - Voice guidance (TTS)
 - Streaks, Flexometer, localStorage progress
