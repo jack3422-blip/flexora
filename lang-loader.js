@@ -1,6 +1,6 @@
 /* Flexora language support.
    English + Hebrew live in index.html / exercises.js / bank.js.
-   Arabic, Russian and Spanish live in lang-ar.js, lang-ru.js, lang-es.js; each file sets window.LANGPACK.<code> = {
+   Arabic, Russian, Spanish, French and German live in lang-ar.js, lang-ru.js, lang-es.js, lang-fr.js, lang-de.js; each file sets window.LANGPACK.<code> = {
      ui      - same keys as I18N.en in index.html
      misc    - small strings (see MISC.en below)
      sides   - English "side" label -> translation (e.g. "R then L")
@@ -16,7 +16,9 @@
     { c: 'he', n: 'עברית', b: 'עב', tts: 'he-IL', rtl: true },
     { c: 'ar', n: 'العربية', b: 'عر', tts: 'ar-SA', rtl: true },
     { c: 'ru', n: 'Русский', b: 'RU', tts: 'ru-RU', rtl: false },
-    { c: 'es', n: 'Español', b: 'ES', tts: 'es-ES', rtl: false }
+    { c: 'es', n: 'Español', b: 'ES', tts: 'es-ES', rtl: false },
+    { c: 'fr', n: 'Français', b: 'FR', tts: 'fr-FR', rtl: false },
+    { c: 'de', n: 'Deutsch', b: 'DE', tts: 'de-DE', rtl: false }
   ];
   window.LANGPACK = window.LANGPACK || {};
   window.MISC = {
