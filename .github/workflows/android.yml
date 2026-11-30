@@ -1,4 +1,4 @@
-name: Android APK
+name: Android build (APK + Play Store AAB)
 on:
   workflow_dispatch:
   push:
@@ -7,6 +7,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,7 +19,7 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p apkbuild/www
-          cp -r index.html exercises.js bank.js bank-loader.js figures.js manifest.json sw.js icons videos apkbuild/www/
+          cp -r index.html exercises.js bank.js bank-loader.js figures.js lang-loader.js lang-ar.js lang-ru.js lang-es.js manifest.json sw.js icons videos apkbuild/www/
       - name: Create Capacitor Android project
         working-directory: apkbuild
         run: |
@@ -32,16 +35,75 @@ jobs:
               s=s.replace('</manifest>','    <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>\n</manifest>')
               open(p,'w').write(s)
           PY
-      - name: Build debug APK
+      - name: App icon from Flexora icon
+        run: |
+          pip install pillow -q --break-system-packages 2>/dev/null || pip install pillow -q
+          python3 - <<'PY'
+          import os, glob
+          from PIL import Image
+          src = Image.open('icons/icon-512.png').convert('RGBA')
+          res = 'apkbuild/android/app/src/main/res'
+          sizes = {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}
+          for d,s in sizes.items():
+              for n in ('ic_launcher.png','ic_launcher_round.png'):
+                  src.resize((s,s), Image.LANCZOS).save(f'{res}/mipmap-{d}/{n}')
+              fg = Image.new('RGBA',(s*108//48,s*108//48),(0,0,0,0))
+              inner = src.resize((s*72//48,s*72//48), Image.LANCZOS)
+              off = (fg.width-inner.width)//2
+              fg.paste(inner,(off,off))
+              fg.save(f'{res}/mipmap-{d}/ic_launcher_foreground.png')
+          for f in glob.glob(f'{res}/mipmap-anydpi-v26/*.xml'): os.remove(f)
+          PY
+      - name: Keystore (use saved key, or create one the first time)
         working-directory: apkbuild/android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
+            echo "$KS_B64" | base64 -d > app/upload.jks
+            PASS="$KS_PASS"
+          else
+            PASS="$(openssl rand -hex 12)"
+            keytool -genkeypair -v -keystore app/upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=Flexora, O=Jack, C=IL"
+            mkdir -p ../../keyout
+            cp app/upload.jks ../../keyout/upload.jks
+            printf 'keystore: upload.jks\nalias: upload\npassword: %s\n' "$PASS" > ../../keyout/KEY-INFO.txt
+          fi
+          echo "KS_PASSWORD=$PASS" >> "$GITHUB_ENV"
+      - name: Version and signing
+        working-directory: apkbuild/android
+        run: |
+          python3 - <<'PY'
+          import os,re
+          p='app/build.gradle'
+          s=open(p).read()
+          s=re.sub(r'versionCode \d+','versionCode '+str(int(os.environ['GITHUB_RUN_NUMBER'])+10),s)
+          s=re.sub(r'versionName "[^"]*"','versionName "1.1"',s)
+          pw=os.environ['KS_PASSWORD']
+          sc='''    signingConfigs {
+        release {
+            storeFile file("upload.jks")
+            storePassword "%s"
+            keyAlias "upload"
+            keyPassword "%s"
+        }
+    }
+    buildTypes {''' % (pw,pw)
+          s=s.replace('    buildTypes {',sc,1)
+          s=s.replace('buildTypes {\n        release {','buildTypes {\n        release {\n            signingConfig signingConfigs.release',1)
+          open(p,'w').write(s)
+          PY
+      - name: Build APK (for installing directly) and AAB (for Google Play)
+        working-directory: apkbuild/android
+        run: ./gradlew assembleDebug bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flexora-GooglePlay-AAB
+          path: apkbuild/android/app/build/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
         with:
           name: flexora-apk
           path: apkbuild/android/app/build/outputs/apk/debug/app-debug.apk
-# rebuild 1795934679
-# rebuild 1795978579
-# rebuild 1795980263
-# rebuild 1795980808
-# rebuild 1795980850
-# rebuild 1795981286
+      - uses: actions/upload-artifact@v4
+        if: ${{ env.KS_B64 == '' }}
+        with:
+          name: SAVE-THIS-signing-key
+          path: apkbuild/keyout/
