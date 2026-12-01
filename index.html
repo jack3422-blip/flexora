@@ -65,6 +65,7 @@
     .area .i { font-size: 26px; margin-bottom: 6px; }
     .area .n { font-size: 11px; font-weight: 600; }
     .list { display: flex; flex-direction: column; gap: 10px; }
+    .favbtn{border:none;background:transparent;font-size:20px;line-height:1;padding:2px 4px;cursor:pointer}
     .item { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; cursor: pointer; }
     .item:active { background: var(--card2); }
     .item .ico { width: 72px; height: 54px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; overflow: hidden; }
@@ -352,6 +353,7 @@
           <div class="chip" data-d="beginner" onclick="setLibDiff(this)" id="lchipBeg"></div>
           <div class="chip" data-d="intermediate" onclick="setLibDiff(this)" id="lchipInt"></div>
           <div class="chip" data-d="advanced" onclick="setLibDiff(this)" id="lchipAdv"></div>
+          <div class="chip" data-d="fav" onclick="setLibDiff(this)">⭐</div>
         </div>
         <div class="filters" id="libArea" style="display:none;flex-wrap:wrap;overflow:visible"></div>
         <div class="list" id="libList"></div>
@@ -870,6 +872,10 @@ function poseSVG(key) { return FIG.svg(key); }
 
     // ========== labels not in lang packs + reminders ==========
     const LBLS = {
+      searchEx:{en:'Search exercises...',he:'חפש תרגילים...',ar:'ابحث عن تمارين...',ru:'Поиск упражнений...',es:'Buscar ejercicios...',fr:'Rechercher des exercices...',de:'Übungen suchen...'},
+      addToMine:{en:'Add to my routine',he:'הוסף לשגרה האישית',ar:'أضف إلى روتيني',ru:'Добавить в мою программу',es:'Añadir a mi rutina',fr:'Ajouter à ma routine',de:'Zu meiner Routine'},
+      myRoutineBar:{en:'My routine',he:'השגרה האישית',ar:'روتيني',ru:'Моя программа',es:'Mi rutina',fr:'Ma routine',de:'Meine Routine'},
+      openIt:{en:'Open',he:'פתח',ar:'فتح',ru:'Открыть',es:'Abrir',fr:'Ouvrir',de:'Öffnen'},
       exercises:{en:'Exercises',he:'תרגילים',ar:'تمارين',ru:'Упражнения',es:'Ejercicios',fr:'Exercices',de:'Übungen'},
       tagline:{en:'Physiotherapy & Stretching',he:'פיזיותרפיה ומתיחות',ar:'علاج طبيعي وتمدد',ru:'Физиотерапия и растяжка',es:'Fisioterapia y estiramientos',fr:'Physiothérapie et étirements',de:'Physiotherapie & Dehnen'},
       remTitle:{en:'Workout reminders',he:'תזכורות לאימון',ar:'تذكيرات التمرين',ru:'Напоминания о тренировке',es:'Recordatorios de entrenamiento',fr:"Rappels d'entraînement",de:'Trainingserinnerungen'},
@@ -1033,11 +1039,15 @@ function poseSVG(key) { return FIG.svg(key); }
     function setLibMode(m){libMode=m;document.getElementById("modeR").classList.toggle("on",m==="routines");document.getElementById("modeE").classList.toggle("on",m==="exercises");document.getElementById("libDiff").style.display=m==="exercises"?"none":"";document.getElementById("libArea").style.display=m==="exercises"?"":"none";renderLibrary();}
     let exArea="all";
     function setExArea(a){exArea=a;renderLibrary();}
-    function renderExAreaChips(){const el=document.getElementById("libArea");const names=t("areas");const keys=["all",...Object.keys(names)];el.innerHTML=keys.map(k=>`<div class="chip${exArea===k?" on":""}" onclick="setExArea('${k}')">${k==="all"?(t("all")||"All"):names[k]}</div>`).join("");}
+    function renderExAreaChips(){const el=document.getElementById("libArea");const names=t("areas");const keys=["all","fav",...Object.keys(names)];el.innerHTML=keys.map(k=>`<div class="chip${exArea===k?" on":""}" onclick="setExArea('${k}')">${k==="all"?(t("all")||"All"):k==="fav"?"⭐":names[k]}</div>`).join("");}
     let current=null,idx=0,left=0,playing=false,timer=null,voice=true;
     let activeDiff="all",libDiff="all",areaFilter=null,customPoses=[];
-    function load(){try{const s=JSON.parse(localStorage.getItem("flexora")||"{}");return{streak:s.streak||0,sessions:s.sessions||0,minutes:s.minutes||0,routines:s.routines||0,lastDate:s.lastDate||null,areas:s.areas||{},customs:s.customs||{},days:s.days||[]};}catch{return{streak:12,sessions:0,minutes:0,routines:0,lastDate:null,areas:{},customs:{}}};}
+    function load(){try{const s=JSON.parse(localStorage.getItem("flexora")||"{}");return{streak:s.streak||0,sessions:s.sessions||0,minutes:s.minutes||0,routines:s.routines||0,lastDate:s.lastDate||null,areas:s.areas||{},customs:s.customs||{},favs:s.favs||{},days:s.days||[]};}catch{return{streak:12,sessions:0,minutes:0,routines:0,lastDate:null,areas:{},customs:{},favs:{}}};}
     function save(d){localStorage.setItem("flexora",JSON.stringify(d));}
+    function isFav(id){return !!(store.favs&&store.favs[id]);}
+    function toggleFav(id,ev){if(ev)ev.stopPropagation();store.favs=store.favs||{};if(store.favs[id])delete store.favs[id];else store.favs[id]=1;save(store);renderLibrary();}
+    function addPoseFromLib(id,ev){if(ev)ev.stopPropagation();customPoses.push(id);renderLibrary();}
+    function openMine(){go("builder");try{renderBuilder();}catch(e){}}
     let store=load();
     (function(){const today=new Date().toDateString();if(store.lastDate&&store.lastDate!==today){const y=new Date();y.setDate(y.getDate()-1);if(store.lastDate!==y.toDateString())store.streak=0;}})();
 
@@ -1058,6 +1068,7 @@ function poseSVG(key) { return FIG.svg(key); }
         <div class="ico" style="background:rgba(143,109,245,.15)">${thumb(r.poses[0])}</div>
         <div class="info"><h3>${routName(r)}</h3><p>${r.poses.length} · ${t('areas')[r.area]||r.area}</p></div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <button class="favbtn" onclick="toggleFav('${id}',event)" aria-label="favorite">${isFav(id)?"⭐":"☆"}</button>
           <span class="diff ${r.difficulty}">${t(r.difficulty)}</span>
           <span class="time">${r.duration} ${M('min')}</span>
         </div></div>`;
@@ -1089,14 +1100,17 @@ function poseSVG(key) { return FIG.svg(key); }
     function renderLibrary(){
       const q=(document.getElementById("q").value||"").toLowerCase();
       const list=document.getElementById("libList");let html="";
+      document.getElementById("q").placeholder=libMode==="exercises"?LBL("searchEx"):t("search");
+      let bar=document.getElementById("mineBar");if(!bar){bar=document.createElement("div");bar.id="mineBar";bar.style.cssText="position:sticky;top:0;z-index:5;display:none;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:16px;background:var(--primary,#2f8089);color:#fff;font-weight:700;font-size:14px";list.parentNode.insertBefore(bar,list);}
+      bar.style.display=(libMode==="exercises"&&customPoses.length)?"flex":"none";bar.innerHTML=`<span>${LBL("myRoutineBar")}: ${customPoses.length}</span><button onclick="openMine()" style="border:none;border-radius:12px;padding:6px 14px;font-weight:700;cursor:pointer">${LBL("openIt")} ←</button>`;
       if(libMode==="exercises"){
-        renderExAreaChips();const ex=Object.entries(POSES).filter(([id,p])=>(exArea==="all"||p.area===exArea)&&(!areaFilter||p.area===areaFilter)&&(!q||poseName(p).toLowerCase().includes(q)||id.includes(q)));
-        list.innerHTML=ex.map(([id,p])=>`<div class="item" onclick="startPose('${id}')"><div class="ico" style="background:rgba(143,109,245,.15)">${thumb(id)}</div><div class="info"><h3>${poseName(p)}</h3><p>${poseSide(p)} · ${t('areas')[p.area]||p.area}</p></div><span class="time">${p.time}${M('sec')}</span></div>`).join("")||`<p style='color:var(--muted)'>—</p>`;
+        renderExAreaChips();const ex=Object.entries(POSES).filter(([id,p])=>(exArea==="all"||(exArea==="fav"?isFav(id):p.area===exArea))&&(!areaFilter||p.area===areaFilter)&&(!q||poseName(p).toLowerCase().includes(q)||id.includes(q)));
+        list.innerHTML=ex.map(([id,p])=>`<div class="item" onclick="startPose('${id}')"><div class="ico" style="background:rgba(143,109,245,.15)">${thumb(id)}</div><div class="info"><h3>${poseName(p)}</h3><p>${poseSide(p)} · ${t('areas')[p.area]||p.area}</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="time">${p.time}${M('sec')}</span><span style="display:flex;gap:6px"><button class="favbtn" onclick="toggleFav('${id}',event)" aria-label="favorite">${isFav(id)?"⭐":"☆"}</button><button class="favbtn" onclick="addPoseFromLib('${id}',event)" aria-label="add">＋</button></span></div></div>`).join("")||`<p style='color:var(--muted)'>—</p>`;
         return;
       }
       const all={...ROUTINES,...store.customs};
       Object.entries(all).forEach(([id,r])=>{
-        if(libDiff!=="all"&&r.difficulty!==libDiff)return;
+        if(libDiff==="fav"){if(!isFav(id))return;}else if(libDiff!=="all"&&r.difficulty!==libDiff)return;
         if(areaFilter&&r.area!==areaFilter&&r.area!=="full")return;
         const nm=routName(r).toLowerCase();
         if(q&&!nm.includes(q)&&!r.area.includes(q))return;
