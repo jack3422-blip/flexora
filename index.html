@@ -847,7 +847,7 @@ function poseSVG(key) { return FIG.svg(key); }
       ag.innerHTML = areas.map(a => `<div class="area" onclick="filterArea('${a}')"><div class="i">${icons[a]}</div><div class="n">${t('areas')[a]}</div></div>`).join('');
       document.getElementById('modeR').textContent = t('routines');
       document.getElementById('modeE').textContent = LBL('exercises');
-      document.getElementById('modeF').textContent = '⭐ ' + LBL('favorites');
+      document.getElementById('modeF').textContent = LBL('favorites');
       document.getElementById('heroTag').textContent = LBL('tagline');
       renderRem();
       renderHome(); renderLibrary(); renderProgress();
