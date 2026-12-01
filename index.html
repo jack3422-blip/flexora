@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>FLEXORA</title>
   <link rel="manifest" href="manifest.json" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=Heebo:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&family=Newsreader:wght@500;600&family=Heebo:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0f0c15; --card: rgba(255,255,255,0.045); --card2: rgba(255,255,255,0.07);
@@ -259,6 +259,15 @@
     html[data-theme="light"] .cbtn.play { color: #fff; }
     html[data-theme="light"] .brand { font-size: 25px; }
     html[data-theme="light"] .p-top .icon-btn, html[data-theme="light"] .p-top .icon-btn *, html[data-theme="light"] .cbtn:not(.play), html[data-theme="light"] .cbtn:not(.play) * { color: #1d2f33 !important; fill: #1d2f33; -webkit-text-fill-color: #1d2f33; }
+    /* ===== Header: big wordmark ===== */
+    .topbar.hdr { flex-direction: column-reverse; align-items: stretch; gap: 10px; padding: 22px 20px 8px; position: relative; }
+    .hdr-tools { justify-content: flex-end; }
+    .hdr-brand { text-align: center; padding: 4px 0 2px; }
+    .hdr-brand .wm { font-family: 'Newsreader', Georgia, serif; font-weight: 500; font-size: 46px; line-height: 1; letter-spacing: -1px; color: #d9c7ff; }
+    .hdr-brand .tag { font-size: 14px; font-weight: 500; color: var(--muted); margin-top: 6px; }
+    html[data-theme="light"] .hdr-brand .wm { color: #3f6f75; }
+    html[data-theme="light"] .hdr-brand .tag { color: #2b3d41; }
+    html[data-theme="light"] #home .content::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 0; }
     .theme-btn { font-size: 16px; }
 
     .native .topbar { padding-top: max(env(safe-area-inset-top, 0px), 38px); }
@@ -273,14 +282,14 @@
   <div id="app">
     <!-- HOME -->
     <div id="home" class="screen on">
-      <div class="topbar">
-        <div class="brand">FLEXORA</div>
-        <div style="display:flex;gap:8px;align-items:center">
+      <div class="topbar hdr">
+        <div class="hdr-tools" style="display:flex;gap:8px;align-items:center">
           <div class="lang-wrap"><button class="lang-toggle" id="langBtn" onclick="toggleLang(event)" aria-haspopup="true">EN</button><div class="lang-menu" id="langMenu"></div></div>
           <button class="icon-btn theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme">🌙</button>
           <button class="icon-btn" onclick="go('progress')">🔥</button>
           <button class="icon-btn" onclick="alert(t('reminders'))">🔔</button>
         </div>
+        <div class="hdr-brand"><div class="wm">Flexora</div><div class="tag">Physiotherapy &amp; Stretching</div></div>
       </div>
       <div class="content">
         <div class="hero" id="heroCard">
