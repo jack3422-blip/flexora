@@ -19,7 +19,7 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p apkbuild/www
-          cp -r index.html exercises.js bank.js bank-loader.js figures.js lang-loader.js lang-ar.js lang-ru.js lang-es.js manifest.json sw.js icons videos apkbuild/www/
+          cp -r index.html exercises.js bank.js bank-loader.js figures.js lang-loader.js lang-ar.js lang-ru.js lang-es.js lang-fr.js lang-de.js manifest.json sw.js icons videos apkbuild/www/
       - name: Create Capacitor Android project
         working-directory: apkbuild
         run: |
