@@ -1230,5 +1230,6 @@ document.getElementById("done").classList.add("show");history.pushState({o:1},""
 
     applyLang();
   </script>
+<script>(function(){try{var d=new Date().toISOString().slice(0,10);if(localStorage.getItem('flexora-ping')===d)return;var id=localStorage.getItem('flexora-uid');if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem('flexora-uid',id)}fetch('https://flexora-indol.vercel.app/api/ping',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:id,lang:localStorage.getItem('flexora-lang')||'',app:!/^https?:/.test(location.protocol)||/\bwv\b/.test(navigator.userAgent)}),keepalive:true}).then(function(r){if(r.ok)localStorage.setItem('flexora-ping',d)}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
