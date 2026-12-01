@@ -181,6 +181,9 @@
   const GEN_EN = 'This is not medical advice. Stop if pain gets worse, or if you feel numbness, weakness or sharp pain, and see a doctor or physiotherapist.';
   const GEN_HE = 'זה לא ייעוץ רפואי. עצור אם הכאב מחמיר, או אם מופיע נימול, חולשה או כאב חד, ופנה לרופא או לפיזיותרפיסט.';
   const care = (en, he) => ({ care: true, note: { en: en + ' ' + GEN_EN, he: he + ' ' + GEN_HE } });
+  const SOFT_EN = "We are not doctors and this is not medical advice. If it hurts, stop and check with a doctor or physiotherapist.";
+  const SOFT_HE = "אנחנו לא רופאים וזה לא ייעוץ רפואי. אם כואב, עוצרים ופונים לרופא או לפיזיותרפיסט.";
+  const soft = (en, he) => ({ note: { en: en + ' ' + SOFT_EN, he: he + ' ' + SOFT_HE } });
   window.EXTRA_ROUTINES = {
     'care-carpal': R('Carpal Tunnel Relief', 'הקלה לתעלה קרפלית', 'hands', 'beginner', 5,
       ['wrist-flex','wrist-ext','prayer','tendon-glide','median-glide','wrist-circles'],
@@ -241,6 +244,15 @@
       care('Seated moves only. Do them at a rest stop or in your seat, never while driving.', 'תנועות בישיבה בלבד. בעצירה או במושב, לעולם לא תוך כדי נהיגה.')),
     'care-evening-unwind': R('Evening Neck & Shoulder Unwind', 'שחרור ערב לצוואר ולכתפיים', 'shoulders', 'beginner', 5,
       ['neck-breath-drop','nk-shoulder-drop-tilt','sh-open-hug','sh-child-reach','sh-thread-standing','nk-scalene-side-breath','neck-self-massage','sh-breath-expand'],
-      care('Slow and quiet. A good one before sleep.', 'לאט ובשקט. מתאים לפני השינה.'))
+      care('Slow and quiet. A good one before sleep.', 'לאט ובשקט. מתאים לפני השינה.')),
+    'care-shabbat-reset': R('Weekend Body Reset', 'איפוס גוף לסוף שבוע', 'full', 'beginner', 8,
+      ['neck-flex','sh-open-hug','lunge','fig4','butterfly','ham-strap','both-knees','child','savasana'],
+      soft('Slow, deep and restful. A good fit for Friday afternoon or a weekend morning.', 'איטי, עמוק ורגוע. מתאים לצהרי שישי או לבוקר בסוף השבוע.')),
+    'care-standing-desk': R('Standing Desk Relief', 'הקלה לעמדת עמידה', 'legs', 'beginner', 4,
+      ['calf-hold','hip-flexor','lunge','knee-chest','neck-shrug'],
+      soft('Standing all day builds tension too. This short sequence balances it.', 'גם עמידה ממושכת יוצרת מתח. הרצף הקצר הזה מאזן אותה.')),
+    'care-parent': R('Parent Back & Shoulders', 'גב וכתפיים להורים', 'back', 'beginner', 5,
+      ['child','knee-chest','both-knees','sh-open-hug','neck-self-massage','supine-twist'],
+      soft('For carrying kids and strollers and for all the bending. Gentle and restoring.', 'לנשיאת ילדים ועגלות ולכל הכיפופים. עדין ומשקם.'))
   };
 })();

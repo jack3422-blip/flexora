@@ -477,7 +477,9 @@
   <script src="figures.js"></script>
   <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
   <script>
+
 // ========== Realistic pose figures (articulated human, side view) ==========
+
 const FIG = (() => {
   const L = { sp: 23, hd: 17, th: 37, sh: 36, ft: 14, ua: 26, fa: 24, hn: 8 };
   const ST = { t: 90, s: 90, f: 0, u: 90, a: 90, h: 90 };
@@ -886,10 +888,17 @@ function poseSVG(key) { return FIG.svg(key); }
       onbS1:{en:"Pick all that apply",he:"אפשר לבחור כמה",ar:"اختر ما ينطبق",ru:"Выберите все подходящее",es:"Elige todas las que quieras",fr:"Choisissez tout ce qui s'applique",de:"Mehrfachauswahl möglich"},
       onbT2:{en:"How much time do you have per session?",he:"כמה זמן יש לכם בכל פעם?",ar:"كم من الوقت لديك في كل جلسة؟",ru:"Сколько времени у вас на занятие?",es:"¿Cuánto tiempo tienes por sesión?",fr:"Combien de temps par séance ?",de:"Wie viel Zeit hast du pro Einheit?"},
       onbT3:{en:"What's your experience level?",he:"מה רמת הניסיון שלכם?",ar:"ما مستوى خبرتك؟",ru:"Каков ваш уровень?",es:"¿Cuál es tu nivel?",fr:"Quel est votre niveau ?",de:"Wie ist dein Erfahrungslevel?"},
+      onbT4:{en:"What describes your daily life best?",he:"מה מתאר הכי טוב את היומיום שלכם?",ar:"ما الذي يصف يومك بشكل أفضل؟",ru:"Что лучше всего описывает ваш день?",es:"¿Qué describe mejor tu día a día?",fr:"Qu'est-ce qui décrit le mieux votre quotidien ?",de:"Was beschreibt deinen Alltag am besten?"},
+      lifeDesk:{en:"Desk / computer work",he:"עבודה מול מחשב / משרד",ar:"عمل مكتبي / حاسوب",ru:"Работа за компьютером",es:"Trabajo de oficina",fr:"Travail de bureau",de:"Schreibtisch / Computer"},
+      lifeDrive:{en:"Lots of driving",he:"הרבה נהיגה",ar:"قيادة كثيرة",ru:"Много вождения",es:"Mucha conducción",fr:"Beaucoup de conduite",de:"Viel Autofahren"},
+      lifeStand:{en:"Standing a lot",he:"הרבה עמידה",ar:"وقوف كثير",ru:"Много стояния",es:"Mucho de pie",fr:"Beaucoup debout",de:"Viel Stehen"},
+      lifeAthlete:{en:"Active / sport",he:"פעיל / ספורט",ar:"نشط / رياضة",ru:"Активный / спорт",es:"Activo / deporte",fr:"Actif / sport",de:"Aktiv / Sport"},
+      lifeHome:{en:"Home / parenting",he:"בית / הורות",ar:"منزل / تربية",ru:"Дом / дети",es:"Hogar / crianza",fr:"Maison / parentalité",de:"Zuhause / Eltern"},
+      showPlan:{en:"Show my plan",he:"הצג את התוכנית שלי",ar:"اعرض خطتي",ru:"Показать мой план",es:"Ver mi plan",fr:"Voir mon plan",de:"Meinen Plan zeigen"},
       next:{en:"Next",he:"הבא",ar:"التالي",ru:"Далее",es:"Siguiente",fr:"Suivant",de:"Weiter"},
-      showPlan:{en:"Show my plan",he:"הצג את התוכנית שלי",ar:"اعرض خطتي",ru:"Показать мой план",es:"Ver mi plan",fr:"Voir mon plan",de:"Meinen Plan anzeigen"},
       recTitle:{en:"Recommended for you",he:"מומלץ בשבילך",ar:"موصى لك",ru:"Рекомендуем вам",es:"Recomendado para ti",fr:"Recommandé pour vous",de:"Für dich empfohlen"},
       editPrefs:{en:"Edit",he:"עריכה",ar:"تعديل",ru:"Изменить",es:"Editar",fr:"Modifier",de:"Ändern"},
+
       favorites:{en:'Favorites',he:'מועדפים',ar:'المفضلة',ru:'Избранное',es:'Favoritos',fr:'Favoris',de:'Favoriten'},
       searchAny:{en:'Search...',he:'חיפוש...',ar:'بحث...',ru:'Поиск...',es:'Buscar...',fr:'Rechercher...',de:'Suchen...'},
       noFavs:{en:'Tap ☆ on any routine or exercise to save it here',he:'לחץ ☆ על שגרה או תרגיל כדי לשמור אותם כאן',ar:'اضغط ☆ لحفظ التمرين هنا',ru:'Нажмите ☆, чтобы сохранить здесь',es:'Toca ☆ para guardar aquí',fr:'Touchez ☆ pour enregistrer ici',de:'Tippe ☆, um hier zu speichern'},
@@ -1021,7 +1030,7 @@ function poseSVG(key) { return FIG.svg(key); }
     };
     window.POSES_REF=POSES;
     function startPose(id){const p=POSES[id];if(!p)return;current={name:p.name,area:p.area,difficulty:"beginner",duration:Math.ceil(p.time/60),poses:[id]};idx=0;go("player");loadPose();setTimeout(()=>{if(!playing)toggle();},500);}
-    function showCare(id,cb){const r=ROUTINES[id];if(!r||!r.care){cb();return;}
+    function showCare(id,cb){const r=ROUTINES[id];if(!r||!(r.care||r.note)){cb();return;}
       const m=document.getElementById("careModal");document.getElementById("careTitle").textContent=routName(r);
       document.getElementById("careText").textContent=(r.note&&(r.note[lang]||r.note.en))||"";
       document.getElementById("careOk").textContent=M('careOk');
@@ -1098,6 +1107,7 @@ function poseSVG(key) { return FIG.svg(key); }
           <span class="time">${r.duration} ${M('min')}</span>
         </div></div>`;
     }
+    
     function renderHome(){
       const list=document.getElementById("homeList");let html="";
       Object.entries(ROUTINES).forEach(([id,r])=>{if(r.care||r.auto)return;if(activeDiff!=="all"&&r.difficulty!==activeDiff)return;html+=makeItem(id,r);});
@@ -1143,20 +1153,31 @@ function poseSVG(key) { return FIG.svg(key); }
       const drop=lg.reduce((s,e)=>s+(e.b-e.a),0)/lg.length;const last=lg.slice(-5).reverse();
       box.innerHTML=`<b>${LBL("reliefTitle")}</b><div style="font-size:30px;font-weight:800;margin:8px 0">${drop>0?"−":""}${Math.abs(drop).toFixed(1)}<span style="font-size:13px;font-weight:600;color:var(--muted)"> ${LBL("reliefAvg")}</span></div><div style="color:var(--muted);font-size:13px">${LBL("reliefLast")}</div><div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">${last.map(e=>{const r=ROUTINES[e.id]||store.customs[e.id];return `<div style="display:flex;justify-content:space-between;font-size:14px"><span>${r?routName(r):""}</span><b>${e.b} → ${e.a}</b></div>`}).join("")}</div>`;}
     // ---- onboarding + recommendations ----
-    let onbStep=0,onbSel={areas:[],mins:5,level:"beginner"};
-    function openOnb(){const p=store.prefs;if(p)onbSel={areas:[...p.areas],mins:p.mins,level:p.level};onbStep=0;renderOnb();ovBox("onb").classList.add("show");}
+    let onbStep=0,onbSel={areas:[],mins:5,level:"beginner",life:"desk"};
+    function openOnb(){const p=store.prefs;if(p)onbSel={areas:[...(p.areas||[])],mins:p.mins||5,level:p.level||"beginner",life:p.life||"desk"};onbStep=0;renderOnb();ovBox("onb").classList.add("show");}
     function onbToggle(a){const i=onbSel.areas.indexOf(a);if(i<0)onbSel.areas.push(a);else onbSel.areas.splice(i,1);renderOnb();}
     function onbSet(k,v){onbSel[k]=v;renderOnb();}
-    function onbNext(){if(onbStep<2){onbStep++;renderOnb();return;}store.prefs={areas:onbSel.areas,mins:onbSel.mins,level:onbSel.level};store.onb=true;save(store);document.getElementById("onb").classList.remove("show");renderHome();}
+    function onbNext(){if(onbStep<3){onbStep++;renderOnb();return;}store.prefs={areas:onbSel.areas,mins:onbSel.mins,level:onbSel.level,life:onbSel.life};store.onb=true;save(store);document.getElementById("onb").classList.remove("show");renderHome();}
     function onbSkip(){store.onb=true;save(store);document.getElementById("onb").classList.remove("show");}
     function renderOnb(){const o=ovBox("onb");const ch=(on,fn,l)=>`<button class="chip${on?" on":""}" style="font-size:16px;padding:12px 18px" onclick="${fn}">${l}</button>`;let h="",body="";
       if(onbStep===0){h=LBL("onbT1");const ar=Object.entries(t("areas")).filter(([k])=>k!=="full");body=`<p style="color:var(--muted)">${LBL("onbS1")}</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:360px;margin:16px auto">${ar.map(([k,l])=>ch(onbSel.areas.includes(k),`onbToggle('${k}')`,l)).join("")}</div>`;}
       else if(onbStep===1){h=LBL("onbT2");body=`<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px auto">${[3,5,10,15].map(m=>ch(onbSel.mins===m,`onbSet('mins',${m})`,m+" "+M("min"))).join("")}</div>`;}
-      else{h=LBL("onbT3");body=`<div style="display:flex;flex-direction:column;gap:10px;align-items:center;margin:20px auto">${["beginner","intermediate","advanced"].map(l=>ch(onbSel.level===l,`onbSet('level','${l}')`,t(l))).join("")}</div>`;}
-      o.innerHTML=`<h2 style="max-width:340px">${h}</h2>${body}<button class="btn btn-main" style="max-width:260px;margin-top:8px" onclick="onbNext()">${onbStep<2?LBL("next"):LBL("showPlan")}</button><button class="chip" style="margin-top:14px" onclick="onbSkip()">${LBL("skip")}</button>`;}
+      else if(onbStep===2){h=LBL("onbT3");body=`<div style="display:flex;flex-direction:column;gap:10px;align-items:center;margin:20px auto">${["beginner","intermediate","advanced"].map(l=>ch(onbSel.level===l,`onbSet('level','${l}')`,t(l))).join("")}</div>`;}
+      else{h=LBL("onbT4");const lives=[["desk","lifeDesk"],["drive","lifeDrive"],["stand","lifeStand"],["athlete","lifeAthlete"],["home","lifeHome"]];body=`<div style="display:flex;flex-direction:column;gap:10px;align-items:center;margin:20px auto;max-width:320px">${lives.map(([k,lb])=>ch(onbSel.life===k,`onbSet('life','${k}')`,LBL(lb))).join("")}</div>`;}
+      o.innerHTML=`<h2 style="max-width:340px">${h}</h2>${body}<button class="btn btn-main" style="max-width:260px;margin-top:8px" onclick="onbNext()">${onbStep<3?LBL("next"):LBL("showPlan")}</button><button class="chip" style="margin-top:14px" onclick="onbSkip()">${LBL("skip")}</button>`;}
     function recommended(){const p=store.prefs;if(!p)return[];const rank={beginner:0,intermediate:1,advanced:2};const lv=rank[p.level]||0;
+      const lifeBoost={desk:["neck","shoulders","back","hands"],drive:["hips","back","shoulders","neck"],stand:["legs","hips","back","feet"],athlete:["full","hips","hamstrings","shoulders"],home:["back","shoulders","neck","hips"]};
+        // boost specific Israeli / lifestyle routines
+        const lifeRoutines = {desk:["care-coding","care-desk-break","care-textneck","care-office-break","tech-neck","posture"], drive:["care-highway","care-long-drive","care-sitting-hips"], home:["care-parent","care-morning-il","care-evening-unwind"], athlete:["hip-mobility","full-body"], stand:["care-sitting-hips","care-plantar"]};
+      const prefer = lifeBoost[p.life] || [];
       const sc=[];Object.entries(ROUTINES).forEach(([id,r])=>{if(r.auto)return;let s=0;if(p.areas.includes(r.area))s+=3;else if(r.area==="full")s+=1;else if(p.areas.length)return;
-        if(r.care&&p.areas.includes(r.area))s+=1;const d=r.duration||5;if(Math.abs(d-p.mins)<=1)s+=2;else if(d<=p.mins+1)s+=1;else s-=2;
+        if(r.care&&p.areas.includes(r.area))s+=1;
+        if(prefer.includes(r.area))s+=2;
+        if(p.life==="desk" && (id.includes("desk")||id.includes("tech")||id.includes("text")||id.includes("posture")||id.includes("coding")||id.includes("office")))s+=4;
+        if(p.life==="drive" && (id.includes("drive")||id.includes("hip")||id.includes("long")||id.includes("highway")||id.includes("commute")))s+=4;
+        if(p.life==="home" && (id.includes("parent")||id.includes("morning-il")||id.includes("evening")))s+=3;
+        if(lifeRoutines[p.life] && lifeRoutines[p.life].some(k => id.includes(k) || id === k)) s += 3;
+        const d=r.duration||5;if(Math.abs(d-p.mins)<=1)s+=2;else if(d<=p.mins+1)s+=1;else s-=2;
         const rr=rank[r.difficulty]||0;if(rr===lv)s+=2;else if(rr<lv)s+=1;else s-=3;sc.push([s,id,r]);});
       sc.sort((a,b)=>b[0]-a[0]);return sc.slice(0,6);}
     function renderRec(){let wrap=document.getElementById("recWrap");const items=recommended();
@@ -1211,6 +1232,26 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById("flexVal").textContent=pct+"%";
       document.getElementById("ringArc").setAttribute("stroke-dashoffset",327-(327*pct/100));
       renderRelief();
+      // lifestyle summary + edit
+      let sum = document.getElementById("lifeSummary");
+      if(!sum){
+        sum = document.createElement("div");
+        sum.id = "lifeSummary";
+        sum.style.cssText = "margin:16px 0;padding:14px 16px;border-radius:16px;background:var(--card);font-size:14px";
+        const tip = document.getElementById("radarTip");
+        if(tip && tip.parentElement) tip.parentElement.appendChild(sum);
+      }
+      const p = store.prefs;
+      if(p){
+        const lifeNames = {desk:LBL("lifeDesk"),drive:LBL("lifeDrive"),stand:LBL("lifeStand"),athlete:LBL("lifeAthlete"),home:LBL("lifeHome")};
+        const areasTxt = (p.areas||[]).map(a => t("areas")[a]||a).join(", ") || "—";
+        sum.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div><b>${lifeNames[p.life]||p.life||""}</b> · ${p.mins||5} ${M("min")} · ${t(p.level)||p.level}<br><span style="color:var(--muted);font-size:12px">${areasTxt}</span></div>
+          <button class="chip" style="font-size:12px;padding:6px 12px;white-space:nowrap" onclick="openOnb()">${LBL("editPrefs")||"ערוך"}</button>
+        </div>`;
+      } else {
+        sum.innerHTML = `<button class="btn btn-main" style="font-size:14px" onclick="openOnb()">${LBL("showPlan")||"הגדר פרופיל"}</button>`;
+      }
     }
 
     function start(id){
@@ -1326,7 +1367,8 @@ document.getElementById("done").classList.add("show");history.pushState({o:1},""
 
     applyLang();
     if(!store.onb&&!localStorage.getItem('flexora-noonb'))setTimeout(openOnb,600);
-  </script>
+  
+</script>
 <script>(function(){try{var d=new Date().toISOString().slice(0,10);if(localStorage.getItem('flexora-ping')===d)return;var id=localStorage.getItem('flexora-uid');if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem('flexora-uid',id)}fetch('https://flexora-indol.vercel.app/api/ping',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:id,lang:localStorage.getItem('flexora-lang')||'',app:!/^https?:/.test(location.protocol)||/\bwv\b/.test(navigator.userAgent)}),keepalive:true}).then(function(r){if(r.ok)localStorage.setItem('flexora-ping',d)}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
