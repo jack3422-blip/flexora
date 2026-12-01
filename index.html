@@ -270,6 +270,16 @@
     html[data-theme="light"] .hdr-brand .tag { color: #2b3d41; }
     html[data-theme="light"] #home .content::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 0; }
     html[data-theme="light"] #home { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20430%20320%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239fcfcb%22%20stop-opacity%3D%22.45%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237fb9b6%22%20stop-opacity%3D%22.2%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Cpath%20d%3D%22M0%20150%20C80%20100%20150%20190%20240%20150%20S390%2080%20430%20120%20L430%200%20L0%200Z%22%20fill%3D%22url%28%23g%29%22%20opacity%3D%22.42%22/%3E%0A%3Cpath%20d%3D%22M0%20205%20C90%20150%20170%20250%20260%20200%20S390%20140%20430%20175%20L430%200%20L0%200Z%22%20fill%3D%22%23b9dcd8%22%20opacity%3D%22.25%22/%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.40%22%20stroke-width%3D%22.7%22%3E%3Cpath%20d%3D%22M0%20120%20C90%2070%20160%20170%20250%20125%20S390%2060%20430%2095%22/%3E%3Cpath%20d%3D%22M0%20130%20C90%2080%20160%20180%20250%20135%20S390%2070%20430%20105%22/%3E%3Cpath%20d%3D%22M0%20140%20C90%2090%20160%20190%20250%20145%20S390%2080%20430%20115%22/%3E%3Cpath%20d%3D%22M0%20150%20C90%20100%20160%20200%20250%20155%20S390%2090%20430%20125%22/%3E%3Cpath%20d%3D%22M0%20160%20C90%20110%20160%20210%20250%20165%20S390%20100%20430%20135%22/%3E%3C/g%3E%3C/svg%3E") top center / 100% 300px no-repeat; }
+    .rem-card { width: 100%; max-width: 430px; margin: 0 auto; background: var(--bg); border-radius: 28px 28px 0 0; padding: 20px 20px calc(24px + var(--safe)); text-align: start; max-height: 85vh; overflow-y: auto; color: var(--text); }
+    html[data-theme="light"] .rem-card { background: #f7f4ee; }
+    .rem-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 20px; }
+    .rem-sw { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; font-weight: 600; }
+    .rem-sw input { width: 22px; height: 22px; accent-color: #3f8e94; }
+    .rem-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; font-size: 18px; font-weight: 700; }
+    .rem-row button { background: none; border: none; color: var(--coral); font-size: 18px; cursor: pointer; }
+    .rem-add { display: flex; gap: 10px; margin-top: 12px; }
+    .rem-add input { flex: 1; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 18px; font-family: inherit; }
+    .rem-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
     .theme-btn { font-size: 16px; }
 
     .native .topbar { padding-top: max(env(safe-area-inset-top, 0px), 38px); }
@@ -289,9 +299,9 @@
           <div class="lang-wrap"><button class="lang-toggle" id="langBtn" onclick="toggleLang(event)" aria-haspopup="true">EN</button><div class="lang-menu" id="langMenu"></div></div>
           <button class="icon-btn theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme">🌙</button>
           <button class="icon-btn" onclick="go('progress')">🔥</button>
-          <button class="icon-btn" onclick="alert(t('reminders'))">🔔</button>
+          <button class="icon-btn" onclick="openRem()">🔔</button>
         </div>
-        <div class="hdr-brand"><div class="wm">Flexora</div><div class="tag">Physiotherapy &amp; Stretching</div></div>
+        <div class="hdr-brand"><div class="wm">Flexora</div><div class="tag" id="heroTag">Physiotherapy &amp; Stretching</div></div>
       </div>
       <div class="content">
         <div class="hero" id="heroCard">
@@ -327,7 +337,7 @@
         <button class="icon-btn" onclick="go('home')">←</button>
       </div>
       <div class="content">
-        <div class="filters" style="margin-bottom:10px"><div class="chip on" id="modeR" onclick="setLibMode('routines')">שגרות · Routines</div><div class="chip" id="modeE" onclick="setLibMode('exercises')">תרגילים · Exercises</div></div>
+        <div class="filters" style="margin-bottom:10px"><div class="chip on" id="modeR" onclick="setLibMode('routines')"></div><div class="chip" id="modeE" onclick="setLibMode('exercises')"></div></div>
         <div class="search"><span>🔍</span><input id="q" oninput="renderLibrary()" /></div>
         <div class="filters" id="libDiff">
           <div class="chip on" data-d="all" onclick="setLibDiff(this)" id="lchipAll"></div>
@@ -412,6 +422,15 @@
       </div>
     </div>
 
+    <div class="overlay" id="remSheet" style="justify-content:flex-end;padding:0;background:rgba(0,0,0,.45)" onclick="if(event.target===this)closeRem()">
+      <div class="rem-card">
+        <div class="rem-h"><b id="remTitle"></b><button class="icon-btn" onclick="closeRem()">✕</button></div>
+        <label class="rem-sw"><span id="remOnLbl"></span><input type="checkbox" id="remOn" onchange="remToggle(this.checked)"></label>
+        <div id="remList"></div>
+        <div class="rem-add"><input type="time" id="remTime" value="08:00"><button class="btn btn-main" style="width:auto;padding:12px 18px" id="remAddBtn" onclick="remAdd()"></button></div>
+        <p class="rem-note" id="remNote"></p>
+      </div>
+    </div>
     <div class="overlay" id="careModal">
       <div class="big">🩺</div><h2 id="careTitle"></h2>
       <p id="careText" style="color:var(--muted);max-width:320px;line-height:1.5;margin:10px 0 24px"></p>
@@ -816,6 +835,10 @@ function poseSVG(key) { return FIG.svg(key); }
         full: sv('<circle cx="12" cy="4.5" r="2.300"/><path d="M12 8v7M12 11l-4.500 3M12 11l4.500 3M12 15l-3 6M12 15l3 6"/>')
       };
       ag.innerHTML = areas.map(a => `<div class="area" onclick="filterArea('${a}')"><div class="i">${icons[a]}</div><div class="n">${t('areas')[a]}</div></div>`).join('');
+      document.getElementById('modeR').textContent = t('routines');
+      document.getElementById('modeE').textContent = LBL('exercises');
+      document.getElementById('heroTag').textContent = LBL('tagline');
+      renderRem();
       renderHome(); renderLibrary(); renderProgress();
     }
     function toggleTheme(){
@@ -835,6 +858,59 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById('langMenu').classList.remove('open');
       applyLang();
     }
+
+    // ========== labels not in lang packs + reminders ==========
+    const LBLS = {
+      exercises:{en:'Exercises',he:'תרגילים',ar:'تمارين',ru:'Упражнения',es:'Ejercicios',fr:'Exercices',de:'Übungen'},
+      tagline:{en:'Physiotherapy & Stretching',he:'פיזיותרפיה ומתיחות',ar:'علاج طبيعي وتمدد',ru:'Физиотерапия и растяжка',es:'Fisioterapia y estiramientos',fr:'Physiothérapie et étirements',de:'Physiotherapie & Dehnen'},
+      remTitle:{en:'Workout reminders',he:'תזכורות לאימון',ar:'تذكيرات التمرين',ru:'Напоминания о тренировке',es:'Recordatorios de entrenamiento',fr:"Rappels d'entraînement",de:'Trainingserinnerungen'},
+      remOn:{en:'Reminders on',he:'תזכורות פעילות',ar:'تفعيل التذكيرات',ru:'Напоминания включены',es:'Recordatorios activados',fr:'Rappels activés',de:'Erinnerungen an'},
+      remAdd:{en:'Add time',he:'הוסף שעה',ar:'إضافة وقت',ru:'Добавить',es:'Añadir hora',fr:"Ajouter l'heure",de:'Zeit hinzufügen'},
+      remBody:{en:'Time for your stretch session',he:'הגיע הזמן לאימון המתיחות שלך',ar:'حان وقت التمدد',ru:'Время для растяжки',es:'Hora de tu sesión de estiramientos',fr:'Il est temps de vous étirer',de:'Zeit für deine Dehnübung'},
+      remWeb:{en:'In the browser, reminders work only while the app is open. Install the Android app for reliable reminders.',he:'בדפדפן התזכורות פועלות רק כשהאפליקציה פתוחה. באפליקציית האנדרואיד הן יופיעו תמיד.',ar:'في المتصفح تعمل التذكيرات فقط أثناء فتح التطبيق.',ru:'В браузере напоминания работают только при открытом приложении.',es:'En el navegador los recordatorios solo funcionan con la app abierta.',fr:"Dans le navigateur, les rappels ne fonctionnent que si l'app est ouverte.",de:'Im Browser funktionieren Erinnerungen nur bei geöffneter App.'},
+      remNative:{en:'A reminder will appear every day at the times you choose.',he:'תזכורת תופיע כל יום בשעות שבחרת.',ar:'سيظهر تذكير كل يوم في الأوقات التي تختارها.',ru:'Напоминание будет приходить каждый день в выбранное время.',es:'Recibirás un aviso cada día a las horas elegidas.',fr:'Un rappel apparaîtra chaque jour aux heures choisies.',de:'Jeden Tag erscheint eine Erinnerung zu den gewählten Zeiten.'},
+      remDenied:{en:'Notifications are blocked. Allow them in the phone settings.',he:'ההתראות חסומות. אפשר אותן בהגדרות הטלפון.',ar:'الإشعارات محظورة. اسمح بها من الإعدادات.',ru:'Уведомления заблокированы. Разрешите их в настройках.',es:'Notificaciones bloqueadas. Actívalas en los ajustes.',fr:'Notifications bloquées. Autorisez-les dans les réglages.',de:'Benachrichtigungen blockiert. Bitte in den Einstellungen erlauben.'}
+    };
+    function LBL(k){ const o = LBLS[k]; return (o && (o[lang] || o.en)) || k; }
+    let REM = (function(){ try { const r = JSON.parse(localStorage.getItem('flexora-rem')||'null'); if (r && Array.isArray(r.times)) return r; } catch(e){} return { on:false, times:['08:00','20:00'] }; })();
+    let remNote = '';
+    const LN = () => (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) || null;
+    function remSave(){ try { localStorage.setItem('flexora-rem', JSON.stringify(REM)); } catch(e){} remSchedule(); }
+    function openRem(){ document.getElementById('remSheet').classList.add('show'); renderRem(); }
+    function closeRem(){ document.getElementById('remSheet').classList.remove('show'); }
+    function renderRem(){
+      const g = id => document.getElementById(id); if (!g('remTitle')) return;
+      g('remTitle').textContent = LBL('remTitle'); g('remOnLbl').textContent = LBL('remOn'); g('remAddBtn').textContent = LBL('remAdd');
+      g('remOn').checked = !!REM.on;
+      g('remList').innerHTML = REM.times.slice().sort().map(tm => `<div class="rem-row"><span>${tm}</span><button onclick="remDel('${tm}')">🗑</button></div>`).join('');
+      g('remNote').textContent = remNote || (LN() ? LBL('remNative') : LBL('remWeb'));
+    }
+    function remAdd(){ const v = document.getElementById('remTime').value; if (!v) return; if (!REM.times.includes(v)) REM.times.push(v); REM.on = true; remNote=''; remSave(); renderRem(); }
+    function remDel(tm){ REM.times = REM.times.filter(x => x !== tm); remSave(); renderRem(); }
+    function remToggle(on){ REM.on = on; remNote=''; remSave(); renderRem(); }
+    let remTimers = [];
+    async function remSchedule(){
+      remTimers.forEach(clearTimeout); remTimers = [];
+      const ln = LN();
+      if (ln) {
+        try {
+          const pend = await ln.getPending(); if (pend.notifications.length) await ln.cancel({ notifications: pend.notifications });
+          if (!REM.on || !REM.times.length) return;
+          let perm = await ln.checkPermissions(); if (perm.display !== 'granted') perm = await ln.requestPermissions();
+          if (perm.display !== 'granted') { remNote = LBL('remDenied'); REM.on = false; localStorage.setItem('flexora-rem', JSON.stringify(REM)); renderRem(); return; }
+          await ln.schedule({ notifications: REM.times.map((tm, i) => { const [h, m] = tm.split(':').map(Number);
+            return { id: 100 + i, title: 'Flexora', body: LBL('remBody'), schedule: { on: { hour: h, minute: m }, allowWhileIdle: true } }; }) });
+        } catch (e) { console.warn('reminders', e); }
+        return;
+      }
+      if (!REM.on || !('Notification' in window)) return;
+      if (Notification.permission === 'default') { try { await Notification.requestPermission(); } catch(e){} }
+      if (Notification.permission !== 'granted') return;
+      REM.times.forEach(tm => { const [h, m] = tm.split(':').map(Number); const d = new Date(); d.setHours(h, m, 0, 0); if (d <= new Date()) d.setDate(d.getDate() + 1);
+        const fire = () => { try { new Notification('Flexora', { body: LBL('remBody'), icon: 'icons/icon-192.png' }); } catch(e){} remSchedule(); };
+        remTimers.push(setTimeout(fire, d - new Date())); });
+    }
+    setTimeout(remSchedule, 1500);
     document.addEventListener('click', () => { const m = document.getElementById('langMenu'); if (m) m.classList.remove('open'); });
 
     // ========== DATA ==========

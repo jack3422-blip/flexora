@@ -24,7 +24,7 @@ jobs:
         working-directory: apkbuild
         run: |
           npm init -y
-          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/app @capacitor-community/text-to-speech
+          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/app @capacitor/local-notifications @capacitor-community/text-to-speech
           npx cap init Flexora com.jack3422.flexora --web-dir www
           npx cap add android
           npx cap sync android
@@ -88,3 +88,4 @@ jobs:
           path: keyout/
           if-no-files-found: ignore
 # rebuild 1796103685
+# rebuild 1796106892
