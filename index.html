@@ -354,6 +354,7 @@
           <div class="chip" data-d="intermediate" onclick="setLibDiff(this)" id="lchipInt"></div>
           <div class="chip" data-d="advanced" onclick="setLibDiff(this)" id="lchipAdv"></div>
         </div>
+        <div class="filters" id="libDur"></div>
         <div class="filters" id="libArea" style="display:none;flex-wrap:wrap;overflow:visible"></div>
         <div class="list" id="libList"></div>
       </div>
@@ -872,6 +873,23 @@ function poseSVG(key) { return FIG.svg(key); }
 
     // ========== labels not in lang packs + reminders ==========
     const LBLS = {
+      painPreT:{en:"How strong is your pain or tension right now?",he:"כמה חזק הכאב או המתח שלך עכשיו?",ar:"ما شدة الألم أو الشد لديك الآن؟",ru:"Насколько сильны боль или напряжение сейчас?",es:"¿Cuánto dolor o tensión sientes ahora?",fr:"Quelle est l'intensité de votre douleur ou tension ?",de:"Wie stark sind Schmerz oder Verspannung gerade?"},
+      painScaleHint:{en:"0 = none · 10 = worst",he:"0 = אין · 10 = הכי חזק",ar:"0 = لا شيء · 10 = الأسوأ",ru:"0 = нет · 10 = сильнейшая",es:"0 = nada · 10 = máximo",fr:"0 = aucune · 10 = maximale",de:"0 = keine · 10 = stärkste"},
+      skip:{en:"Skip",he:"דלג",ar:"تخطي",ru:"Пропустить",es:"Omitir",fr:"Passer",de:"Überspringen"},
+      painPostT:{en:"How do you feel now?",he:"איך מרגישים עכשיו?",ar:"كيف تشعر الآن؟",ru:"Как вы себя чувствуете сейчас?",es:"¿Cómo te sientes ahora?",fr:"Comment vous sentez-vous maintenant ?",de:"Wie fühlst du dich jetzt?"},
+      painSaved:{en:"Saved",he:"נשמר",ar:"تم الحفظ",ru:"Сохранено",es:"Guardado",fr:"Enregistré",de:"Gespeichert"},
+      reliefTitle:{en:"Relief tracker",he:"מעקב הקלה",ar:"تتبع التحسن",ru:"Динамика облегчения",es:"Seguimiento del alivio",fr:"Suivi du soulagement",de:"Linderungs-Tracker"},
+      reliefEmpty:{en:"Rate your pain before and after a routine to see your progress here.",he:"דרגו את הכאב לפני ואחרי שגרה, וההתקדמות תופיע כאן.",ar:"قيّم الألم قبل الروتين وبعده لترى تقدمك هنا.",ru:"Оцените боль до и после программы, и динамика появится здесь.",es:"Valora tu dolor antes y después de una rutina para ver tu progreso aquí.",fr:"Évaluez votre douleur avant et après une routine pour voir vos progrès ici.",de:"Bewerte deinen Schmerz vor und nach einer Routine, um hier deinen Fortschritt zu sehen."},
+      reliefAvg:{en:"Average drop",he:"ירידה ממוצעת",ar:"متوسط الانخفاض",ru:"Среднее снижение",es:"Reducción media",fr:"Baisse moyenne",de:"Durchschnittl. Rückgang"},
+      reliefLast:{en:"Last sessions",he:"סשנים אחרונים",ar:"آخر الجلسات",ru:"Последние занятия",es:"Últimas sesiones",fr:"Dernières séances",de:"Letzte Einheiten"},
+      onbT1:{en:"Where do you feel pain or tightness?",he:"איפה מרגישים כאב או מתח?",ar:"أين تشعر بالألم أو الشد؟",ru:"Где вы чувствуете боль или напряжение?",es:"¿Dónde sientes dolor o rigidez?",fr:"Où ressentez-vous douleur ou raideur ?",de:"Wo spürst du Schmerz oder Verspannung?"},
+      onbS1:{en:"Pick all that apply",he:"אפשר לבחור כמה",ar:"اختر ما ينطبق",ru:"Выберите все подходящее",es:"Elige todas las que quieras",fr:"Choisissez tout ce qui s'applique",de:"Mehrfachauswahl möglich"},
+      onbT2:{en:"How much time do you have per session?",he:"כמה זמן יש לכם בכל פעם?",ar:"كم من الوقت لديك في كل جلسة؟",ru:"Сколько времени у вас на занятие?",es:"¿Cuánto tiempo tienes por sesión?",fr:"Combien de temps par séance ?",de:"Wie viel Zeit hast du pro Einheit?"},
+      onbT3:{en:"What's your experience level?",he:"מה רמת הניסיון שלכם?",ar:"ما مستوى خبرتك؟",ru:"Каков ваш уровень?",es:"¿Cuál es tu nivel?",fr:"Quel est votre niveau ?",de:"Wie ist dein Erfahrungslevel?"},
+      next:{en:"Next",he:"הבא",ar:"التالي",ru:"Далее",es:"Siguiente",fr:"Suivant",de:"Weiter"},
+      showPlan:{en:"Show my plan",he:"הצג את התוכנית שלי",ar:"اعرض خطتي",ru:"Показать мой план",es:"Ver mi plan",fr:"Voir mon plan",de:"Meinen Plan anzeigen"},
+      recTitle:{en:"Recommended for you",he:"מומלץ בשבילך",ar:"موصى لك",ru:"Рекомендуем вам",es:"Recomendado para ti",fr:"Recommandé pour vous",de:"Für dich empfohlen"},
+      editPrefs:{en:"Edit",he:"עריכה",ar:"تعديل",ru:"Изменить",es:"Editar",fr:"Modifier",de:"Ändern"},
       favorites:{en:'Favorites',he:'מועדפים',ar:'المفضلة',ru:'Избранное',es:'Favoritos',fr:'Favoris',de:'Favoriten'},
       searchAny:{en:'Search...',he:'חיפוש...',ar:'بحث...',ru:'Поиск...',es:'Buscar...',fr:'Rechercher...',de:'Suchen...'},
       noFavs:{en:'Tap ☆ on any routine or exercise to save it here',he:'לחץ ☆ על שגרה או תרגיל כדי לשמור אותם כאן',ar:'اضغط ☆ لحفظ التمرين هنا',ru:'Нажмите ☆, чтобы сохранить здесь',es:'Toca ☆ para guardar aquí',fr:'Touchez ☆ pour enregistrer ici',de:'Tippe ☆, um hier zu speichern'},
@@ -1039,13 +1057,17 @@ function poseSVG(key) { return FIG.svg(key); }
     }
     (function(){const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",nativeBack);})();
     let libMode="routines";
-    function setLibMode(m){libMode=m;document.getElementById("modeR").classList.toggle("on",m==="routines");document.getElementById("modeE").classList.toggle("on",m==="exercises");document.getElementById("modeF").classList.toggle("on",m==="favs");document.getElementById("libDiff").style.display=m==="routines"?"":"none";document.getElementById("libArea").style.display=m==="exercises"?"":"none";renderLibrary();}
+    function setLibMode(m){libMode=m;document.getElementById("modeR").classList.toggle("on",m==="routines");document.getElementById("modeE").classList.toggle("on",m==="exercises");document.getElementById("modeF").classList.toggle("on",m==="favs");document.getElementById("libDiff").style.display=m==="routines"?"":"none";document.getElementById("libDur").style.display=m==="routines"?"":"none";document.getElementById("libArea").style.display=m==="exercises"?"":"none";renderLibrary();}
+    let libDurF="all";
+    function setDurF(k){libDurF=k;renderLibrary();}
+    function durOk(r){const d=r.duration||0;return libDurF==="all"||(libDurF==="3"&&d<=3)||(libDurF==="5"&&d>=4&&d<=5)||(libDurF==="10"&&d>=6&&d<=10)||(libDurF==="11"&&d>=11);}
+    function renderDurChips(){const el=document.getElementById("libDur");const m=" "+M("min");const ks=[["all",t("all")||"All"],["3","≤3"+m],["5","4–5"+m],["10","6–10"+m],["11","11+"+m]];el.innerHTML=ks.map(([k,l])=>`<div class="chip${libDurF===k?" on":""}" onclick="setDurF('${k}')">${l}</div>`).join("");}
     let exArea="all";
     function setExArea(a){exArea=a;renderLibrary();}
     function renderExAreaChips(){const el=document.getElementById("libArea");const names=t("areas");const keys=["all",...Object.keys(names)];el.innerHTML=keys.map(k=>`<div class="chip${exArea===k?" on":""}" onclick="setExArea('${k}')">${k==="all"?(t("all")||"All"):names[k]}</div>`).join("");}
     let current=null,idx=0,left=0,playing=false,timer=null,voice=true;
     let activeDiff="all",libDiff="all",areaFilter=null,customPoses=[];
-    function load(){try{const s=JSON.parse(localStorage.getItem("flexora")||"{}");return{streak:s.streak||0,sessions:s.sessions||0,minutes:s.minutes||0,routines:s.routines||0,lastDate:s.lastDate||null,areas:s.areas||{},customs:s.customs||{},favs:s.favs||{},days:s.days||[]};}catch{return{streak:12,sessions:0,minutes:0,routines:0,lastDate:null,areas:{},customs:{},favs:{}}};}
+    function load(){try{const s=JSON.parse(localStorage.getItem("flexora")||"{}");return{streak:s.streak||0,sessions:s.sessions||0,minutes:s.minutes||0,routines:s.routines||0,lastDate:s.lastDate||null,areas:s.areas||{},customs:s.customs||{},favs:s.favs||{},log:s.log||[],prefs:s.prefs||null,onb:!!s.onb,days:s.days||[]};}catch{return{streak:12,sessions:0,minutes:0,routines:0,lastDate:null,areas:{},customs:{},favs:{},log:[],prefs:null,onb:false}};}
     function save(d){localStorage.setItem("flexora",JSON.stringify(d));}
     function isFav(id){return !!(store.favs&&store.favs[id]);}
     function toggleFav(id,ev){if(ev)ev.stopPropagation();store.favs=store.favs||{};if(store.favs[id])delete store.favs[id];else store.favs[id]=1;save(store);renderLibrary();}
@@ -1092,7 +1114,7 @@ function poseSVG(key) { return FIG.svg(key); }
         wk+=`<div class="wd ${done?'done':''} ${isT?'today':''}"><div class="dot">${done?'✓':''}</div><span>${names[i]}</span></div>`;}
       document.getElementById("weekCard").innerHTML=`<div class="wk-h"><b>${M('yourWeek')}</b><span>🔥 ${store.streak}</span></div><div class="wk-r">${wk}</div>`;
       // carousel
-      document.getElementById("secFor").textContent=M('secFor');
+      document.getElementById("secFor").textContent=M('secFor');renderRec();
       document.getElementById("carousel").innerHTML=Object.entries(ROUTINES).filter(([id,r])=>!r.care&&!r.auto&&r.difficulty==="beginner").map(([id,r])=>{const vp=r.poses.find(p=>window.POSE_VIDEOS[p]);
         const bg=vp?`<img src="videos/${vp}.jpg" alt="">`:thumb(r.poses[0]);
         return `<div class="rcard" onclick="start('${id}')"><div class="rbg">${bg}</div><div class="rtx"><b>${routName(r)}</b><span>${r.duration} ${M('min')} · ${t(r.difficulty)}</span></div></div>`;}).join("");
@@ -1100,6 +1122,48 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById("careCarousel").innerHTML=Object.entries(ROUTINES).filter(([id,r])=>r.care).map(([id,r])=>`<div class="rcard care" onclick="start('${id}')"><div class="rbg">${thumb(r.poses[0])}</div><div class="rtx"><b>${routName(r)}</b><span>${r.duration} ${M('min')}</span></div></div>`).join("");
       document.querySelectorAll("#carousel .rbg svg, #careCarousel .rbg svg").forEach(v=>v.setAttribute("preserveAspectRatio","xMidYMid slice"));
     }
+
+    // ---- pain scale before/after ----
+    let painBefore=null,painRid=null;
+    function ovBox(id){let o=document.getElementById(id);if(!o){o=document.createElement("div");o.id=id;o.className="overlay";document.body.appendChild(o);}return o;}
+    function scaleBtns(fn){let h='<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:340px;margin:16px auto">';for(let i=0;i<=10;i++)h+=`<button class="chip" style="min-width:48px;font-size:18px;font-weight:800" onclick="${fn}(${i})">${i}</button>`;return h+'</div>';}
+    function askBefore(id,cb){painRid=id;painBefore=null;const r=ROUTINES[id]||store.customs[id];if(!r){cb();return;}
+      const o=ovBox("painPre");o.innerHTML=`<h2>${LBL("painPreT")}</h2><p style="color:var(--muted)">${LBL("painScaleHint")}</p>${scaleBtns("painPick")}<button class="chip" onclick="painPick(null)">${LBL("skip")}</button>`;
+      window._painCb=cb;o.classList.add("show");}
+    function painPick(v){painBefore=v;document.getElementById("painPre").classList.remove("show");const cb=window._painCb;window._painCb=null;if(cb)cb();}
+    function painAfterUI(){const el=document.getElementById("painAfter");if(el)el.remove();if(painBefore==null)return;
+      const d=document.createElement("div");d.id="painAfter";d.style.cssText="margin:14px 0;text-align:center";
+      d.innerHTML=`<p style="font-weight:700;margin-bottom:4px">${LBL("painPostT")}</p><p style="color:var(--muted);font-size:13px">${LBL("painScaleHint")}</p>${scaleBtns("painPostPick")}`;
+      document.getElementById("doneStreak").insertAdjacentElement("afterend",d);}
+    function painPostPick(v){if(painBefore==null)return;store.log=store.log||[];store.log.push({t:Date.now(),id:painRid,b:painBefore,a:v});store.log=store.log.slice(-60);save(store);
+      const d=document.getElementById("painAfter");if(d)d.innerHTML=`<p style="font-weight:800;font-size:20px">${painBefore} → ${v}</p><p style="color:var(--muted);font-size:13px">${LBL("painSaved")}</p>`;painBefore=null;}
+    function renderRelief(){const pc=document.getElementById("radarTip");if(!pc)return;let box=document.getElementById("reliefBox");
+      if(!box){box=document.createElement("div");box.id="reliefBox";box.style.cssText="margin-top:18px;padding:16px;border-radius:18px;background:var(--card,rgba(255,255,255,.06))";pc.parentElement.appendChild(box);}
+      const lg=store.log||[];if(!lg.length){box.innerHTML=`<b>${LBL("reliefTitle")}</b><p style="color:var(--muted);font-size:13px;margin-top:6px">${LBL("reliefEmpty")}</p>`;return;}
+      const drop=lg.reduce((s,e)=>s+(e.b-e.a),0)/lg.length;const last=lg.slice(-5).reverse();
+      box.innerHTML=`<b>${LBL("reliefTitle")}</b><div style="font-size:30px;font-weight:800;margin:8px 0">${drop>0?"−":""}${Math.abs(drop).toFixed(1)}<span style="font-size:13px;font-weight:600;color:var(--muted)"> ${LBL("reliefAvg")}</span></div><div style="color:var(--muted);font-size:13px">${LBL("reliefLast")}</div><div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">${last.map(e=>{const r=ROUTINES[e.id]||store.customs[e.id];return `<div style="display:flex;justify-content:space-between;font-size:14px"><span>${r?routName(r):""}</span><b>${e.b} → ${e.a}</b></div>`}).join("")}</div>`;}
+    // ---- onboarding + recommendations ----
+    let onbStep=0,onbSel={areas:[],mins:5,level:"beginner"};
+    function openOnb(){const p=store.prefs;if(p)onbSel={areas:[...p.areas],mins:p.mins,level:p.level};onbStep=0;renderOnb();ovBox("onb").classList.add("show");}
+    function onbToggle(a){const i=onbSel.areas.indexOf(a);if(i<0)onbSel.areas.push(a);else onbSel.areas.splice(i,1);renderOnb();}
+    function onbSet(k,v){onbSel[k]=v;renderOnb();}
+    function onbNext(){if(onbStep<2){onbStep++;renderOnb();return;}store.prefs={areas:onbSel.areas,mins:onbSel.mins,level:onbSel.level};store.onb=true;save(store);document.getElementById("onb").classList.remove("show");renderHome();}
+    function onbSkip(){store.onb=true;save(store);document.getElementById("onb").classList.remove("show");}
+    function renderOnb(){const o=ovBox("onb");const ch=(on,fn,l)=>`<button class="chip${on?" on":""}" style="font-size:16px;padding:12px 18px" onclick="${fn}">${l}</button>`;let h="",body="";
+      if(onbStep===0){h=LBL("onbT1");const ar=Object.entries(t("areas")).filter(([k])=>k!=="full");body=`<p style="color:var(--muted)">${LBL("onbS1")}</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:360px;margin:16px auto">${ar.map(([k,l])=>ch(onbSel.areas.includes(k),`onbToggle('${k}')`,l)).join("")}</div>`;}
+      else if(onbStep===1){h=LBL("onbT2");body=`<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px auto">${[3,5,10,15].map(m=>ch(onbSel.mins===m,`onbSet('mins',${m})`,m+" "+M("min"))).join("")}</div>`;}
+      else{h=LBL("onbT3");body=`<div style="display:flex;flex-direction:column;gap:10px;align-items:center;margin:20px auto">${["beginner","intermediate","advanced"].map(l=>ch(onbSel.level===l,`onbSet('level','${l}')`,t(l))).join("")}</div>`;}
+      o.innerHTML=`<h2 style="max-width:340px">${h}</h2>${body}<button class="btn btn-main" style="max-width:260px;margin-top:8px" onclick="onbNext()">${onbStep<2?LBL("next"):LBL("showPlan")}</button><button class="chip" style="margin-top:14px" onclick="onbSkip()">${LBL("skip")}</button>`;}
+    function recommended(){const p=store.prefs;if(!p)return[];const rank={beginner:0,intermediate:1,advanced:2};const lv=rank[p.level]||0;
+      const sc=[];Object.entries(ROUTINES).forEach(([id,r])=>{if(r.auto)return;let s=0;if(p.areas.includes(r.area))s+=3;else if(r.area==="full")s+=1;else if(p.areas.length)return;
+        if(r.care&&p.areas.includes(r.area))s+=1;const d=r.duration||5;if(Math.abs(d-p.mins)<=1)s+=2;else if(d<=p.mins+1)s+=1;else s-=2;
+        const rr=rank[r.difficulty]||0;if(rr===lv)s+=2;else if(rr<lv)s+=1;else s-=3;sc.push([s,id,r]);});
+      sc.sort((a,b)=>b[0]-a[0]);return sc.slice(0,6);}
+    function renderRec(){let wrap=document.getElementById("recWrap");const items=recommended();
+      if(!store.prefs){if(wrap)wrap.remove();return;}
+      if(!wrap){wrap=document.createElement("div");wrap.id="recWrap";document.getElementById("secFor").insertAdjacentElement("beforebegin",wrap);}
+      wrap.innerHTML=`<div class="sec" style="display:flex;justify-content:space-between;align-items:center"><span>${LBL("recTitle")}</span><button class="chip" style="font-size:12px;padding:6px 12px" onclick="openOnb()">${LBL("editPrefs")}</button></div><div class="carousel">${items.map(([s,id,r])=>{const vp=r.poses.find(p=>window.POSE_VIDEOS&&window.POSE_VIDEOS[p]);const bg=vp?`<img src="videos/${vp}.jpg" alt="">`:thumb(r.poses[0]);return `<div class="rcard" onclick="start('${id}')"><div class="rbg">${bg}</div><div class="rtx"><b>${routName(r)}</b><span>${r.duration} ${M('min')} · ${t(r.difficulty)}</span></div></div>`;}).join("")}</div>`;
+      wrap.querySelectorAll(".rbg svg").forEach(v=>v.setAttribute("preserveAspectRatio","xMidYMid slice"));}
     function poseItem(id,p){return `<div class="item" onclick="startPose('${id}')"><div class="ico" style="background:rgba(143,109,245,.15)">${thumb(id)}</div><div class="info"><h3>${poseName(p)}</h3><p>${poseSide(p)} · ${t('areas')[p.area]||p.area}</p></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="time">${p.time}${M('sec')}</span><span style="display:flex;gap:6px"><button class="favbtn" onclick="toggleFav('${id}',event)" aria-label="favorite">${isFav(id)?"⭐":"☆"}</button><button class="favbtn" onclick="addPoseFromLib('${id}',event)" aria-label="add">＋</button></span></div></div>`;}
     function renderLibrary(){
       const q=(document.getElementById("q").value||"").toLowerCase();
@@ -1119,9 +1183,11 @@ function poseSVG(key) { return FIG.svg(key); }
         list.innerHTML=ex.map(([id,p])=>poseItem(id,p)).join("")||`<p style='color:var(--muted)'>—</p>`;
         return;
       }
+      renderDurChips();
       const all={...ROUTINES,...store.customs};
       Object.entries(all).forEach(([id,r])=>{
         if(libDiff!=="all"&&r.difficulty!==libDiff)return;
+        if(!durOk(r))return;
         if(areaFilter&&r.area!==areaFilter&&r.area!=="full")return;
         const nm=routName(r).toLowerCase();
         if(q&&!nm.includes(q)&&!r.area.includes(q))return;
@@ -1144,13 +1210,14 @@ function poseSVG(key) { return FIG.svg(key); }
       const pct=Math.min(99,70+store.sessions*2);
       document.getElementById("flexVal").textContent=pct+"%";
       document.getElementById("ringArc").setAttribute("stroke-dashoffset",327-(327*pct/100));
+      renderRelief();
     }
 
     function start(id){
       const go2=()=>{current=ROUTINES[id]||store.customs[id]; if(!current)return;
         idx=0; go("player"); loadPose();
         setTimeout(()=>{if(!playing)toggle();},500);};
-      showCare(id,go2);
+      askBefore(id,()=>showCare(id,go2));
     }
     function loadPose(){
       const pid=current.poses[idx];
@@ -1179,7 +1246,7 @@ function poseSVG(key) { return FIG.svg(key); }
       if(current.area==="full")["neck","shoulders","back","hips","hamstrings"].forEach(a=>store.areas[a]=true);
       save(store);
       document.getElementById("doneStreak").textContent=`🔥 ${store.streak} ${M('streakDays')}`;
-document.getElementById("done").classList.add("show");history.pushState({o:1},"");
+document.getElementById("done").classList.add("show");history.pushState({o:1},"");painAfterUI();
       (function(){const c=document.getElementById("confetti");if(!c)return;c.innerHTML="";const cols=["#9a78ff","#ff7ad9","#ffd166","#7ae7ff","#fff"];
         for(let i=0;i<46;i++){const e=document.createElement("i");e.style.cssText=`left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*0.6}s;animation-duration:${2+Math.random()*1.6}s;transform:rotate(${Math.random()*360}deg)`;c.appendChild(e);}
         setTimeout(()=>c.innerHTML="",4500);})();
@@ -1258,6 +1325,7 @@ document.getElementById("done").classList.add("show");history.pushState({o:1},""
     }
 
     applyLang();
+    if(!store.onb&&!localStorage.getItem('flexora-noonb'))setTimeout(openOnb,600);
   </script>
 <script>(function(){try{var d=new Date().toISOString().slice(0,10);if(localStorage.getItem('flexora-ping')===d)return;var id=localStorage.getItem('flexora-uid');if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem('flexora-uid',id)}fetch('https://flexora-indol.vercel.app/api/ping',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:id,lang:localStorage.getItem('flexora-lang')||'',app:!/^https?:/.test(location.protocol)||/\bwv\b/.test(navigator.userAgent)}),keepalive:true}).then(function(r){if(r.ok)localStorage.setItem('flexora-ping',d)}).catch(function(){})}catch(e){}})();</script>
 </body>
