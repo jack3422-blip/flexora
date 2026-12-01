@@ -353,6 +353,7 @@
           <div class="chip" data-d="intermediate" onclick="setLibDiff(this)" id="lchipInt"></div>
           <div class="chip" data-d="advanced" onclick="setLibDiff(this)" id="lchipAdv"></div>
         </div>
+        <div class="filters" id="libArea" style="display:none"></div>
         <div class="list" id="libList"></div>
       </div>
     </div>
@@ -1029,7 +1030,10 @@ function poseSVG(key) { return FIG.svg(key); }
     }
     (function(){const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(A&&A.addListener)A.addListener("backButton",nativeBack);})();
     let libMode="routines";
-    function setLibMode(m){libMode=m;document.getElementById("modeR").classList.toggle("on",m==="routines");document.getElementById("modeE").classList.toggle("on",m==="exercises");document.getElementById("libDiff").style.display=m==="exercises"?"none":"";renderLibrary();}
+    function setLibMode(m){libMode=m;document.getElementById("modeR").classList.toggle("on",m==="routines");document.getElementById("modeE").classList.toggle("on",m==="exercises");document.getElementById("libDiff").style.display=m==="exercises"?"none":"";document.getElementById("libArea").style.display=m==="exercises"?"":"none";renderLibrary();}
+    let exArea="all";
+    function setExArea(a){exArea=a;renderLibrary();}
+    function renderExAreaChips(){const el=document.getElementById("libArea");const names=t("areas");const keys=["all",...Object.keys(names)];el.innerHTML=keys.map(k=>`<div class="chip${exArea===k?" on":""}" onclick="setExArea('${k}')">${k==="all"?(t("all")||"All"):names[k]}</div>`).join("");}
     let current=null,idx=0,left=0,playing=false,timer=null,voice=true;
     let activeDiff="all",libDiff="all",areaFilter=null,customPoses=[];
     function load(){try{const s=JSON.parse(localStorage.getItem("flexora")||"{}");return{streak:s.streak||0,sessions:s.sessions||0,minutes:s.minutes||0,routines:s.routines||0,lastDate:s.lastDate||null,areas:s.areas||{},customs:s.customs||{},days:s.days||[]};}catch{return{streak:12,sessions:0,minutes:0,routines:0,lastDate:null,areas:{},customs:{}}};}
@@ -1086,7 +1090,7 @@ function poseSVG(key) { return FIG.svg(key); }
       const q=(document.getElementById("q").value||"").toLowerCase();
       const list=document.getElementById("libList");let html="";
       if(libMode==="exercises"){
-        const ex=Object.entries(POSES).filter(([id,p])=>(!areaFilter||p.area===areaFilter)&&(!q||poseName(p).toLowerCase().includes(q)||id.includes(q)));
+        renderExAreaChips();const ex=Object.entries(POSES).filter(([id,p])=>(exArea==="all"||p.area===exArea)&&(!areaFilter||p.area===areaFilter)&&(!q||poseName(p).toLowerCase().includes(q)||id.includes(q)));
         list.innerHTML=ex.map(([id,p])=>`<div class="item" onclick="startPose('${id}')"><div class="ico" style="background:rgba(143,109,245,.15)">${thumb(id)}</div><div class="info"><h3>${poseName(p)}</h3><p>${poseSide(p)} · ${t('areas')[p.area]||p.area}</p></div><span class="time">${p.time}${M('sec')}</span></div>`).join("")||`<p style='color:var(--muted)'>—</p>`;
         return;
       }
