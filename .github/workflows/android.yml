@@ -26,6 +26,7 @@ jobs:
           npm init -y
           npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/app @capacitor/local-notifications@8.3.1 @capacitor-community/text-to-speech
           npx cap init Flexora com.jack3422.flexora --web-dir www
+          node -e "const fs=require('fs');const f=fs.existsSync('capacitor.config.json')?'capacitor.config.json':null;const c=JSON.parse(fs.readFileSync(f));c.server={url:'https://flexora-indol.vercel.app',cleartext:false,allowNavigation:['flexora-indol.vercel.app']};fs.writeFileSync(f,JSON.stringify(c,null,2));"
           npx cap add android
           npx cap sync android
           python3 - <<'PY'
@@ -93,3 +94,4 @@ jobs:
 # rebuild 1796194387
 # rebuild: translations 2026-12-02
 # rebuild: calf-wall video
+# live-url build
