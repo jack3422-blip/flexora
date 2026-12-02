@@ -20,6 +20,7 @@ window.LANGPACK.es = {
     well: 'Muy bien', mine: 'Mi rutina', days: ['D', 'L', 'M', 'X', 'J', 'V', 'S'], lang: 'Idioma' },
   mix: 'Mix',
   sides: {
+    "Sway": "Balanceo", "8 breaths": "8 respiraciones", "6 breaths": "6 respiraciones", "8 rocks": "8 balanceos", "20 steps": "20 pasos",
     'Both': 'Ambos lados', 'R then L': 'Derecha y luego izquierda', 'Slow circles': 'Círculos lentos', 'Standing': 'De pie', 'Flow': 'Fluido',
     '10–12 reps': '10–12 repeticiones', 'Hold': 'Mantén', '10 each way': '10 en cada dirección', 'Rest': 'Descanso', 'Stillness': 'Quietud',
     '15 reps': '15 repeticiones', '5 rounds': '5 rondas', '10 reps': '10 repeticiones', '10 each': '10 por lado', '8 reps': '8 repeticiones',
@@ -31,6 +32,7 @@ window.LANGPACK.es = {
     'Each leg': 'Cada pierna', 'Easy': 'Suave', '6 each side': '6 por lado', '6 each leg': '6 por pierna', '5 reps': '5 repeticiones'
   },
   routines: {
+    "care-headache": "Alivio del dolor de cabeza tensional", "care-desk-break": "Pausa en el escritorio: cuello y hombros", "care-textneck": "Recuperación del cuello por el móvil", "care-upperback": "Espalda alta y postura", "care-morning-back": "Rigidez matutina de espalda", "care-sitting-hips": "Caderas después de estar sentado", "care-long-drive": "Alivio tras un viaje largo o un vuelo", "care-evening-unwind": "Relajar cuello y hombros por la noche", "care-shabbat-reset": "Reinicio del cuerpo para el fin de semana", "care-standing-desk": "Alivio para el escritorio de pie", "care-parent": "Espalda y hombros de mamá y papá",
     'wake-beginner': 'Despertar activo', 'posture-beginner': 'Reinicio de postura', 'sleep-beginner': 'Relajación para dormir', 'hips-beginner': 'Apertura de caderas',
     'hips-intermediate': 'Caderas profundas', 'hips-advanced': 'Movilidad de cadera pro', 'back-beginner': 'Alivio lumbar', 'back-intermediate': 'Flujo de columna',
     'neck-beginner': 'Alivio del cuello por el móvil', 'shoulders-beginner': 'Liberar hombros', 'ham-beginner': 'Isquios sin esfuerzo', 'full-intermediate': 'Flujo de cuerpo completo',
@@ -42,6 +44,17 @@ window.LANGPACK.es = {
   care: {
     gen: 'Esto no es consejo médico. Detente si el dolor empeora o si sientes entumecimiento, debilidad o dolor agudo, y consulta a un médico o fisioterapeuta.',
     notes: {
+      "care-headache": "Ve despacio y respira. Un dolor de cabeza repentino, intenso o con cambios en la visión requiere atención médica.",
+      "care-desk-break": "Hazlo en tu mismo escritorio, cada un par de horas.",
+      "care-textneck": "Movimientos pequeños y suaves. Repite a diario para mejores resultados.",
+      "care-upperback": "Mantén las costillas relajadas y respira dentro del estiramiento.",
+      "care-morning-back": "Empieza con poco y deja que el rango crezca. Hazlo antes de levantarte de la cama o justo después.",
+      "care-sitting-hips": "Mantén cada estiramiento hasta sentir un tirón leve, nunca dolor.",
+      "care-long-drive": "Solo movimientos sentado. Hazlos en una parada o en tu asiento, nunca mientras conduces.",
+      "care-evening-unwind": "Lento y tranquilo. Ideal antes de dormir.",
+      "care-shabbat-reset": "Lento, profundo y reparador. Ideal para el viernes por la tarde o una mañana de fin de semana.",
+      "care-standing-desk": "Estar de pie todo el día también genera tensión. Esta secuencia corta lo equilibra.",
+      "care-parent": "Para cargar niños y carritos y para tanto agacharse. Suave y reparador.",
       'care-carpal': 'Haz cada movimiento con suavidad. Repítelo varias veces al día.',
       'care-achilles': 'Una molestia leve al bajar el talón es normal; el dolor agudo, no. Un chasquido repentino o un dolor agudo detrás del tobillo requiere atención médica inmediata.',
       'care-plantar': 'Haz el estiramiento antes de dar los primeros pasos de la mañana.',
@@ -638,5 +651,105 @@ fl-quad-reach-flow|Flujo de alcance a cuatro patas|Empieza a cuatro patas;Estira
 fl-walking-lunge-reach|Zancada caminando con alcance|Da un paso adelante a una zancada cómoda;Estira ambos brazos sobre la cabeza y eleva el pecho;Junta los pies y cambia de pierna
 fl-walkout-flow|Paso de manos al perro|Flexiónate hacia delante y camina con las manos hacia delante;Eleva las caderas a un perro boca abajo suave;Camina con las manos de vuelta y sube despacio
 fl-constructive-rest|Descanso constructivo|Túmbate boca arriba con las rodillas dobladas y los pies planos;Deja que las rodillas se apoyen entre sí y los brazos descansen en el suelo;Respira despacio y suelta todo el cuerpo
+hm-seated-ankle-cross-fold|Flexión sentado con tobillo cruzado|Siéntate en una silla y cruza un tobillo sobre la rodilla contraria;Inclínate hacia delante con la espalda larga;Mantén y respira, luego cambia
+hm-lying-strap-pulse|Pulsos tumbado con banda|Túmbate boca arriba con una banda o toalla alrededor de un pie;Eleva la pierna a una altura cómoda;Haz pulsos suaves con movimientos pequeños
+hm-kneeling-half-split-rock|Balanceo en media apertura de rodillas|Arrodíllate con una pierna estirada hacia delante y el talón en el suelo;Lleva las caderas hacia atrás despacio;Balancéate adelante y atrás respirando con calma
+hm-standing-heel-prop-hinge|Bisagra con talón apoyado|Apoya un talón en un escalón bajo con la rodilla suave;Inclínate desde las caderas con la espalda recta;Mantén y vuelve a la posición erguida
+hm-wide-seated-side-reach|Alcance lateral con piernas abiertas|Siéntate con las piernas abiertas en una V cómoda;Estira un brazo hacia el pie contrario;Mantén, con ambos isquiones apoyados
+hm-bent-knee-fold-sway|Balanceo en flexión con rodillas suaves|De pie, inclínate hacia delante con las rodillas suaves;Balancéate con suavidad de lado a lado;Deja caer la cabeza pesada y respira
+hm-supine-leg-lower|Descenso de pierna boca arriba|Túmbate boca arriba con una pierna elevada;Bájala despacio hasta la mitad, sin dolor;Súbela de nuevo y repite
+bk-sphinx-side-sway|Balanceo lateral de esfinge|Túmbate boca abajo apoyado en los antebrazos;Desplaza las costillas con suavidad hacia un lado;Alterna los lados despacio
+bk-wall-cat-cow|Gato-vaca en la pared|De pie frente a una pared con las manos sobre ella;Redondea la espalda y mete la barbilla;Arquea con suavidad y mira un poco hacia arriba
+bk-childs-pose-thread|Hilo de aguja desde la postura del niño|Empieza en la postura del niño;Desliza un brazo por debajo del brazo contrario;Apoya el hombro y respira
+bk-supine-knee-drop|Caída de rodillas boca arriba|Túmbate boca arriba con las rodillas dobladas;Deja caer ambas rodillas despacio hacia un lado;Vuelve al centro y cambia
+bk-prone-pelvic-press|Presión pélvica boca abajo|Túmbate boca abajo con los brazos a los lados;Presiona la pelvis con suavidad contra el suelo;Respira y suelta
+bk-seated-spine-wave|Ola de columna sentado|Siéntate erguido con las manos en las rodillas;Baja la columna vértebra a vértebra;Sube de nuevo y eleva el pecho
+bk-lying-knee-hug-rock|Balanceo abrazando las rodillas|Túmbate boca arriba y abraza ambas rodillas;Balancéate con suavidad de lado a lado;Respira despacio y relaja la zona lumbar
+hp-lying-hip-rotation|Rotaciones de cadera tumbado|Túmbate boca arriba con las rodillas dobladas;Deja caer una rodilla hacia fuera despacio;Vuelve y repite, luego cambia
+hp-standing-fig4-lean|Inclinación en figura 4 de pie|De pie, sujeta una pared o una silla;Cruza un tobillo sobre la rodilla contraria;Lleva las caderas hacia atrás y mantén
+hp-deep-lunge-pulse|Pulsos en zancada profunda|Da un paso a una zancada cómoda;Baja las caderas un poco más;Haz pulsos suaves en un rango pequeño
+hp-frog-hold-wide|Rana abierta mantenida|Empieza a cuatro patas;Abre las rodillas con los tobillos alineados;Hunde las caderas hacia atrás y mantén
+hp-happy-baby-sway|Balanceo del bebé feliz|Túmbate boca arriba y sujeta el exterior de los pies;Abre las rodillas hacia las axilas;Balancéate con suavidad de lado a lado
+hp-seated-butterfly-lean|Inclinación en mariposa sentado|Siéntate con las plantas de los pies juntas;Sujeta los tobillos y alarga la columna;Inclínate un poco hacia delante y respira
+hd-wrist-prayer-flow|Flujo de muñeca de oración a inversa|Junta las palmas a la altura del pecho;Gira los dedos hacia abajo y presiona con suavidad;Vuelve y repite despacio
+hd-finger-extension-band|Extensión de dedos con goma|Coloca una goma elástica suelta alrededor de los dedos;Abre los dedos despacio;Cierra con control y repite
+hd-wrist-table-slide|Deslizamiento de muñeca en la mesa|Apoya el antebrazo en una mesa con la palma hacia arriba;Tira con suavidad de los dedos hacia atrás con la otra mano;Mantén, luego cambia de lado
+hd-tendon-glide-sequence|Secuencia de deslizamiento de tendones|Empieza con los dedos estirados;Pasa por gancho, puño y puño recto;Vuelve a estirar, lento y fluido
+hd-forearm-rotation-light|Rotación ligera del antebrazo|Sujeta un objeto ligero como un bolígrafo;Gira la palma hacia arriba y hacia abajo despacio;Mantén el codo cerca del costado
+hd-wrist-flexor-reach|Alcance de flexores de muñeca|Extiende el brazo hacia delante con la palma hacia arriba;Baja los dedos con suavidad con la otra mano;Mantén con el codo suave
+lg-calf-stretch-step-drop|Descenso de gemelos en escalón|De pie en un escalón sujetando la barandilla;Deja caer un talón despacio por debajo del escalón;Mantén con suavidad y cambia
+lg-seated-ankle-rotation|Rotaciones de tobillo sentado|Siéntate y levanta un pie un poco;Dibuja círculos lentos con los dedos;Invierte la dirección
+lg-wall-sit-easy|Sentadilla en pared suave|Apoya la espalda en una pared;Desliza hasta una sentadilla parcial cómoda;Mantén y respira, luego levántate despacio
+lg-quad-stand-hold|Cuádriceps de pie mantenido|De pie, sujeta una pared para el equilibrio;Dobla una rodilla y sujeta el pie detrás de ti;Mantén las rodillas juntas y sostén
+lg-plantar-roll-ball|Rodar el arco del pie con pelota|Siéntate y coloca una pelota pequeña bajo un pie;Rueda despacio del talón a los dedos;Usa presión ligera y mantente cómodo
+lg-single-leg-calf-wall|Estiramiento de gemelo en la pared|Apoya las manos en una pared y da un paso atrás con un pie;Presiona el talón con la rodilla trasera estirada;Mantén y respira
+nk-seated-side-glide|Deslizamiento lateral del cuello sentado|Siéntate erguido con los hombros relajados;Desliza la cabeza hacia un lado sin inclinarla;Vuelve al centro y cambia
+nk-chin-tuck-lying|Retracción de barbilla tumbado|Túmbate boca arriba con una almohada fina;Lleva la barbilla hacia atrás con suavidad, cuello largo;Mantén dos segundos y suelta
+nk-shoulder-blade-neck-release|Liberación de cuello con omóplatos|Ponte erguido y baja los omóplatos;Alarga la parte trasera del cuello;Mantén y respira
+nk-levator-stretch|Estiramiento del elevador de la escápula|Gira la cabeza 45 grados y mira hacia abajo;Apoya una mano ligera en la parte trasera de la cabeza;Mantén con suavidad sin tirar fuerte
+nk-neck-roll-half-slow|Medio giro lento del cuello|Siéntate erguido y baja la barbilla con suavidad;Lleva la oreja hacia un hombro;Vuelve por el centro y cambia
+nk-scalene-side-breath|Respiración en el lateral del cuello|Inclina la oreja hacia un hombro;Respira despacio hacia el lateral del cuello;Mantén varias respiraciones tranquilas
+fl-wake-up-reach-fold|Despertar con estirar y flexionar|Ponte erguido y estira ambos brazos sobre la cabeza;Flexiona hacia delante con las rodillas suaves;Sube despacio y repite
+fl-low-squat-reach|Flujo de sentadilla y alcance|Baja a una sentadilla cómoda;Estira ambos brazos hacia delante;Levántate y estira sobre la cabeza
+fl-downdog-cobra-slow|Perro a cobra lento|Empieza en un perro boca abajo suave;Baja y eleva el pecho a una cobra baja;Vuelve al perro respirando despacio
+fl-side-reach-stand-flow|Flujo de alcance lateral de pie|De pie con los pies a la anchura de las caderas;Estira un brazo sobre la cabeza e inclínate hacia el lado;Vuelve al centro y cambia
+fl-supine-full-stretch|Estiramiento de cuerpo entero boca arriba|Túmbate boca arriba con los brazos sobre la cabeza;Estira dedos de manos y pies en sentidos opuestos;Mantén, luego suelta y descansa
+fl-breath-chest-open|Flujo de respiración con apertura de pecho|Ponte erguido con los brazos a los lados;Abre los brazos al inhalar;Baja los brazos al exhalar despacio
+sh-wall-chest-opener-low|Apertura de pecho baja en la pared|Apoya un antebrazo en la pared por debajo de la altura del hombro;Gira el cuerpo con suavidad hacia el lado contrario;Mantén y respira
+sh-cross-body-seated-hold|Estiramiento cruzado sentado|Siéntate erguido y lleva un brazo cruzando el pecho;Sujétalo con la otra mano;Mantén con los hombros bajos
+sh-pendulum-small-circles|Péndulo con círculos pequeños|Apóyate en una silla y deja colgar un brazo;Dibuja círculos pequeños con todo el cuerpo;Invierte la dirección
+sh-shoulder-roll-slow-back|Rotaciones lentas de hombros hacia atrás|De pie o sentado, erguido;Sube ambos hombros y llévalos despacio hacia atrás;Déjalos caer y relájalos cada vez
+sh-cactus-arm-open|Apertura de brazos de cactus|Dobla los codos a la altura de los hombros;Abre los brazos hacia atrás con suavidad;Cierra despacio delante del pecho
+sh-wall-angel-slow|Ángeles en la pared lentos|De pie con la espalda cerca de una pared;Desliza los brazos hacia arriba como un ángel de nieve;Baja despacio, sin dolor
+nk-wall-chin-glide|Deslizamientos de barbilla en la pared|De pie con la cabeza cerca de una pared;Desliza la barbilla recta hacia atrás con suavidad;Suelta despacio y repite
+nk-hand-assist-side-tilt|Inclinación lateral con ayuda de la mano|Siéntate erguido e inclina la oreja hacia el hombro;Apoya la mano ligera en la cabeza, sin tirar;Mantén y respira
+nk-diagonal-armpit-look|Estiramiento diagonal del cuello|Gira la nariz hacia una axila;Deja que el peso de la cabeza profundice con suavidad;Mantén, luego cambia de lado
+nk-slow-yes-nods|Asentimientos lentos|Siéntate erguido y relaja la mandíbula;Asiente despacio con la cabeza, como diciendo que sí;Mantén el movimiento pequeño y suave
+nk-slow-no-turns|Giros lentos de negación|Mira al frente;Gira la cabeza despacio hacia un lado;Vuelve al centro y gira hacia el otro lado
+nk-shoulder-drop-breath|Respiración con caída de hombros|Inhala y sube los hombros hacia las orejas;Exhala y déjalos caer pesados;Suaviza el cuello cada vez
+nk-towel-rest-lying|Liberación del cuello tumbado|Túmbate boca arriba con las rodillas dobladas;Apoya la cabeza en una toalla pequeña doblada;Deja que el cuello se suavice al respirar
+sh-elbow-circles-fingertips|Círculos de codos con las yemas|Coloca las yemas de los dedos sobre los hombros;Dibuja círculos lentos con los codos;Invierte la dirección a la mitad
+sh-towel-behind-back|Toalla detrás de la espalda|Sujeta una toalla detrás de la espalda con ambas manos;Deja que la mano inferior baje con suavidad el brazo superior;Mantén con las costillas suaves, luego cambia
+sh-seated-eagle-arms|Brazos de águila sentado|Siéntate erguido y cruza un codo sobre el otro;Envuelve los antebrazos y eleva un poco los codos;Respira hacia la espalda alta, luego cambia
+sh-slow-thread-needle|Hilo de aguja lento|Empieza a cuatro patas;Desliza un brazo bajo el cuerpo a lo largo del suelo;Apoya el hombro y respira, luego cambia
+sh-child-arm-reach|Alcance de brazos en postura del niño|Siéntate sobre los talones con los brazos estirados hacia delante;Camina con los dedos un poco más lejos;Deja que el pecho se hunda y respira
+sh-shrug-hold-release|Encoger, mantener y soltar|Eleva ambos hombros hacia las orejas;Mantén tres segundos;Suelta con una exhalación larga
+bk-seated-cat-cow-slow|Gato-vaca lento sentado|Siéntate con las manos en las rodillas;Arquea con suavidad y eleva el pecho al inhalar;Redondea la espalda y baja la barbilla al exhalar
+bk-knee-sway-lying|Balanceo de rodillas tumbado|Túmbate boca arriba con las rodillas dobladas y juntas;Deja que ambas rodillas se balanceen despacio hacia un lado;Vuelve al centro y balancea hacia el otro lado
+bk-low-sphinx-hold|Esfinge baja mantenida|Túmbate boca abajo con los codos bajo los hombros;Eleva el pecho con suavidad, cuello largo;Mantén y respira, suelta si molesta
+bk-hug-and-rock|Abrazar rodillas y balancear|Túmbate boca arriba y abraza ambas rodillas;Balancéate con suavidad hacia delante y atrás;Deja que la zona lumbar se masajee contra el suelo
+bk-chair-twist-tall|Giro alto en silla|Siéntate erguido con los pies planos en el suelo;Gira el pecho hacia un lado con la mano en el respaldo;Mantén y respira, luego cambia
+bk-wall-hip-hinge|Bisagra de cadera en la pared|De pie a un paso de una pared con las manos sobre ella;Inclínate desde las caderas con la espalda larga;Vuelve a estar de pie despacio
+hp-chair-ankle-on-knee|Tobillo sobre rodilla en silla|Siéntate erguido y cruza un tobillo sobre la rodilla contraria;Mantén la columna larga e inclínate un poco hacia delante;Mantén y respira, luego cambia
+hp-low-lunge-sink|Hundir cadera en zancada baja|Arrodíllate con un pie delante en una zancada baja;Mete el coxis y desplázate con suavidad hacia delante;Mantén, respira y cambia
+hp-happy-baby-rock|Balanceo del bebé feliz|Túmbate boca arriba y sujeta el exterior de los pies;Lleva las rodillas hacia las axilas;Balancéate con suavidad de lado a lado
+hp-butterfly-forward-lean|Inclinación adelante en mariposa|Siéntate con las plantas de los pies juntas;Siéntate erguido e inclínate hacia delante desde las caderas;Mantén y deja que las rodillas se relajen
+hp-ninety-ninety-sway|Balanceo suave 90/90|Siéntate con ambas rodillas dobladas hacia un lado;Cambia despacio las rodillas al otro lado;Usa las manos de apoyo y hazlo con suavidad
+hp-standing-circles-wall|Círculos de cadera de pie|De pie, sujeta una pared o silla para el equilibrio;Dibuja círculos lentos con una rodilla;Cambia de dirección y luego de pierna
+hs-lying-slow-leg-raise|Elevación lenta de pierna tumbado|Túmbate boca arriba con una rodilla doblada;Eleva la otra pierna recta despacio;Baja con control y cambia
+hs-seated-single-reach|Alcance a una pierna sentado|Siéntate con una pierna estirada y la otra doblada hacia dentro;Estírate hacia el pie de la pierna recta con la columna larga;Mantén, respira y cambia
+hs-wide-stance-fold|Flexión con piernas abiertas|De pie con los pies abiertos y los dedos un poco hacia dentro;Inclínate hacia delante con las manos en el suelo o las espinillas;Deja caer la cabeza y respira
+hs-half-split-easy|Media apertura suave|Arrodíllate y estira una pierna hacia delante con el talón en el suelo;Inclínate con suavidad sobre la pierna estirada;Mantén con la espalda larga, luego cambia
+hs-strap-bent-knee-hold|Mantener con banda y rodilla doblada|Túmbate boca arriba con una banda o toalla alrededor de un pie;Eleva la pierna con la rodilla ligeramente doblada;Mantén con suavidad y cambia
+hs-seated-nerve-slide|Deslizamiento de pierna sentado|Siéntate erguido en una silla;Estira despacio una rodilla mientras la cabeza se inclina hacia abajo;Dobla la rodilla mientras la cabeza sube, con suavidad
+hs-long-spine-seated-fold|Flexión sentado con columna larga|Siéntate con ambas piernas estiradas y las rodillas suaves;Alarga la columna y flexiona desde las caderas;Mantén respirando despacio
+hd-prayer-palm-press|Presión de palmas en oración|Junta las palmas delante del pecho;Baja las manos despacio hacia la cintura;Mantén cuando sientas un estiramiento suave
+hd-finger-spread-squeeze|Abrir y cerrar los dedos|Abre los dedos al máximo y mantén dos segundos;Cierra en un puño suave;Repite despacio con los hombros relajados
+hd-wall-palm-press|Presión de palma en la pared|Apoya una palma en la pared con los dedos hacia arriba;Gira el cuerpo ligeramente hacia el lado contrario;Mantén con suavidad, luego cambia de mano
+hd-slow-tendon-glide|Deslizamientos lentos de dedos|Empieza con los dedos estirados;Dobla a gancho, luego a puño completo, paso a paso;Abre despacio y repite
+hd-forearm-towel-twist|Torsión de antebrazo con toalla|Sujeta una toalla enrollada con ambas manos;Gira en sentidos opuestos como al escurrirla;Suelta con suavidad e invierte
+hd-thumb-base-stretch|Estiramiento de la base del pulgar|Mete el pulgar cruzando la palma;Envuelve los dedos sobre él con suavidad;Inclina la muñeca con suavidad hacia fuera y mantén
+lg-seated-ankle-alphabet|Alfabeto con el tobillo|Siéntate y levanta un pie un poco;Dibuja las letras del alfabeto con los dedos;Mantén los movimientos pequeños, luego cambia
+lg-step-heel-drop|Descenso de talones en escalón|De pie en un escalón bajo sujetando la barandilla;Deja caer los talones despacio por debajo del escalón;Sube y repite con suavidad
+lg-standing-quad-chair|Cuádriceps de pie con silla|Sujeta una silla para el equilibrio;Dobla una rodilla y sujeta el tobillo detrás de ti;Mantén las rodillas juntas, sostén y cambia
+lg-soft-ball-foot-roll|Rodar el pie con pelota blanda|Siéntate con una pelota blanda bajo un pie;Rueda despacio del talón a los dedos;Usa presión ligera y respira, luego cambia
+lg-bent-knee-calf-wall|Estiramiento de gemelo con rodilla doblada|De pie frente a una pared con un pie atrás;Dobla un poco la rodilla trasera con el talón abajo;Inclínate con suavidad y mantén, luego cambia
+lg-seated-march|Marcha sentado|Siéntate erguido en el borde de una silla;Sube las rodillas una a una como marchando;Mantén un ritmo constante y suave
+fl-reach-fold-slow-flow|Estirar y flexionar lento|Inhala y estira ambos brazos sobre la cabeza;Exhala y flexiona hacia delante con las rodillas suaves;Sube despacio vértebra a vértebra
+fl-catcow-child-flow|Gato-vaca a postura del niño|Empieza a cuatro patas y fluye por gato-vaca;Siéntate hacia atrás en la postura del niño;Vuelve a cuatro patas despacio
+fl-lunge-open-twist-flow|Flujo de zancada y giro|Da un paso a una zancada cómoda;Apoya una mano y gira el pecho para abrirlo;Vuelve y cambia de lado
+fl-wide-squat-sway|Balanceo en sentadilla abierta|De pie con los pies abiertos y los dedos hacia fuera;Baja a una sentadilla cómoda;Balancéate con suavidad de lado a lado
+fl-bridge-lower-flow|Flujo de puente y descenso|Túmbate boca arriba con las rodillas dobladas;Eleva las caderas despacio a un puente;Baja una vértebra cada vez
+fl-body-scan-rest|Descanso con escaneo corporal|Túmbate boca arriba con los brazos relajados a los lados;Lleva la atención despacio de la cabeza a los pies;Suaviza cada zona con una exhalación larga
 `
 };

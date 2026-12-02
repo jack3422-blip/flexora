@@ -20,6 +20,7 @@ window.LANGPACK.fr = {
     well: 'Bravo', mine: 'Ma routine', days: ['D', 'L', 'M', 'M', 'J', 'V', 'S'], lang: 'Langue' },
   mix: 'Mix',
   sides: {
+    "Sway": "Balancement", "8 breaths": "8 respirations", "6 breaths": "6 respirations", "8 rocks": "8 balancements", "20 steps": "20 pas",
     'Both': 'Des deux côtés', 'R then L': 'Droite puis gauche', 'Slow circles': 'Cercles lents', 'Standing': 'Debout', 'Flow': 'Fluide',
     '10–12 reps': '10–12 répétitions', 'Hold': 'Tenir', '10 each way': '10 dans chaque sens', 'Rest': 'Repos', 'Stillness': 'Immobilité',
     '15 reps': '15 répétitions', '5 rounds': '5 tours', '10 reps': '10 répétitions', '10 each': '10 de chaque côté', '8 reps': '8 répétitions',
@@ -31,6 +32,7 @@ window.LANGPACK.fr = {
     'Each leg': 'Chaque jambe', 'Easy': 'Doux', '6 each side': '6 de chaque côté', '6 each leg': '6 par jambe', '5 reps': '5 répétitions'
   },
   routines: {
+    "care-headache": "Soulager les maux de tête de tension", "care-desk-break": "Pause au bureau : cou et épaules", "care-textneck": "Récupération du cou après le téléphone", "care-upperback": "Haut du dos et posture", "care-morning-back": "Raideur matinale du dos", "care-sitting-hips": "Hanches après la position assise", "care-long-drive": "Détente après un long trajet ou un vol", "care-evening-unwind": "Détente du cou et des épaules le soir", "care-shabbat-reset": "Remise à zéro du corps pour le week-end", "care-standing-desk": "Soulagement du bureau debout", "care-parent": "Dos et épaules de parent",
     'wake-beginner': 'Réveil en douceur', 'posture-beginner': 'Remise à zéro de la posture', 'sleep-beginner': 'Détente avant le sommeil', 'hips-beginner': 'Ouverture des hanches',
     'hips-intermediate': 'Hanches en profondeur', 'hips-advanced': 'Mobilité de hanche pro', 'back-beginner': 'Soulagement du bas du dos', 'back-intermediate': 'Flux de la colonne',
     'neck-beginner': 'Cou : soulagement après le téléphone', 'shoulders-beginner': 'Libérer les épaules', 'ham-beginner': 'Ischio-jambiers sans effort', 'full-intermediate': 'Flux du corps entier',
@@ -42,6 +44,17 @@ window.LANGPACK.fr = {
   care: {
     gen: 'Ceci n\'est pas un avis médical. Arrêtez si la douleur s\'aggrave ou si vous ressentez un engourdissement, une faiblesse ou une douleur vive, et consultez un médecin ou un kinésithérapeute.',
     notes: {
+      "care-headache": "Allez doucement et respirez. Un mal de tête soudain, intense ou accompagné de troubles de la vue nécessite un avis médical.",
+      "care-desk-break": "À faire directement à votre bureau, toutes les deux heures environ.",
+      "care-textneck": "De petits mouvements doux. À répéter chaque jour pour de meilleurs résultats.",
+      "care-upperback": "Gardez les côtes détendues et respirez dans l'étirement.",
+      "care-morning-back": "Commencez petit et laissez l'amplitude grandir. À faire avant de vous lever ou juste après.",
+      "care-sitting-hips": "Maintenez chaque étirement jusqu'à sentir une légère tension, jamais de douleur.",
+      "care-long-drive": "Uniquement des mouvements assis. À faire sur une aire de repos ou sur votre siège, jamais en conduisant.",
+      "care-evening-unwind": "Lent et calme. Idéal avant de dormir.",
+      "care-shabbat-reset": "Lent, profond et reposant. Parfait pour le vendredi après-midi ou un matin de week-end.",
+      "care-standing-desk": "Rester debout toute la journée crée aussi des tensions. Cette courte séquence rééquilibre.",
+      "care-parent": "Pour porter les enfants et les poussettes et pour toutes les flexions. Doux et réparateur.",
       'care-carpal': 'Faites chaque mouvement doucement. Répétez plusieurs fois par jour.',
       'care-achilles': 'Une légère gêne en descendant le talon est normale ; une douleur vive ne l\'est pas. Un claquement soudain ou une douleur vive derrière la cheville nécessite une prise en charge médicale immédiate.',
       'care-plantar': 'Faites l\'étirement avant les premiers pas du matin.',
@@ -638,5 +651,105 @@ fl-quad-reach-flow|Flux d'allonge à quatre pattes|Commencez à quatre pattes;Te
 fl-walking-lunge-reach|Fente marchée avec allonge|Faites un pas en avant en fente confortable;Tendez les deux bras au-dessus de la tête et soulevez la poitrine;Joignez les pieds et changez de jambe
 fl-walkout-flow|Marche des mains vers le chien|Penchez-vous en avant et marchez avec les mains vers l'avant;Soulevez les hanches en chien tête en bas doux;Revenez avec les mains et remontez lentement
 fl-constructive-rest|Repos constructif|Allongez-vous sur le dos, genoux pliés, pieds à plat;Laissez les genoux s'appuyer l'un sur l'autre et les bras reposer au sol;Respirez lentement et relâchez tout le corps
+hm-seated-ankle-cross-fold|Flexion assise cheville croisée|Asseyez-vous sur une chaise et croisez une cheville sur le genou opposé;Penchez-vous en avant le dos allongé;Maintenez et respirez, puis changez
+hm-lying-strap-pulse|Pulsations allongé avec sangle|Allongez-vous sur le dos avec une sangle ou une serviette autour d'un pied;Levez la jambe à une hauteur confortable;Faites de petites pulsations douces
+hm-kneeling-half-split-rock|Balancement demi-grand écart à genoux|Mettez-vous à genoux, une jambe tendue devant, talon au sol;Reculez lentement les hanches;Balancez-vous d'avant en arrière en respirant calmement
+hm-standing-heel-prop-hinge|Charnière talon surélevé|Posez un talon sur une marche basse, genou souple;Penchez-vous depuis les hanches, dos plat;Maintenez puis revenez debout
+hm-wide-seated-side-reach|Étirement latéral jambes écartées|Asseyez-vous, jambes ouvertes en un V confortable;Tendez un bras vers le pied opposé;Maintenez en gardant les deux ischions au sol
+hm-bent-knee-fold-sway|Balancement en flexion genoux souples|Debout, penchez-vous en avant, genoux souples;Balancez-vous doucement d'un côté à l'autre;Laissez la tête pendre et respirez
+hm-supine-leg-lower|Descente de jambe sur le dos|Allongez-vous sur le dos, une jambe levée;Descendez-la lentement à mi-hauteur, sans douleur;Remontez-la et recommencez
+bk-sphinx-side-sway|Balancement latéral du sphinx|Allongez-vous sur le ventre, appuyé sur les avant-bras;Déplacez doucement les côtes d'un côté;Alternez lentement les côtés
+bk-wall-cat-cow|Chat-vache au mur|Debout face à un mur, mains dessus;Arrondissez le dos et rentrez le menton;Cambrez doucement et regardez un peu vers le haut
+bk-childs-pose-thread|Aiguille depuis la posture de l'enfant|Commencez en posture de l'enfant;Glissez un bras sous le bras opposé;Posez l'épaule et respirez
+bk-supine-knee-drop|Chute des genoux sur le dos|Allongez-vous sur le dos, genoux fléchis;Laissez tomber lentement les deux genoux d'un côté;Revenez au centre et changez
+bk-prone-pelvic-press|Pression du bassin sur le ventre|Allongez-vous sur le ventre, bras le long du corps;Appuyez doucement le bassin contre le sol;Respirez et relâchez
+bk-seated-spine-wave|Vague de colonne assis|Asseyez-vous droit, mains sur les genoux;Enroulez la colonne vertèbre par vertèbre vers l'avant;Remontez et soulevez la poitrine
+bk-lying-knee-hug-rock|Balancement en serrant les genoux|Allongez-vous sur le dos et serrez les deux genoux contre vous;Balancez-vous doucement d'un côté à l'autre;Respirez lentement et détendez le bas du dos
+hp-lying-hip-rotation|Rotations de hanche allongé|Allongez-vous sur le dos, genoux fléchis;Laissez un genou tomber lentement vers l'extérieur;Ramenez-le et répétez, puis changez
+hp-standing-fig4-lean|Inclinaison en figure 4 debout|Debout, tenez-vous à un mur ou une chaise;Croisez une cheville sur le genou opposé;Reculez les hanches et maintenez
+hp-deep-lunge-pulse|Pulsations en fente profonde|Faites un pas en une fente confortable;Descendez un peu plus les hanches;Faites de petites pulsations douces
+hp-frog-hold-wide|Grenouille large maintenue|Commencez à quatre pattes;Écartez les genoux, chevilles alignées;Reculez les hanches et maintenez
+hp-happy-baby-sway|Balancement du bébé heureux|Allongez-vous sur le dos et tenez l'extérieur des pieds;Ouvrez les genoux vers les aisselles;Balancez-vous doucement d'un côté à l'autre
+hp-seated-butterfly-lean|Inclinaison papillon assis|Asseyez-vous, plantes des pieds jointes;Tenez les chevilles et allongez la colonne;Penchez-vous légèrement en avant et respirez
+hd-wrist-prayer-flow|Enchaînement poignet prière et inverse|Joignez les paumes à hauteur de poitrine;Tournez les doigts vers le bas et appuyez doucement;Revenez et répétez lentement
+hd-finger-extension-band|Extension des doigts avec élastique|Passez un élastique lâche autour des doigts;Ouvrez lentement les doigts;Refermez avec contrôle et répétez
+hd-wrist-table-slide|Glissement du poignet sur la table|Posez l'avant-bras sur une table, paume vers le haut;Tirez doucement les doigts vers l'arrière avec l'autre main;Maintenez, puis changez de côté
+hd-tendon-glide-sequence|Séquence de glissement des tendons|Commencez doigts tendus;Passez par crochet, poing et poing droit;Revenez doigts tendus, lentement et en douceur
+hd-forearm-rotation-light|Rotation légère de l'avant-bras|Tenez un objet léger comme un stylo;Tournez lentement la paume vers le haut puis vers le bas;Gardez le coude près du corps
+hd-wrist-flexor-reach|Étirement des fléchisseurs du poignet|Tendez le bras devant vous, paume vers le haut;Ramenez doucement les doigts vers le bas avec l'autre main;Maintenez, coude souple
+lg-calf-stretch-step-drop|Descente du mollet sur marche|Debout sur une marche, main sur la rampe;Laissez un talon descendre lentement sous la marche;Maintenez doucement et changez
+lg-seated-ankle-rotation|Rotations de cheville assis|Asseyez-vous et soulevez un pied légèrement;Dessinez de lents cercles avec les orteils;Inversez le sens
+lg-wall-sit-easy|Chaise au mur facile|Appuyez le dos contre un mur;Glissez jusqu'à un demi-squat confortable;Maintenez et respirez, puis relevez-vous lentement
+lg-quad-stand-hold|Quadriceps debout maintenu|Debout, tenez-vous à un mur pour l'équilibre;Fléchissez un genou et tenez le pied derrière vous;Gardez les genoux proches et maintenez
+lg-plantar-roll-ball|Rouler la voûte plantaire avec une balle|Asseyez-vous et placez une petite balle sous un pied;Roulez lentement du talon aux orteils;Exercez une pression légère, restez à l'aise
+lg-single-leg-calf-wall|Étirement du mollet au mur|Mains sur un mur, reculez un pied;Appuyez le talon, genou arrière tendu;Maintenez et respirez
+nk-seated-side-glide|Glissement latéral du cou assis|Asseyez-vous droit, épaules détendues;Glissez la tête sur le côté sans l'incliner;Revenez au centre et changez
+nk-chin-tuck-lying|Rétraction du menton allongé|Allongez-vous sur le dos avec un oreiller fin;Ramenez doucement le menton en arrière, nuque allongée;Maintenez deux secondes et relâchez
+nk-shoulder-blade-neck-release|Détente du cou par les omoplates|Tenez-vous droit et abaissez les omoplates;Allongez l'arrière du cou;Maintenez et respirez
+nk-levator-stretch|Étirement de l'élévateur de la scapula|Tournez la tête à 45 degrés et regardez vers le bas;Posez une main légère à l'arrière de la tête;Maintenez doucement sans tirer fort
+nk-neck-roll-half-slow|Demi-rotation lente du cou|Asseyez-vous droit et baissez doucement le menton;Faites rouler l'oreille vers une épaule;Revenez par le centre et changez
+nk-scalene-side-breath|Respiration sur le côté du cou|Inclinez l'oreille vers une épaule;Respirez lentement vers le côté du cou;Maintenez plusieurs respirations calmes
+fl-wake-up-reach-fold|Réveil étirement et flexion|Tenez-vous droit et tendez les deux bras au-dessus de la tête;Penchez-vous en avant, genoux souples;Remontez lentement et répétez
+fl-low-squat-reach|Enchaînement squat et étirement|Descendez en un squat confortable;Tendez les deux bras devant vous;Relevez-vous et tendez les bras au-dessus de la tête
+fl-downdog-cobra-slow|Chien vers cobra lent|Commencez en chien tête en bas doux;Descendez et soulevez la poitrine en cobra bas;Revenez au chien en respirant lentement
+fl-side-reach-stand-flow|Enchaînement d'étirement latéral debout|Debout, pieds à largeur de hanches;Tendez un bras au-dessus de la tête et penchez-vous sur le côté;Revenez au centre et changez
+fl-supine-full-stretch|Étirement complet du corps sur le dos|Allongez-vous sur le dos, bras au-dessus de la tête;Allongez doigts et orteils en sens opposés;Maintenez, puis relâchez et reposez-vous
+fl-breath-chest-open|Respiration avec ouverture de la poitrine|Tenez-vous droit, bras le long du corps;Ouvrez grand les bras en inspirant;Baissez les bras en expirant lentement
+sh-wall-chest-opener-low|Ouverture basse de la poitrine au mur|Posez un avant-bras sur un mur sous la hauteur de l'épaule;Tournez doucement le corps à l'opposé;Maintenez et respirez
+sh-cross-body-seated-hold|Étirement croisé assis|Asseyez-vous droit et amenez un bras en travers de la poitrine;Soutenez-le avec l'autre main;Maintenez en gardant les épaules basses
+sh-pendulum-small-circles|Pendule en petits cercles|Appuyez-vous sur une chaise et laissez pendre un bras;Dessinez de petits cercles avec tout le corps;Inversez le sens
+sh-shoulder-roll-slow-back|Rotations lentes des épaules vers l'arrière|Debout ou assis, tenez-vous droit;Montez les deux épaules puis roulez-les lentement vers l'arrière;Laissez-les retomber et détendez-vous à chaque fois
+sh-cactus-arm-open|Ouverture des bras en cactus|Fléchissez les coudes à hauteur d'épaule;Ouvrez doucement les bras vers l'arrière;Refermez lentement devant la poitrine
+sh-wall-angel-slow|Anges au mur lents|Debout, le dos proche d'un mur;Faites glisser les bras vers le haut comme un ange dans la neige;Descendez lentement, sans douleur
+nk-wall-chin-glide|Glissements du menton au mur|Debout, la tête proche d'un mur;Faites glisser le menton tout droit vers l'arrière doucement;Relâchez lentement et répétez
+nk-hand-assist-side-tilt|Inclinaison latérale aidée de la main|Asseyez-vous droit et inclinez l'oreille vers l'épaule;Posez la main légèrement sur la tête, sans tirer;Maintenez et respirez
+nk-diagonal-armpit-look|Étirement diagonal du cou|Tournez le nez vers une aisselle;Laissez le poids de la tête approfondir doucement;Maintenez, puis changez de côté
+nk-slow-yes-nods|Hochements lents du oui|Asseyez-vous droit et détendez la mâchoire;Hochez lentement la tête comme pour dire oui;Gardez le mouvement petit et fluide
+nk-slow-no-turns|Rotations lentes du non|Regardez droit devant;Tournez lentement la tête d'un côté;Revenez au centre et tournez de l'autre côté
+nk-shoulder-drop-breath|Respiration avec relâchement des épaules|Inspirez et montez les épaules vers les oreilles;Expirez et laissez-les retomber lourdement;Détendez le cou à chaque fois
+nk-towel-rest-lying|Détente du cou allongé|Allongez-vous sur le dos, genoux fléchis;Posez la tête sur une petite serviette pliée;Laissez le cou se détendre en respirant
+sh-elbow-circles-fingertips|Cercles de coudes, doigts sur les épaules|Posez le bout des doigts sur les épaules;Dessinez de lents cercles avec les coudes;Inversez le sens à mi-chemin
+sh-towel-behind-back|Serviette derrière le dos|Tenez une serviette derrière le dos à deux mains;Laissez la main du bas tirer doucement le bras du haut vers le bas;Maintenez, côtes souples, puis changez
+sh-seated-eagle-arms|Bras d'aigle assis|Asseyez-vous droit et croisez un coude sur l'autre;Enroulez les avant-bras et soulevez légèrement les coudes;Respirez dans le haut du dos, puis changez
+sh-slow-thread-needle|Aiguille lente|Commencez à quatre pattes;Glissez un bras sous le corps le long du sol;Posez l'épaule et respirez, puis changez
+sh-child-arm-reach|Bras tendus en posture de l'enfant|Asseyez-vous sur les talons, bras tendus devant;Avancez un peu les doigts;Laissez la poitrine s'abaisser et respirez
+sh-shrug-hold-release|Hausser, maintenir, relâcher|Montez les deux épaules vers les oreilles;Maintenez trois secondes;Relâchez avec une longue expiration
+bk-seated-cat-cow-slow|Chat-vache lent assis|Asseyez-vous, mains sur les genoux;Cambrez doucement et soulevez la poitrine en inspirant;Arrondissez le dos et baissez le menton en expirant
+bk-knee-sway-lying|Balancement des genoux allongé|Allongez-vous sur le dos, genoux fléchis et joints;Laissez les deux genoux basculer lentement d'un côté;Revenez au centre et basculez de l'autre côté
+bk-low-sphinx-hold|Sphinx bas maintenu|Allongez-vous sur le ventre, coudes sous les épaules;Soulevez doucement la poitrine, nuque allongée;Maintenez et respirez, relâchez si ça pince
+bk-hug-and-rock|Serrer les genoux et se balancer|Allongez-vous sur le dos et serrez les deux genoux;Balancez-vous doucement d'avant en arrière;Laissez le bas du dos se masser contre le sol
+bk-chair-twist-tall|Torsion droite sur chaise|Asseyez-vous droit, pieds à plat au sol;Tournez la poitrine d'un côté, main sur le dossier;Maintenez et respirez, puis changez
+bk-wall-hip-hinge|Charnière de hanche au mur|Tenez-vous à un pas d'un mur, mains dessus;Penchez-vous depuis les hanches, dos allongé;Revenez debout lentement
+hp-chair-ankle-on-knee|Cheville sur genou sur chaise|Asseyez-vous droit et croisez une cheville sur le genou opposé;Gardez la colonne longue et penchez-vous légèrement en avant;Maintenez et respirez, puis changez
+hp-low-lunge-sink|Fente basse avec descente des hanches|À genoux, un pied devant en fente basse;Rentrez le coccyx et avancez doucement;Maintenez, respirez, puis changez
+hp-happy-baby-rock|Balancement du bébé heureux|Allongez-vous sur le dos et tenez l'extérieur des pieds;Ramenez les genoux vers les aisselles;Balancez-vous doucement d'un côté à l'autre
+hp-butterfly-forward-lean|Papillon penché en avant|Asseyez-vous, plantes des pieds jointes;Tenez-vous droit et penchez-vous en avant depuis les hanches;Maintenez et laissez les genoux se détendre
+hp-ninety-ninety-sway|Balancement doux 90/90|Asseyez-vous, les deux genoux fléchis d'un côté;Faites passer lentement les genoux de l'autre côté;Aidez-vous des mains et restez en douceur
+hp-standing-circles-wall|Cercles de hanche debout|Debout, tenez-vous à un mur ou une chaise pour l'équilibre;Dessinez de lents cercles avec un genou;Changez de sens, puis de jambe
+hs-lying-slow-leg-raise|Levée de jambe lente allongé|Allongez-vous sur le dos, un genou fléchi;Levez lentement l'autre jambe tendue;Redescendez avec contrôle, puis changez
+hs-seated-single-reach|Étirement d'une jambe assis|Asseyez-vous, une jambe tendue et l'autre repliée;Tendez-vous vers le pied de la jambe tendue, colonne allongée;Maintenez, respirez, puis changez
+hs-wide-stance-fold|Flexion jambes écartées|Debout, pieds écartés, orteils légèrement vers l'intérieur;Penchez-vous en avant, mains au sol ou sur les tibias;Laissez la tête pendre et respirez
+hs-half-split-easy|Demi-grand écart facile|À genoux, étendez une jambe devant, talon au sol;Penchez-vous doucement sur la jambe tendue;Maintenez, dos allongé, puis changez
+hs-strap-bent-knee-hold|Maintien avec sangle genou fléchi|Allongez-vous sur le dos avec une sangle ou une serviette autour d'un pied;Levez la jambe, genou légèrement fléchi;Maintenez doucement, puis changez
+hs-seated-nerve-slide|Glissement de jambe assis|Asseyez-vous droit sur une chaise;Tendez lentement un genou pendant que la tête s'incline vers le bas;Fléchissez le genou pendant que la tête se relève, en douceur
+hs-long-spine-seated-fold|Flexion assise colonne allongée|Asseyez-vous, jambes tendues, genoux souples;Allongez la colonne et penchez-vous depuis les hanches;Maintenez en respirant lentement
+hd-prayer-palm-press|Pression des paumes en prière|Joignez les paumes devant la poitrine;Descendez lentement les mains vers la taille;Maintenez dès que vous sentez un étirement doux
+hd-finger-spread-squeeze|Écarter et serrer les doigts|Écartez largement les doigts et maintenez deux secondes;Refermez en un poing doux;Répétez lentement, épaules détendues
+hd-wall-palm-press|Pression de la paume au mur|Posez une paume sur un mur, doigts vers le haut;Tournez légèrement le corps à l'opposé;Maintenez doucement, puis changez de main
+hd-slow-tendon-glide|Glissements lents des doigts|Commencez doigts tendus;Fléchissez en crochet, puis en poing complet, étape par étape;Ouvrez lentement et répétez
+hd-forearm-towel-twist|Torsion de l'avant-bras avec serviette|Tenez une serviette roulée à deux mains;Tordez en sens opposés comme pour l'essorer;Relâchez doucement et inversez
+hd-thumb-base-stretch|Étirement de la base du pouce|Rentrez le pouce en travers de la paume;Refermez doucement les doigts dessus;Inclinez doucement le poignet vers l'extérieur et maintenez
+lg-seated-ankle-alphabet|Alphabet de la cheville|Asseyez-vous et soulevez un pied légèrement;Tracez les lettres de l'alphabet avec les orteils;Gardez les mouvements petits, puis changez
+lg-step-heel-drop|Descente des talons sur marche|Debout sur une marche basse, main sur la rampe;Laissez les talons descendre lentement sous la marche;Remontez et répétez doucement
+lg-standing-quad-chair|Quadriceps debout avec chaise|Tenez une chaise pour l'équilibre;Fléchissez un genou et tenez la cheville derrière vous;Gardez les genoux proches, maintenez, puis changez
+lg-soft-ball-foot-roll|Rouler le pied avec une balle souple|Asseyez-vous, une balle souple sous un pied;Roulez lentement du talon aux orteils;Exercez une pression légère et respirez, puis changez
+lg-bent-knee-calf-wall|Étirement du mollet genou fléchi|Debout face à un mur, un pied en arrière;Fléchissez légèrement le genou arrière, talon au sol;Penchez-vous doucement et maintenez, puis changez
+lg-seated-march|Marche assise|Asseyez-vous droit au bord d'une chaise;Montez les genoux l'un après l'autre comme en marchant;Gardez un rythme régulier et facile
+fl-reach-fold-slow-flow|Étirement et flexion lents|Inspirez et tendez les deux bras au-dessus de la tête;Expirez et penchez-vous en avant, genoux souples;Remontez lentement vertèbre par vertèbre
+fl-catcow-child-flow|Chat-vache vers l'enfant|Commencez à quatre pattes et enchaînez chat-vache;Asseyez-vous en arrière en posture de l'enfant;Revenez lentement à quatre pattes
+fl-lunge-open-twist-flow|Enchaînement fente et torsion|Faites un pas en une fente confortable;Posez une main et ouvrez la poitrine en torsion;Revenez et changez de côté
+fl-wide-squat-sway|Balancement en squat large|Debout, pieds écartés, orteils vers l'extérieur;Descendez en un squat confortable;Balancez-vous doucement d'un côté à l'autre
+fl-bridge-lower-flow|Enchaînement pont et descente|Allongez-vous sur le dos, genoux fléchis;Soulevez lentement les hanches en pont;Redescendez une vertèbre à la fois
+fl-body-scan-rest|Repos avec scan corporel|Allongez-vous sur le dos, bras détendus le long du corps;Déplacez lentement l'attention de la tête aux pieds;Relâchez chaque zone avec une longue expiration
 `
 };

@@ -20,6 +20,7 @@ window.LANGPACK.de = {
     well: 'Gut gemacht', mine: 'Meine Routine', days: ['S', 'M', 'D', 'M', 'D', 'F', 'S'], lang: 'Sprache' },
   mix: 'Mix',
   sides: {
+    "Sway": "Schwingen", "8 breaths": "8 Atemzüge", "6 breaths": "6 Atemzüge", "8 rocks": "8 Schaukler", "20 steps": "20 Schritte",
     'Both': 'Beide Seiten', 'R then L': 'Rechts, dann links', 'Slow circles': 'Langsame Kreise', 'Standing': 'Im Stehen', 'Flow': 'Fließend',
     '10–12 reps': '10–12 Wiederholungen', 'Hold': 'Halten', '10 each way': '10 in jede Richtung', 'Rest': 'Pause', 'Stillness': 'Ruhe',
     '15 reps': '15 Wiederholungen', '5 rounds': '5 Runden', '10 reps': '10 Wiederholungen', '10 each': '10 pro Seite', '8 reps': '8 Wiederholungen',
@@ -31,6 +32,7 @@ window.LANGPACK.de = {
     'Each leg': 'Jedes Bein', 'Easy': 'Sanft', '6 each side': '6 pro Seite', '6 each leg': '6 pro Bein', '5 reps': '5 Wiederholungen'
   },
   routines: {
+    "care-headache": "Linderung bei Spannungskopfschmerz", "care-desk-break": "Schreibtischpause: Nacken & Schultern", "care-textneck": "Erholung vom Handy-Nacken", "care-upperback": "Oberer Rücken & Haltung", "care-morning-back": "Morgendliche Rückensteifigkeit", "care-sitting-hips": "Hüften nach langem Sitzen", "care-long-drive": "Entspannung nach langer Fahrt oder Flug", "care-evening-unwind": "Abendliche Entspannung für Nacken & Schultern", "care-shabbat-reset": "Wochenend-Körperreset", "care-standing-desk": "Entlastung am Stehschreibtisch", "care-parent": "Rücken & Schultern für Eltern",
     'wake-beginner': 'Sanft aufwachen', 'posture-beginner': 'Haltungs-Reset', 'sleep-beginner': 'Entspannt einschlafen', 'hips-beginner': 'Hüftöffner',
     'hips-intermediate': 'Tiefe Hüfte', 'hips-advanced': 'Hüftmobilität Pro', 'back-beginner': 'Linderung für den unteren Rücken', 'back-intermediate': 'Wirbelsäulen-Flow',
     'neck-beginner': 'Nackenentlastung nach dem Handy', 'shoulders-beginner': 'Schultern lösen', 'ham-beginner': 'Mühelose Beinrückseite', 'full-intermediate': 'Ganzkörper-Flow',
@@ -42,6 +44,17 @@ window.LANGPACK.de = {
   care: {
     gen: 'Dies ist kein ärztlicher Rat. Höre auf, wenn der Schmerz stärker wird oder du Taubheit, Schwäche oder stechenden Schmerz spürst, und suche einen Arzt oder Physiotherapeuten auf.',
     notes: {
+      "care-headache": "Geh langsam vor und atme. Plötzliche, starke Kopfschmerzen oder solche mit Sehstörungen gehören in ärztliche Hände.",
+      "care-desk-break": "Direkt am Schreibtisch machbar, etwa alle zwei Stunden.",
+      "care-textneck": "Kleine, sanfte Bewegungen. Täglich wiederholen für das beste Ergebnis.",
+      "care-upperback": "Halte die Rippen entspannt und atme in die Dehnung.",
+      "care-morning-back": "Fang klein an und lass den Bewegungsradius wachsen. Vor dem Aufstehen oder direkt danach.",
+      "care-sitting-hips": "Halte jede Dehnung, bis du einen leichten Zug spürst, nie Schmerz.",
+      "care-long-drive": "Nur Übungen im Sitzen. Auf dem Rastplatz oder auf deinem Sitz, nie während der Fahrt.",
+      "care-evening-unwind": "Langsam und ruhig. Gut vor dem Schlafen.",
+      "care-shabbat-reset": "Langsam, tief und erholsam. Passt gut zum Freitagnachmittag oder einem Wochenendmorgen.",
+      "care-standing-desk": "Den ganzen Tag zu stehen erzeugt auch Verspannungen. Diese kurze Abfolge gleicht das aus.",
+      "care-parent": "Fürs Tragen von Kindern und Kinderwagen und das viele Bücken. Sanft und aufbauend.",
       'care-carpal': 'Führe jede Bewegung sanft aus. Mehrmals täglich wiederholen.',
       'care-achilles': 'Leichtes Ziehen beim Absenken der Ferse ist normal, stechender Schmerz nicht. Ein plötzlicher Knall oder scharfer Schmerz hinter dem Knöchel braucht sofort ärztliche Hilfe.',
       'care-plantar': 'Dehne vor den ersten Schritten am Morgen.',
@@ -638,5 +651,105 @@ fl-quad-reach-flow|Streck-Flow im Vierfüßlerstand|Im Vierfüßlerstand beginne
 fl-walking-lunge-reach|Gehender Ausfallschritt mit Strecken|In einen bequemen Ausfallschritt nach vorne treten;Beide Arme über den Kopf strecken und die Brust heben;Die Füße zusammenführen und das Bein wechseln
 fl-walkout-flow|Händelaufen zum Hund|Nach vorne beugen und mit den Händen nach vorne laufen;Die Hüfte in einen sanften herabschauenden Hund heben;Mit den Händen zurücklaufen und langsam aufrichten
 fl-constructive-rest|Konstruktive Ruhe|Auf den Rücken legen, Knie gebeugt, Füße flach;Die Knie aneinander ruhen und die Arme am Boden entspannen lassen;Langsam atmen und den ganzen Körper loslassen
+hm-seated-ankle-cross-fold|Sitzende Vorbeuge mit gekreuztem Knöchel|Setz dich auf einen Stuhl und lege einen Knöchel über das gegenüberliegende Knie;Beuge dich mit langem Rücken nach vorn;Halte und atme, dann wechsle
+hm-lying-strap-pulse|Liegende Impulse mit Band|Lege dich auf den Rücken, ein Band oder Handtuch um einen Fuß;Hebe das Bein auf eine angenehme Höhe;Pulsiere sanft in kleinen Bewegungen
+hm-kneeling-half-split-rock|Schaukeln im knienden Halbspagat|Knie dich hin, ein Bein nach vorn gestreckt, Ferse am Boden;Schiebe die Hüften langsam zurück;Schaukle vor und zurück bei ruhiger Atmung
+hm-standing-heel-prop-hinge|Hüftbeuge mit aufgestellter Ferse|Stelle eine Ferse auf eine niedrige Stufe, Knie weich;Beuge dich aus der Hüfte mit geradem Rücken;Halte und richte dich wieder auf
+hm-wide-seated-side-reach|Seitliches Greifen im weiten Sitz|Sitze mit den Beinen in einem bequemen V;Greife mit einem Arm zum gegenüberliegenden Fuß;Halte und lass beide Sitzbeinhöcker am Boden
+hm-bent-knee-fold-sway|Vorbeuge mit weichen Knien und Schwingen|Stehe und beuge dich mit weichen Knien nach vorn;Schwinge sanft von Seite zu Seite;Lass den Kopf schwer hängen und atme
+hm-supine-leg-lower|Beinsenken in Rückenlage|Liege auf dem Rücken, ein Bein angehoben;Senke es langsam bis zur Hälfte, ohne Schmerz;Hebe es wieder an und wiederhole
+bk-sphinx-side-sway|Seitliches Schwingen in der Sphinx|Liege auf dem Bauch, auf die Unterarme gestützt;Verschiebe die Rippen sanft zur Seite;Wechsle langsam die Seiten
+bk-wall-cat-cow|Katze-Kuh an der Wand|Stehe vor einer Wand, Hände darauf;Runde den Rücken und ziehe das Kinn an;Wölbe sanft und blicke leicht nach oben
+bk-childs-pose-thread|Nadelöhr aus der Kindhaltung|Beginne in der Kindhaltung;Schiebe einen Arm unter dem anderen hindurch;Lege die Schulter ab und atme
+bk-supine-knee-drop|Knie-Fallen in Rückenlage|Liege auf dem Rücken mit angewinkelten Knien;Lass beide Knie langsam zu einer Seite fallen;Komm zur Mitte zurück und wechsle
+bk-prone-pelvic-press|Beckendruck in Bauchlage|Liege auf dem Bauch, Arme neben dem Körper;Drücke das Becken sanft in den Boden;Atme und lasse los
+bk-seated-spine-wave|Sitzende Wirbelsäulenwelle|Sitze aufrecht, Hände auf den Knien;Rolle die Wirbelsäule Wirbel für Wirbel nach vorn;Rolle wieder hoch und hebe die Brust
+bk-lying-knee-hug-rock|Schaukeln mit umarmten Knien|Liege auf dem Rücken und umarme beide Knie;Schaukle sanft von Seite zu Seite;Atme langsam und entspanne den unteren Rücken
+hp-lying-hip-rotation|Hüftrotationen im Liegen|Liege auf dem Rücken mit angewinkelten Knien;Lass ein Knie langsam nach außen fallen;Führe es zurück und wiederhole, dann wechsle
+hp-standing-fig4-lean|Stehende Vier-Haltung mit Neigung|Stehe und halte dich an Wand oder Stuhl;Lege einen Knöchel über das gegenüberliegende Knie;Setze die Hüfte zurück und halte
+hp-deep-lunge-pulse|Impulse im tiefen Ausfallschritt|Gehe in einen bequemen Ausfallschritt;Senke die Hüfte etwas tiefer;Pulsiere sanft in kleinem Bereich
+hp-frog-hold-wide|Weiter Frosch gehalten|Beginne im Vierfüßlerstand;Schiebe die Knie weit auseinander, Knöchel in einer Linie;Senke die Hüfte nach hinten und halte
+hp-happy-baby-sway|Schaukeln im glücklichen Baby|Liege auf dem Rücken und greife die Außenseiten der Füße;Öffne die Knie Richtung Achseln;Schaukle sanft von Seite zu Seite
+hp-seated-butterfly-lean|Sitzender Schmetterling mit Neigung|Sitze mit den Fußsohlen aneinander;Halte die Knöchel und strecke die Wirbelsäule;Neige dich leicht nach vorn und atme
+hd-wrist-prayer-flow|Handgelenk-Fluss vom Gebet zur Umkehr|Drücke die Handflächen auf Brusthöhe zusammen;Drehe die Finger nach unten und drücke sanft;Komm zurück und wiederhole langsam
+hd-finger-extension-band|Fingerstreckung mit Gummiband|Lege ein lockeres Gummiband um die Finger;Öffne die Finger langsam;Schließe kontrolliert und wiederhole
+hd-wrist-table-slide|Handgelenk-Gleiten am Tisch|Lege den Unterarm mit der Handfläche nach oben auf einen Tisch;Ziehe die Finger mit der anderen Hand sanft zurück;Halte, dann wechsle die Seite
+hd-tendon-glide-sequence|Sehnengleit-Abfolge|Beginne mit gestreckten Fingern;Gehe durch Haken, Faust und gerade Faust;Kehre langsam und fließend zur Streckung zurück
+hd-forearm-rotation-light|Leichte Unterarmdrehung|Halte einen leichten Gegenstand wie einen Stift;Drehe die Handfläche langsam nach oben und unten;Halte den Ellbogen nah am Körper
+hd-wrist-flexor-reach|Dehnung der Handgelenkbeuger|Strecke den Arm nach vorn, Handfläche nach oben;Ziehe die Finger mit der anderen Hand sanft nach unten;Halte mit weichem Ellbogen
+lg-calf-stretch-step-drop|Wadendehnung an der Stufe|Stehe auf einer Stufe und halte dich am Geländer;Lass eine Ferse langsam unter die Stufe sinken;Halte sanft und wechsle
+lg-seated-ankle-rotation|Sitzende Knöchelkreise|Setze dich und hebe einen Fuß leicht an;Zeichne langsame Kreise mit den Zehen;Kehre die Richtung um
+lg-wall-sit-easy|Leichter Wandsitz|Lehne den Rücken an eine Wand;Gleite in eine bequeme halbe Kniebeuge;Halte und atme, dann steh langsam auf
+lg-quad-stand-hold|Stehende Oberschenkeldehnung gehalten|Stehe und halte dich zur Balance an einer Wand;Beuge ein Knie und halte den Fuß hinter dir;Halte die Knie nah beieinander und bleibe
+lg-plantar-roll-ball|Fußgewölbe mit Ball rollen|Setze dich und lege einen kleinen Ball unter einen Fuß;Rolle langsam von der Ferse zu den Zehen;Nutze leichten Druck und bleibe angenehm
+lg-single-leg-calf-wall|Wadendehnung an der Wand|Lege die Hände an eine Wand und setze einen Fuß zurück;Drücke die Ferse nach unten, hinteres Knie gestreckt;Halte und atme
+nk-seated-side-glide|Sitzendes seitliches Nackengleiten|Sitze aufrecht mit entspannten Schultern;Schiebe den Kopf seitlich, ohne ihn zu neigen;Komm zur Mitte zurück und wechsle
+nk-chin-tuck-lying|Kinn-Einziehen im Liegen|Liege auf dem Rücken mit einem flachen Kissen;Ziehe das Kinn sanft zurück, Nacken lang;Halte zwei Sekunden und lasse los
+nk-shoulder-blade-neck-release|Nackenlösen über die Schulterblätter|Stehe aufrecht und ziehe die Schulterblätter nach unten;Verlängere den Nacken hinten;Halte und atme
+nk-levator-stretch|Dehnung des Schulterblattheber|Drehe den Kopf um 45 Grad und blicke nach unten;Lege eine leichte Hand auf den Hinterkopf;Halte sanft, ohne stark zu ziehen
+nk-neck-roll-half-slow|Langsamer halber Nackenkreis|Sitze aufrecht und senke das Kinn sanft;Rolle das Ohr zu einer Schulter;Komm über die Mitte zurück und wechsle
+nk-scalene-side-breath|Atmung in die Halsseite|Neige das Ohr zu einer Schulter;Atme langsam in die Halsseite;Halte einige ruhige Atemzüge
+fl-wake-up-reach-fold|Aufwach-Strecken und Vorbeuge|Stehe aufrecht und strecke beide Arme über den Kopf;Beuge dich mit weichen Knien nach vorn;Rolle langsam hoch und wiederhole
+fl-low-squat-reach|Kniebeuge mit Greifen im Fluss|Gehe in eine bequeme Kniebeuge;Strecke beide Arme nach vorn;Steh auf und strecke sie über den Kopf
+fl-downdog-cobra-slow|Langsam vom Hund zur Kobra|Beginne in einem sanften herabschauenden Hund;Senke dich ab und hebe die Brust in eine niedrige Kobra;Kehre mit langsamer Atmung zum Hund zurück
+fl-side-reach-stand-flow|Stehender seitlicher Dehnfluss|Stehe mit hüftbreit auseinander stehenden Füßen;Strecke einen Arm über den Kopf und neige dich zur Seite;Komm zur Mitte zurück und wechsle
+fl-supine-full-stretch|Ganzkörperdehnung in Rückenlage|Liege auf dem Rücken, Arme über dem Kopf;Strecke Finger und Zehen in entgegengesetzte Richtungen;Halte, dann lasse los und ruhe
+fl-breath-chest-open|Atemfluss mit Brustöffnung|Stehe aufrecht, Arme neben dem Körper;Öffne die Arme weit beim Einatmen;Senke die Arme langsam beim Ausatmen
+sh-wall-chest-opener-low|Tiefe Brustöffnung an der Wand|Lege einen Unterarm unterhalb der Schulterhöhe an eine Wand;Drehe den Körper sanft weg;Halte und atme
+sh-cross-body-seated-hold|Sitzende Überkreuz-Dehnung|Sitze aufrecht und führe einen Arm quer über die Brust;Stütze ihn mit der anderen Hand;Halte und lass die Schultern unten
+sh-pendulum-small-circles|Pendel mit kleinen Kreisen|Stütze dich auf einen Stuhl und lass einen Arm hängen;Zeichne kleine Kreise mit dem ganzen Körper;Kehre die Richtung um
+sh-shoulder-roll-slow-back|Langsame Schulterkreise rückwärts|Stehe oder sitze aufrecht;Rolle beide Schultern hoch und langsam nach hinten;Lass sie jedes Mal fallen und entspanne
+sh-cactus-arm-open|Kaktus-Armöffnung|Beuge die Ellbogen auf Schulterhöhe;Öffne die Arme sanft nach hinten;Schließe langsam vor der Brust
+sh-wall-angel-slow|Langsame Wandengel|Stehe mit dem Rücken nah an einer Wand;Schiebe die Arme wie bei einem Schneeengel nach oben;Senke langsam, bleibe schmerzfrei
+nk-wall-chin-glide|Kinngleiten an der Wand|Stehe mit dem Kopf nah an einer Wand;Schiebe das Kinn sanft gerade nach hinten;Lasse langsam los und wiederhole
+nk-hand-assist-side-tilt|Seitneigung mit Handhilfe|Sitze aufrecht und neige das Ohr zur Schulter;Lege die Hand leicht auf den Kopf, ohne zu ziehen;Halte und atme
+nk-diagonal-armpit-look|Diagonale Nackendehnung|Drehe die Nase zu einer Achsel;Lass das Kopfgewicht die Dehnung sanft vertiefen;Halte, dann wechsle die Seite
+nk-slow-yes-nods|Langsames Ja-Nicken|Sitze aufrecht und entspanne den Kiefer;Nicke langsam, als würdest du Ja sagen;Halte die Bewegung klein und fließend
+nk-slow-no-turns|Langsames Nein-Drehen|Blicke geradeaus;Drehe den Kopf langsam zu einer Seite;Komm zur Mitte zurück und drehe zur anderen Seite
+nk-shoulder-drop-breath|Atmung mit Schulterfall|Atme ein und ziehe die Schultern zu den Ohren;Atme aus und lass sie schwer fallen;Entspanne den Nacken jedes Mal
+nk-towel-rest-lying|Nackenlösen im Liegen|Liege auf dem Rücken mit angewinkelten Knien;Lege den Kopf auf ein kleines gefaltetes Handtuch;Lass den Nacken beim Atmen weich werden
+sh-elbow-circles-fingertips|Ellbogenkreise mit Fingerspitzen|Lege die Fingerspitzen auf die Schultern;Zeichne langsame Kreise mit den Ellbogen;Kehre die Richtung zur Hälfte um
+sh-towel-behind-back|Handtuch hinter dem Rücken|Halte ein Handtuch mit beiden Händen hinter dem Rücken;Lass die untere Hand den oberen Arm sanft nach unten ziehen;Halte, Rippen weich, dann wechsle
+sh-seated-eagle-arms|Sitzende Adlerarme|Sitze aufrecht und kreuze einen Ellbogen über den anderen;Umschlinge die Unterarme und hebe die Ellbogen leicht;Atme in den oberen Rücken, dann wechsle
+sh-slow-thread-needle|Langsames Nadelöhr|Beginne im Vierfüßlerstand;Schiebe einen Arm am Boden entlang unter den Körper;Lege die Schulter ab und atme, dann wechsle
+sh-child-arm-reach|Armstrecken in der Kindhaltung|Setze dich auf die Fersen, Arme nach vorn gestreckt;Laufe mit den Fingern etwas weiter;Lass die Brust sinken und atme
+sh-shrug-hold-release|Schulterzucken, halten, lösen|Hebe beide Schultern zu den Ohren;Halte drei Sekunden;Lass mit einem langen Ausatmen los
+bk-seated-cat-cow-slow|Langsame sitzende Katze-Kuh|Sitze mit den Händen auf den Knien;Wölbe sanft und hebe die Brust beim Einatmen;Runde den Rücken und senke das Kinn beim Ausatmen
+bk-knee-sway-lying|Knieschwingen im Liegen|Liege auf dem Rücken, Knie angewinkelt und zusammen;Lass beide Knie langsam zu einer Seite schwingen;Komm zur Mitte zurück und schwinge zur anderen Seite
+bk-low-sphinx-hold|Niedrige Sphinx gehalten|Liege auf dem Bauch, Ellbogen unter den Schultern;Hebe die Brust sanft, Nacken lang;Halte und atme, geh heraus, wenn es zwickt
+bk-hug-and-rock|Knie umarmen und schaukeln|Liege auf dem Rücken und umarme beide Knie;Schaukle sanft vor und zurück;Lass den unteren Rücken sich am Boden massieren
+bk-chair-twist-tall|Aufrechte Drehung auf dem Stuhl|Sitze aufrecht, Füße flach am Boden;Drehe die Brust zu einer Seite, Hand an der Rückenlehne;Halte und atme, dann wechsle
+bk-wall-hip-hinge|Hüftbeuge an der Wand|Stehe einen Schritt von einer Wand entfernt, Hände darauf;Beuge dich aus der Hüfte mit langem Rücken;Richte dich langsam wieder auf
+hp-chair-ankle-on-knee|Knöchel auf Knie am Stuhl|Sitze aufrecht und lege einen Knöchel über das gegenüberliegende Knie;Halte die Wirbelsäule lang und neige dich leicht nach vorn;Halte und atme, dann wechsle
+hp-low-lunge-sink|Tiefer Ausfallschritt mit Hüftsenken|Knie dich mit einem Fuß vorn in einen tiefen Ausfallschritt;Kippe das Steißbein ein und schiebe sanft nach vorn;Halte, atme, dann wechsle
+hp-happy-baby-rock|Schaukeln im glücklichen Baby|Liege auf dem Rücken und greife die Außenseiten der Füße;Ziehe die Knie Richtung Achseln;Schaukle sanft von Seite zu Seite
+hp-butterfly-forward-lean|Schmetterling mit Vorneigung|Sitze mit den Fußsohlen aneinander;Sitze aufrecht und neige dich aus der Hüfte nach vorn;Halte und lass die Knie entspannen
+hp-ninety-ninety-sway|Sanftes 90/90-Schwingen|Sitze mit beiden Knien zu einer Seite gebeugt;Wechsle die Knie langsam zur anderen Seite;Nutze die Hände zur Stütze und bleibe sanft
+hp-standing-circles-wall|Stehende Hüftkreise|Stehe und halte dich zur Balance an Wand oder Stuhl;Zeichne langsame Kreise mit einem Knie;Wechsle die Richtung, dann das Bein
+hs-lying-slow-leg-raise|Langsames Beinheben im Liegen|Liege auf dem Rücken, ein Knie angewinkelt;Hebe das andere Bein gestreckt langsam an;Senke kontrolliert ab, dann wechsle
+hs-seated-single-reach|Sitzendes Greifen zu einem Bein|Sitze mit einem gestreckten und einem eingeklappten Bein;Greife mit langer Wirbelsäule zum gestreckten Fuß;Halte, atme, dann wechsle
+hs-wide-stance-fold|Vorbeuge im weiten Stand|Stehe mit weit auseinander stehenden Füßen, Zehen leicht nach innen;Beuge dich nach vorn, Hände am Boden oder an den Schienbeinen;Lass den Kopf hängen und atme
+hs-half-split-easy|Leichter Halbspagat|Knie dich hin und strecke ein Bein nach vorn, Ferse am Boden;Beuge dich sanft über das gestreckte Bein;Halte mit langem Rücken, dann wechsle
+hs-strap-bent-knee-hold|Halten mit Band und gebeugtem Knie|Liege auf dem Rücken, Band oder Handtuch um einen Fuß;Hebe das Bein mit leicht gebeugtem Knie;Halte sanft, dann wechsle
+hs-seated-nerve-slide|Sitzendes Beingleiten|Sitze aufrecht auf einem Stuhl;Strecke langsam ein Knie, während der Kopf nach unten neigt;Beuge das Knie, während sich der Kopf hebt, bleibe leicht
+hs-long-spine-seated-fold|Sitzende Vorbeuge mit langer Wirbelsäule|Sitze mit gestreckten Beinen und weichen Knien;Strecke die Wirbelsäule und beuge dich aus der Hüfte;Halte und atme langsam
+hd-prayer-palm-press|Gebets-Handflächendruck|Drücke die Handflächen vor der Brust zusammen;Senke die Hände langsam Richtung Taille;Halte, sobald du eine sanfte Dehnung spürst
+hd-finger-spread-squeeze|Finger spreizen und schließen|Spreize die Finger weit und halte zwei Sekunden;Schließe zu einer lockeren Faust;Wiederhole langsam mit entspannten Schultern
+hd-wall-palm-press|Handflächendruck an der Wand|Lege eine Handfläche an eine Wand, Finger nach oben;Drehe den Körper leicht weg;Halte sanft, dann wechsle die Hand
+hd-slow-tendon-glide|Langsames Fingergleiten|Beginne mit gestreckten Fingern;Beuge zum Haken, dann zur ganzen Faust, Schritt für Schritt;Öffne langsam und wiederhole
+hd-forearm-towel-twist|Unterarmdrehung mit Handtuch|Halte ein gerolltes Handtuch mit beiden Händen;Drehe in entgegengesetzte Richtungen wie beim Auswringen;Lasse sanft nach und kehre die Richtung um
+hd-thumb-base-stretch|Dehnung des Daumenballens|Lege den Daumen quer in die Handfläche;Umschließe ihn sanft mit den Fingern;Neige das Handgelenk sanft nach außen und halte
+lg-seated-ankle-alphabet|Knöchel-Alphabet|Setze dich und hebe einen Fuß leicht an;Zeichne die Buchstaben des Alphabets mit den Zehen;Halte die Bewegungen klein, dann wechsle
+lg-step-heel-drop|Fersensenken an der Stufe|Stehe auf einer niedrigen Stufe und halte dich am Geländer;Lass die Fersen langsam unter die Stufe sinken;Komm hoch und wiederhole sanft
+lg-standing-quad-chair|Stehende Oberschenkeldehnung mit Stuhl|Halte dich zur Balance an einem Stuhl;Beuge ein Knie und halte den Knöchel hinter dir;Halte die Knie nah beieinander, halte, dann wechsle
+lg-soft-ball-foot-roll|Fußrollen mit weichem Ball|Setze dich mit einem weichen Ball unter einem Fuß;Rolle langsam von der Ferse zu den Zehen;Nutze leichten Druck und atme, dann wechsle
+lg-bent-knee-calf-wall|Wadendehnung mit gebeugtem Knie|Stehe vor einer Wand, ein Fuß zurück;Beuge das hintere Knie leicht, Ferse unten;Lehne dich sanft hinein und halte, dann wechsle
+lg-seated-march|Sitzendes Marschieren|Sitze aufrecht am Stuhlrand;Hebe die Knie nacheinander wie beim Marschieren;Halte einen gleichmäßigen, leichten Rhythmus
+fl-reach-fold-slow-flow|Langsames Strecken und Vorbeugen|Atme ein und strecke beide Arme über den Kopf;Atme aus und beuge dich mit weichen Knien nach vorn;Rolle langsam Wirbel für Wirbel hoch
+fl-catcow-child-flow|Katze-Kuh zur Kindhaltung|Beginne im Vierfüßlerstand und fließe durch Katze-Kuh;Setze dich zurück in die Kindhaltung;Komm langsam zurück in den Vierfüßlerstand
+fl-lunge-open-twist-flow|Ausfallschritt-Drehfluss|Gehe in einen bequemen Ausfallschritt;Stütze eine Hand ab und drehe die Brust auf;Komm zurück und wechsle die Seite
+fl-wide-squat-sway|Schwingen in weiter Kniebeuge|Stehe mit weit auseinander stehenden Füßen, Zehen nach außen;Gehe in eine bequeme Kniebeuge;Schwinge sanft von Seite zu Seite
+fl-bridge-lower-flow|Brücke und Absenken im Fluss|Liege auf dem Rücken mit angewinkelten Knien;Hebe die Hüfte langsam in eine Brücke;Senke dich Wirbel für Wirbel ab
+fl-body-scan-rest|Ruhe mit Körperscan|Liege auf dem Rücken, Arme entspannt neben dem Körper;Wandere mit der Aufmerksamkeit langsam vom Kopf zu den Zehen;Lass jeden Bereich mit einem langen Ausatmen weich werden
 `
 };
