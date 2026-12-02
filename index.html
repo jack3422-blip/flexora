@@ -264,6 +264,8 @@
     .topbar.hdr { flex-direction: column; align-items: stretch; gap: 4px; padding: 14px 18px 6px; position: relative; }
     .hdr-tools { justify-content: flex-end; direction: ltr; }
     .hdr-tools .lang-wrap { margin-right: auto; }
+    .disc { margin: 22px 4px 110px; padding: 12px 14px; border-radius: 14px; font-size: 11.5px; line-height: 1.5; color: var(--muted, #6b7f82); background: rgba(47,111,117,.07); text-align: center; }
+    .hdr-brand .tag { font-size: 13px; letter-spacing: .01em; }
     .hdr-brand { text-align: center; padding: 6px 0 10px; }
     .hdr-tools .icon-btn, .hdr-tools .lang-toggle { height: 38px; background: rgba(255,255,255,.55); border: 1px solid rgba(47,111,117,.18); backdrop-filter: blur(6px); display:inline-flex; align-items:center; justify-content:center; gap:6px; color: var(--text); }
     .hdr-tools .icon-btn { width: 38px; padding:0; }
@@ -310,7 +312,7 @@
           <button class="icon-btn" onclick="go('progress')" aria-label="Progress"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 2 2 2 0-3-1-5 1-8z"/></svg></button>
           <button class="icon-btn" onclick="openRem()" aria-label="Reminders"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg></button>
         </div>
-        <div class="hdr-brand"><div class="wm">Flexora</div><div class="tag" id="heroTag">Physiotherapy &amp; Stretching</div></div>
+        <div class="hdr-brand"><div class="wm">Flexora</div><div class="tag" id="heroTag">Stretching &amp; Physiotherapy Exercises</div></div>
       </div>
       <div class="content">
         <div class="hero" id="heroCard">
@@ -336,6 +338,7 @@
         </div>
         <div class="sec"><span id="secRoutines"></span> <a href="#" onclick="go('library');return false" id="seeAll"></a></div>
         <div class="list" id="homeList"></div>
+        <div class="disc"></div>
       </div>
     </div>
 
@@ -357,6 +360,7 @@
         <div class="filters" id="libDur"></div>
         <div class="filters" id="libArea" style="display:none;flex-wrap:wrap;overflow:visible"></div>
         <div class="list" id="libList"></div>
+        <div class="disc"></div>
       </div>
     </div>
 
@@ -852,6 +856,7 @@ function poseSVG(key) { return FIG.svg(key); }
       document.getElementById('modeE').textContent = LBL('exercises');
       document.getElementById('modeF').textContent = LBL('favorites');
       document.getElementById('heroTag').textContent = LBL('tagline');
+      document.querySelectorAll('.disc').forEach(function(e){ e.textContent = LBL('disc'); });
       renderRem();
       renderHome(); renderLibrary(); renderProgress();
     }
@@ -907,7 +912,8 @@ function poseSVG(key) { return FIG.svg(key); }
       myRoutineBar:{en:'My routine',he:'השגרה האישית',ar:'روتيني',ru:'Моя программа',es:'Mi rutina',fr:'Ma routine',de:'Meine Routine'},
       openIt:{en:'Open',he:'פתח',ar:'فتح',ru:'Открыть',es:'Abrir',fr:'Ouvrir',de:'Öffnen'},
       exercises:{en:'Exercises',he:'תרגילים',ar:'تمارين',ru:'Упражнения',es:'Ejercicios',fr:'Exercices',de:'Übungen'},
-      tagline:{en:'Physiotherapy & Stretching',he:'פיזיותרפיה ומתיחות',ar:'علاج طبيعي وتمدد',ru:'Физиотерапия и растяжка',es:'Fisioterapia y estiramientos',fr:'Physiothérapie et étirements',de:'Physiotherapie & Dehnen'},
+      tagline:{en:'Stretching & Physiotherapy Exercises',he:'תרגילי מתיחות ופיזיותרפיה',ar:'تمارين التمدد والعلاج الطبيعي',ru:'Упражнения на растяжку и физиотерапия',es:'Ejercicios de estiramiento y fisioterapia',fr:"Exercices d'étirement et de physiothérapie",de:'Dehn- und Physiotherapie-Übungen'},
+      disc:{en:'Flexora is not a substitute for medical advice. We are not doctors or licensed physiotherapists. The exercises are for general flexibility and mobility. If you have an injury, pain or a medical condition, talk to a doctor or physiotherapist before you start. Stop right away if you feel sharp pain, numbness or dizziness. You use the app at your own risk.',he:'Flexora אינה תחליף לייעוץ רפואי. אנחנו לא רופאים ולא פיזיותרפיסטים מוסמכים. התרגילים מיועדים לשיפור כללי של גמישות ותנועתיות. אם יש לך פציעה, כאב או מצב רפואי, התייעץ עם רופא או פיזיותרפיסט לפני שתתחיל. עצור מיד אם מופיע כאב חד, נימול או סחרחורת. השימוש באפליקציה באחריותך בלבד.',ar:'Flexora ليست بديلاً عن الاستشارة الطبية. نحن لسنا أطباء ولا أخصائيي علاج طبيعي مرخصين. التمارين مخصصة للمرونة والحركة العامة. إذا كانت لديك إصابة أو ألم أو حالة طبية، استشر طبيباً أو أخصائي علاج طبيعي قبل البدء. توقف فوراً عند الشعور بألم حاد أو خدر أو دوار. استخدامك للتطبيق على مسؤوليتك.',ru:'Flexora не заменяет консультацию врача. Мы не врачи и не лицензированные физиотерапевты. Упражнения предназначены для общей гибкости и подвижности. При травме, боли или заболевании проконсультируйтесь с врачом или физиотерапевтом перед началом. Сразу остановитесь при резкой боли, онемении или головокружении. Вы используете приложение на свой риск.',es:'Flexora no sustituye el consejo médico. No somos médicos ni fisioterapeutas colegiados. Los ejercicios son para la flexibilidad y movilidad general. Si tienes una lesión, dolor o una condición médica, consulta a un médico o fisioterapeuta antes de empezar. Detente de inmediato si sientes dolor agudo, entumecimiento o mareo. Usas la aplicación bajo tu propia responsabilidad.',fr:"Flexora ne remplace pas un avis médical. Nous ne sommes ni médecins ni physiothérapeutes diplômés. Les exercices visent la souplesse et la mobilité générales. En cas de blessure, de douleur ou de problème de santé, consultez un médecin ou un physiothérapeute avant de commencer. Arrêtez immédiatement en cas de douleur vive, d'engourdissement ou de vertige. Vous utilisez l'application à vos propres risques.",de:'Flexora ersetzt keine ärztliche Beratung. Wir sind weder Ärzte noch zugelassene Physiotherapeuten. Die Übungen dienen der allgemeinen Beweglichkeit. Bei Verletzungen, Schmerzen oder Vorerkrankungen sprich vor dem Start mit einem Arzt oder Physiotherapeuten. Höre sofort auf bei stechendem Schmerz, Taubheit oder Schwindel. Du nutzt die App auf eigene Gefahr.'},
       remTitle:{en:'Workout reminders',he:'תזכורות לאימון',ar:'تذكيرات التمرين',ru:'Напоминания о тренировке',es:'Recordatorios de entrenamiento',fr:"Rappels d'entraînement",de:'Trainingserinnerungen'},
       remOn:{en:'Reminders on',he:'תזכורות פעילות',ar:'تفعيل التذكيرات',ru:'Напоминания включены',es:'Recordatorios activados',fr:'Rappels activés',de:'Erinnerungen an'},
       remAdd:{en:'Add time',he:'הוסף שעה',ar:'إضافة وقت',ru:'Добавить',es:'Añadir hora',fr:"Ajouter l'heure",de:'Zeit hinzufügen'},
