@@ -487,10 +487,8 @@
 const FIG = (() => {
   const L = { sp: 23, hd: 17, th: 37, sh: 36, ft: 14, ua: 26, fa: 24, hn: 8 };
   const ST = { t: 90, s: 90, f: 0, u: 90, a: 90, h: 90 };
-  const C = {
-    skin: '#e8b99f', skinF: '#c99a82', cloth: '#1c1c23', clothF: '#121217', edge: '#3a3a47',
-    hair: '#3b2a23', mat: '#2a2a32'
-  };
+  const C = {"skin": "#f3cbb3", "skinF": "#dba98f", "cloth": "#5b21b6", "clothF": "#4a1a96", "edge": "#3a3a47", "top": "#f472b6", "hair": "#6b3f2e", "mat": "#3b2a55"};
+  const SHADE = true;
   const pt = (p, len, deg) => { const r = deg * Math.PI / 180; return [p[0] + len * Math.cos(r), p[1] + len * Math.sin(r)]; };
   const f1 = n => Math.round(n * 10) / 10;
 
@@ -505,7 +503,7 @@ const FIG = (() => {
     const st = stroke ? ` stroke="${stroke}" stroke-width=".6"` : '';
     let o = `<path d="M${q(a, r1, 1)} L${q(b, r2, 1)} L${q(b, r2, -1)} L${q(a, r1, -1)}Z" fill="${fill}"${st}/>` +
       `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${r1}" fill="${fill}"${st}/><circle cx="${f1(b[0])}" cy="${f1(b[1])}" r="${r2}" fill="${fill}"${st}/>`;
-    if (shade === true) {
+    if (shade === true || SHADE) {
       // soft volume: light band on the lit side, darker band on the shadow side
       const hl = (p, r) => `${f1(p[0] - nx * r * .52)} ${f1(p[1] - ny * r * .52)}`;
       const sd = (p, r) => `${f1(p[0] + nx * r * .62)} ${f1(p[1] + ny * r * .62)}`;
@@ -539,42 +537,13 @@ const FIG = (() => {
     const seg = (t0, t1, r0, r1, fill, shade) => capsule(at(t0), at(t1), r0, r1, fill, null, shade);
     return seg(0, .3, w(0), w(.3), C.cloth, true) +
       seg(.28, .56, w(.28) - .6, w(.56) - 1.4, C.skin, true) +       // bare midriff, tapers to the waist
-      seg(.54, 1, w(.6) + 1.2, w(.95), C.cloth, true);               // sports top
+      seg(.54, 1, w(.6) + 1.2, w(.95), C.top||C.cloth, true);               // sports top
   }
   function head(J, rot, sway) {
-    const sw = f1((sway || 0) * 14);
-    const sk = C.skin, hr = C.hair;
-    return `<g transform="translate(${f1(J.head[0])} ${f1(J.head[1])}) rotate(${f1(rot)})">` +
-      // ponytail (behind the head)
-      `<g transform="rotate(${sw} -6 -5)"><path d="M-6 -5 C-18 -6 -23 5 -18.5 16" stroke="${hr}" stroke-width="5.4" fill="none" stroke-linecap="round"/>` +
-      `<path d="M-7 -5 C-17 -5.5 -20.5 3 -17.5 12.5" stroke="#7a5543" stroke-opacity=".5" stroke-width="1.1" fill="none" stroke-linecap="round"/>` +
-      `<ellipse cx="-6.2" cy="-5.6" rx="2.2" ry="2.4" fill="#2a1d17"/></g>` +
-      // face profile: forehead, brow, nose bridge, tip, lips, chin, jaw
-      `<path d="M3.4 -9 C7 -8.6 8.4 -5.8 8 -3.2 C7.8 -2.2 8.6 -0.6 9.8 1 C10.9 2.3 11.9 3 11.6 3.9 C11.3 4.6 10.2 4.5 9.2 4.4 C8.7 4.5 8.6 5 8.9 5.5 C9.2 5.9 8.9 6.2 8.5 6.3 C8.9 6.7 9 7.3 8.6 7.7 C8.7 8.4 8.2 9.6 6.8 10.2 C4.6 11 0.6 10.6 -2.6 8.6 C-6.6 6 -9 2.2 -8.4 -2.6 C-7.8 -7 -3.2 -9.6 3.4 -9Z" fill="${sk}"/>` +
-      // cheek and jaw shading
-      `<path d="M-1.4 8.8 C2.4 10.2 6 9.6 7.8 8.4 C5 10.6 0.6 10.8 -1.4 8.8Z" fill="#a8705a" opacity=".35"/>` +
-      `<ellipse cx="3.4" cy="4.4" rx="1.9" ry="1.2" fill="#e58e86" opacity=".3"/>` +
-      // nose: nostril, tip highlight and under-nose shadow
-      `<path d="M9.2 3.7 Q10.3 4.2 11 3.6" stroke="#8a4f43" stroke-width=".55" fill="none" stroke-linecap="round"/>` +
-      `<ellipse cx="10.4" cy="2.4" rx=".7" ry=".5" fill="#fff" opacity=".35"/>` +
-      `<path d="M8.6 -1.6 C9.2 0 9.8 1.2 10.8 2.4" stroke="#b97d68" stroke-opacity=".5" stroke-width=".5" fill="none"/>` +
-      // lips
-      `<path d="M8.9 5.5 C8.2 5.7 7 5.8 6 5.6" stroke="#9c4a47" stroke-width=".7" fill="none" stroke-linecap="round"/>` +
-      `<path d="M8.9 5.5 C9.5 5.9 9.2 6.2 8.5 6.3 C7.6 6.8 6.8 6.8 6.2 6.4" fill="#c9605f" opacity=".85"/>` +
-      // hair cap and hairline
-      `<path d="M-8.8 3 C-10.6 -9.6 0 -12.4 6.6 -7.4 C7 -6.2 6.4 -5.4 5.6 -5.8 C2.4 -7 -0.4 -4.8 -2.4 -1.4 C-4.2 1.2 -6.4 4.4 -8.8 3Z" fill="${hr}"/>` +
-      `<path d="M-5.6 -7.2 C-2.6 -10.4 2.4 -10.6 5.2 -8.2" stroke="#7a5543" stroke-opacity=".6" stroke-width="1" fill="none" stroke-linecap="round"/>` +
-      // ear
-      `<path d="M-3.6 0 C-4.6 -1.4 -2.6 -2.6 -1.4 -1.2 C-0.4 0.4 -0.8 3 -2.2 3.6 C-3.4 3.8 -4.2 2 -3.6 0Z" fill="#d9a58b"/>` +
-      `<path d="M-2.8 0 C-2.2 -0.4 -1.8 0.6 -2 1.6" stroke="#b97d68" stroke-width=".4" fill="none"/>` +
-      // brow, eye (lid, white, iris, lashes)
-      `<path d="M2.6 -3.9 C4.4 -4.7 6.2 -4.5 7.4 -3.6" stroke="#4a3228" stroke-width=".7" fill="none" stroke-linecap="round"/>` +
-      `<path d="M3.2 -1.4 C4.2 -2.5 6 -2.5 7 -1.5 C6 -0.6 4.2 -0.5 3.2 -1.4Z" fill="#fff"/>` +
-      `<circle cx="5.6" cy="-1.5" r="1" fill="#4a2f22"/><circle cx="5.6" cy="-1.5" r=".48" fill="#140c08"/><circle cx="5.9" cy="-1.85" r=".24" fill="#fff"/>` +
-      `<path d="M3 -1.5 C4.2 -2.9 6.2 -2.9 7.3 -1.7" stroke="#1a0f0b" stroke-width=".65" fill="none" stroke-linecap="round"/>` +
-      `<path d="M7.3 -1.8 L8.1 -2.5 M6.7 -2.5 L7.2 -3.3" stroke="#1a0f0b" stroke-width=".4" stroke-linecap="round"/></g>`;
+    const sw = f1((sway || 0) * 14), sk = C.skin, hr = C.hair;
+    return `<g transform="translate(${f1(J.head[0])} ${f1(J.head[1])}) rotate(${f1(rot)}) scale(1)">` +
+      `<g transform="rotate(${sw} -6 -5)"><path d="M-6 -5 C-18 -6 -23 5 -18.5 16" stroke="${C.hair}" stroke-width="5.6" fill="none" stroke-linecap="round"/></g><ellipse cx="0" cy="0" rx="8.4" ry="9.4" fill="${sk}"/><ellipse cx="3.4" cy="-3.6" rx="3.6" ry="4.6" fill="#fff" opacity=".22"/><path d="M7.8 .6 Q11.4 3.6 7.6 4.6Z" fill="${sk}"/><circle cx="4.4" cy="-1.2" r="1.1" fill="#3a2a22"/><circle cx="4.7" cy="-1.5" r=".35" fill="#fff"/><path d="M4.6 6.2 Q6.4 7.4 8 6.1" stroke="#c0655f" stroke-width="1.1" fill="none" stroke-linecap="round"/><ellipse cx="3.2" cy="3.8" rx="2" ry="1.3" fill="#f08a8a" opacity=".35"/><path d="M-9 3 C-11 -10 1 -13 7.6 -7 C2.8 -7.8 -1 -4 -3 -.4 C-5 2.4 -7 4.6 -9 3Z" fill="${hr}"/>` + `</g>`;
   }
-
   const P = {};
   const def = (keys, spec) => keys.split(' ').forEach(k => P[k] = spec);
   // standing family
