@@ -296,7 +296,7 @@ window.makeFIG = function (OPT) {
     const g = grow || 0, F = [], B = [], N = 8;
     for (let i = 0; i <= N; i++) { const t = t0 + (t1 - t0) * i / N, q = at(t); F.push(vadd(q.p, vmul(q.n, prI(prof, t, 1) + g))); B.push(vsub(q.p, vmul(q.n, prI(prof, t, 2) + g))); }
     const cap = (t, sgn) => { const q = at(t), T = [q.n[1], -q.n[0]], rf = prI(prof, t, 1) + g, rb = prI(prof, t, 2) + g; return vadd(vadd(q.p, vmul(q.n, (rf - rb) / 2)), vmul(T, sgn * (rf + rb) / 2 * .8)); };
-    return crPath([...F, cap(t1, -1), ...B.reverse(), cap(t0, 1)]);
+    return crPath([...F, cap(t1, 1), ...B.reverse(), cap(t0, -1)]);
   }
   function lineAt(a, b, frontRef) {
     let n = perp(unit(vsub(b, a)));
