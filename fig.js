@@ -200,7 +200,7 @@ window.makeFIG = function (OPT) {
     MOT[k] = v.mot || (v.alias && MOT[v.alias]) || DEF;
   });
   Object.entries(window.FIG_ALIAS || {}).forEach(([k, base]) => { if (!P[k] && P[base]) { P[k] = P[base]; MOT[k] = MOT[base] || DEF; } });
-  let BR = 0;                                   // breathing 0..1 (realistic mode)
+  let BR = 0, NOFX = false;              // NOFX: small pictures skip blur filters (lists can hold hundreds)                                   // breathing 0..1 (realistic mode)
   function ang(key, e) {
     const p = P[key] || P.breath, m = MOT[key] || DEF;
     const d = (v, dv) => v + (dv || 0) * e;
@@ -416,7 +416,7 @@ window.makeFIG = function (OPT) {
     const neck = shape(partPath(lineAt(g.sh, g.headC, front), [[0, 3.6, 3.8], [.35, 3.1, 3.3], [.62, 3, 3.2]], 0, .62), cyl(g.sh, g.headC, 3.2, C.skin));
     return `<g transform="translate(0 ${f1(dy)})">` +
       `<g opacity=".93">${armS(JF, true, front)}${legS(JF, true)}</g>` + neck + torsoS(g) + (ANIME ? headA : headS)(g.headC, g.hr, e - .5) +
-      `<g filter="url(#${GPFX}AO)">${legS(JN, false)}</g><g filter="url(#${GPFX}AO)">${armS(JN, false, front)}</g></g>`;
+      `<g ${NOFX ? '' : `filter="url(#${GPFX}AO)"`}>${legS(JN, false)}</g><g ${NOFX ? '' : `filter="url(#${GPFX}AO)"`}>${armS(JN, false, front)}</g></g>`;
   }
   const BASE = {};
   const baseNH = key => BASE[key] !== undefined ? BASE[key] : (BASE[key] = lowNH(geomA(ang(key, 0))));
@@ -449,8 +449,8 @@ window.makeFIG = function (OPT) {
     let ax0 = 1e9, ax1 = -1e9, cx0 = 1e9, cx1 = -1e9;
     pts.forEach(([q, r]) => { const y = q[1] + dy + r; ax0 = Math.min(ax0, q[0] - r); ax1 = Math.max(ax1, q[0] + r); if (y > base - 5) { cx0 = Math.min(cx0, q[0] - r); cx1 = Math.max(cx1, q[0] + r); } });
     if (cx0 > cx1) { cx0 = ax0; cx1 = ax1; }
-    const shadow = `<ellipse cx="${f1((ax0 + ax1) / 2)}" cy="${f1(base)}" rx="${f1((ax1 - ax0) / 2 + 16)}" ry="6" fill="#2a1f33" opacity=".14" filter="url(#${GPFX}S)"/>` +
-      `<ellipse cx="${f1((cx0 + cx1) / 2)}" cy="${f1(base - .6)}" rx="${f1((cx1 - cx0) / 2 + 5)}" ry="2.6" fill="#1d1426" opacity=".42" filter="url(#${GPFX}S2)"/>`;
+    const shadow = `<ellipse cx="${f1((ax0 + ax1) / 2)}" cy="${f1(base)}" rx="${f1((ax1 - ax0) / 2 + 16)}" ry="6" fill="#2a1f33" opacity=".14" ${NOFX ? '' : `filter="url(#${GPFX}S)"`}/>` +
+      `<ellipse cx="${f1((cx0 + cx1) / 2)}" cy="${f1(base - .6)}" rx="${f1((cx1 - cx0) / 2 + 5)}" ry="2.6" fill="#1d1426" opacity=".42" ${NOFX ? '' : `filter="url(#${GPFX}S2)"`}/>`;
     const prop = propSVG(p, Yn);
     let figure;
     if (STYLE === 'smooth') figure = figureS(g, dy, e); else {
@@ -461,7 +461,7 @@ window.makeFIG = function (OPT) {
     figure = `<g transform="translate(0 ${f1(dy)})">` +
       `<g opacity=".92">${arm(JF, true)}${leg(JF, true)}</g>` + torso(g) +
       capsule(g.sh, g.headC, 3.8, 3.6, C.skin) + hd +
-      `<g filter="url(#${GPFX}AO)">${leg(JN, false)}</g><g filter="url(#${GPFX}AO)">${arm(JN, false)}</g></g>`;
+      `<g ${NOFX ? '' : `filter="url(#${GPFX}AO)"`}>${leg(JN, false)}</g><g ${NOFX ? '' : `filter="url(#${GPFX}AO)"`}>${arm(JN, false)}</g></g>`;
     }
     const inner = `<defs>${GD.join('')}</defs>` + shadow + (prop ? `<g opacity="${f1(pOp)}">${prop}</g>` : '') + figure;
     return `<g class="figG" transform="translate(120 160) scale(${f1(Y.s * 100) / 100}) translate(${f1(-Y.cx)} ${f1(-Y.y1)})">${inner}</g>`;
@@ -577,7 +577,8 @@ window.makeFIG = function (OPT) {
     if (!P[key] && window.fallbackPose) return window.fallbackPose(key);
     if (REAL) {
       const uid = INST + 's' + (++SID); GPFX = uid + 'g'; BR = 0;
-      return `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img">${stageR(uid)}${frameR(key, e)}</svg>`;
+      NOFX = true; const out = `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img">${stageR(uid)}${frameR(key, e)}</svg>`; NOFX = false;
+      return out;
     }
     const id = 'g' + Math.random().toString(36).slice(2, 7);
     return `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img">` +

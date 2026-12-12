@@ -485,7 +485,7 @@
 
 // ========== Realistic pose figures (articulated human, side view) ==========
 
-const FIG = makeFIG({ real: !/[?&]fx=0\b/.test(location.search) });
+const FIG = makeFIG(/[?&]fx=0\b/.test(location.search) ? {} : { real: true, style: 'smooth', anime: true });
 function poseSVG(key) { return FIG.svg(key); }
 
     window.POSE_VIDEOS = { 'forward-fold': 'videos/forward-fold.mp4', 'quad': 'videos/quad.mp4', 'chest': 'videos/chest.mp4', 'twist': 'videos/twist.mp4', 'side': 'videos/side.mp4', 'neck-roll': 'videos/neck-roll.mp4', 'reach': 'videos/reach.mp4', 'child': 'videos/child.mp4', 'shoulder-roll': 'videos/shoulder-roll.mp4', 'upperback': 'videos/upperback.mp4', 'fl-easy-pose': 'videos/fl-easy-pose.mp4', 'lg-hero-pose': 'videos/lg-hero-pose.mp4', 'calf-wall': 'videos/calf-wall.mp4', 'lg-single-leg-calf-wall': 'videos/calf-wall.mp4' };
