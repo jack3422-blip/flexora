@@ -6,7 +6,7 @@
   const SEAT = { t: 0, s: 90, f: 0 };             // seated on a chair
   const LY = { s: [180, 180], n: 180 };           // lying on the back
   const LYL = { t: 0, s: 0, f: -75 };             // lying legs straight
-  const BENT = { t: -58, s: 122, f: 0 };          // lying knee bent, foot flat
+  const BENT = { t: -48, s: 112, f: 0 };          // lying knee bent, foot flat on the mat
   const E = (k, p, mot) => { X[k] = { p, mot }; };
   const A = (k, alias, over, mot) => { X[k] = { alias, p: over || {}, mot }; };
 
@@ -25,14 +25,14 @@
   E('calf-wall', { s: [-80, -72], n: -70, N: { t: 62, s: 102, f: 0, u: -6, a: -6, h: -6 }, F: { t: 112, s: 112, f: 0 }, prop: 'wall' }, { s: [6, 6], n: 6 });
   E('soleus', { s: [-80, -72], n: -70, N: { t: 62, s: 102, f: 0, u: -6, a: -6, h: -6 }, F: { t: 106, s: 78, f: 0 }, prop: 'wall' }, { s: [5, 5], n: 5, F: { t: 6, s: -8 } });
   E('heel-drop', { ...STD, pin: 1, N: { f: 58, u: 40, a: 20, h: 20 } }, { N: { f: -58 }, F: { f: -58 } });
-  E('ankle-circles', { s: [-90, -92], n: -94, prop: 'chair', N: { t: 0, s: 0, f: -35, u: 50, a: 56, h: 30 }, F: SEAT }, { N: { f: 55 }, sym: true });
+  E('ankle-circles', { s: [-90, -92], n: -94, prop: 'chair', N: { t: 0, s: 0, f: -35, u: 50, a: 56, h: 30 }, F: SEAT }, { N: { f: 55 }, F: { f: 0 }, sym: true });
   E('calf-hold', { ...STD, pin: 1, N: { f: 60, u: 20, a: -6, h: -6 }, prop: 'wall' }, { N: { f: -5 }, F: { f: -5 } });
   A('plantar', 'butterfly', { s: [-80, -74], n: -62 }, { s: [8, 8], n: 8, N: { t: 4, u: 4 }, F: { t: 4, u: 4 } });
-  E('towel-scrunch', { s: [-90, -92], n: -94, prop: 'chair', N: { ...SEAT, u: 50, a: 56, h: 30 } }, { N: { f: 32 }, F: { f: 32 } });
+  E('towel-scrunch', { s: [-90, -92], n: -94, prop: 'chair', N: { ...SEAT, u: 50, a: 56, h: 30 } }, { N: { f: -18 }, F: { f: -18 } });
   E('ball-roll', { s: [-90, -92], n: -94, prop: 'chair', N: { t: 22, s: 80, f: 0, u: 50, a: 56, h: 30 }, F: SEAT }, { N: { t: -14, s: 8 } });
-  E('heel-slide', { ...LY, N: { ...LYL, u: 8, a: 3, h: 0 }, F: { ...LYL } }, { N: { t: -56, s: 125, f: 75 }, F: { t: 0, s: 0, f: 0 } });
+  E('heel-slide', { ...LY, N: { ...LYL, u: 8, a: 3, h: 0 }, F: { ...LYL } }, { N: { t: -62, s: 62, f: 60 }, F: { t: 0, s: 0, f: 0 } });
   E('slr', { ...LY, N: { ...LYL, u: 8, a: 3, h: 0 }, F: BENT }, { N: { t: -42, s: -42 }, F: { t: 0, s: 0, f: 0 } });
-  E('clamshell', { ...LY, N: { ...BENT, u: 8, a: 3, h: 0 } }, { N: { t: -9, s: 7 }, F: { t: 9, s: -7 } });
+  E('clamshell', { ...LY, N: { ...BENT, u: 8, a: 3, h: 0 } }, { N: { t: -9, s: -16 }, F: { t: 9, s: 16 } });
   E('wall-sit', { s: [-90, -90], n: -90, pin: 1, prop: 'wallL', N: { t: 14, s: 90, f: 0, u: 40, a: 20, h: 10 } }, { N: { t: -6, s: 4 }, F: { t: -6, s: 4 } });
 
   // ---- back ----
@@ -43,11 +43,11 @@
   E('curl-up', { ...LY, N: { ...LYL, u: 8, a: 3, h: 0 }, F: BENT }, { s: [0, 9], n: 17, N: { t: 0, s: 0, f: 0 }, F: { t: 0, s: 0, f: 0 } });
   E('open-book', { ...LY, N: { t: -100, s: 75, f: 0, u: -90, a: -90, h: -90 }, F: { t: -100, s: 75, f: 0, u: -60, a: -70, h: -70 } },
     { N: { u: -88, a: -88, h: -88 }, F: { u: 0, a: 0, h: 0 }, n: 8 });
-  A('lumbar-rot', 'supine-twist', {}, { N: { t: 22, s: -22 }, F: { t: 22, s: -22 } });
+  A('lumbar-rot', 'supine-twist', {}, { N: { t: 20, s: 14 }, F: { t: 20, s: 14 } });
   E('thoracic-ext', { s: [-90, -90], n: -92, prop: 'chair', N: { ...SEAT, u: -160, a: -28, h: -20 } }, { s: [-6, -24], n: -24, N: { u: -12, a: -10 } });
 
   // ---- hips ----
-  A('knee-opp', 'knee-chest', {}, { N: { t: -18, s: 10, u: -12, a: 8 } });
+  A('knee-opp', 'knee-chest', {}, { N: { t: -18, s: -18, u: -12, a: 8 } });
   E('fig4-seated', { s: [-90, -92], n: -94, prop: 'chair', N: { t: -18, s: 62, f: 20, u: 30, a: 60, h: 60 }, F: SEAT }, { s: [14, 16], n: 18 });
   E('sciatic-slide', { s: [-80, -70], n: -62, prop: 'chair', N: { ...SEAT, u: 50, a: 56, h: 30 } }, { s: [-10, -20], n: -48, N: { s: -88, f: -72 }, F: { s: 0, f: 0 } });
   A('hip-flexor', 'lunge', {}, null);
@@ -88,7 +88,7 @@
   // ---- dedicated figures (added to replace approximate aliases) ----
   A('easy', 'butterfly', { s: [-90, -90], n: -90 }, { s: [-4, -8], n: -6, N: { u: 4 } });
   A('hero', 'child', { s: [-90, -90], n: -90, N: { t: 19, s: 180, f: 180, u: 50, a: 14, h: 10 }, F: { u: 50, a: 14, h: 10 } }, { s: [-6, 6], n: 2, N: { u: 6 } });
-  E('march', { ...STD, pin: 1, N: { t: 0, s: 90, f: 0, u: 70, a: 30, h: 20 }, F: { u: 30, a: 10, h: 10 } }, { N: { t: -12, s: 6 }, F: { u: 8 } });
+  E('march', { ...STD, pin: 1, N: { t: 0, s: 90, f: 0, u: 70, a: 30, h: 20 }, F: { t: 90, s: 90, f: 0, u: 104, a: 96, h: 96 } }, { N: { t: -12, s: 6 }, F: { u: 8 } });
   E('donkey', { s: [-26, -26], n: -35, N: { t: 90, s: 180, f: 180, u: 90, a: 90, h: 0 }, F: { t: 172, s: -90, f: -90, u: 90, a: 90, h: 0 } }, { F: { t: -18, s: 10, f: 10 } });
 
   window.FIG_EXTRA = X;

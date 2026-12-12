@@ -115,7 +115,7 @@ window.makeFIG = function (OPT) {
   // standing family
   def('breath', { s: [-90, -90], n: -90, N: { u: 86, a: 80, h: 78 }, F: { u: 94, a: 98, h: 100 } });
   def('neck-roll', { s: [-90, -90], n: -42, N: { u: 88, a: 85, h: 85 }, F: { u: 92, a: 95, h: 95 } });
-  def('shoulder-roll', { s: [-90, -90], n: -90, N: { u: 78, a: -140, h: -150 }, F: { u: 100, a: 130, h: 120 } });
+  def('shoulder-roll', { s: [-90, -90], n: -90, N: { u: 84, a: 78, h: 76 }, F: { u: 95, a: 97, h: 99 } });   // arms hang relaxed at the sides
   def('chin', { s: [-90, -90], n: -92, N: { u: 28, a: -112, h: -90 }, F: { u: 94, a: 98, h: 100 } });
   def('reach', { s: [-90, -92], n: -95, N: { u: -84, a: -86, h: -86 }, F: { u: -88, a: -90, h: -90 } });
   def('side', { s: [-96, -116], n: -128, N: { u: -138, a: -152, h: -158 }, F: { u: -128, a: -146, h: -152 } });
@@ -149,7 +149,7 @@ window.makeFIG = function (OPT) {
   def('savasana', { ...LY, N: { t: 0, s: 0, f: -75, u: 8, a: 3, h: 0 }, F: { t: 0, s: 0, f: -85, u: 10, a: 5, h: 0 } });
   def('legs-wall', { ...LY, N: { t: -90, s: -90, f: 150, u: 6, a: 0, h: 0 }, F: { t: -90, s: -90, f: 150, u: 8, a: 2, h: 0 }, prop: 'wall' });
   def('happy', { ...LY, N: { t: -150, s: -100, f: 175, u: -70, a: -95, h: -100 }, F: { t: -154, s: -104, f: 175, u: -66, a: -92, h: -100 } });
-  def('supine-twist', { ...LY, N: { t: -48, s: 48, f: 0, u: 18, a: 6, h: 0 }, F: { t: -42, s: 52, f: 0, u: 24, a: 10, h: 0 } });
+  def('supine-twist', { ...LY, N: { t: -48, s: 112, f: 0, u: 18, a: 6, h: 0 }, F: { t: -44, s: 116, f: 0, u: 24, a: 10, h: 0 } });
   def('fig4', { ...LY, N: { t: -100, s: 12, f: -60, u: -48, a: -20, h: -10 }, F: { t: -55, s: 100, f: 0, u: -44, a: -20, h: -10 } });
   def('knee-chest', { ...LY, N: { t: -145, s: 30, f: 60, u: -30, a: 40, h: 60 }, F: { t: 0, s: 0, f: -78, u: 12, a: 6, h: 0 } });
   def('both-knees', { ...LY, N: { t: -145, s: 30, f: 60, u: -30, a: 40, h: 60 }, F: { t: -148, s: 28, f: 60, u: -28, a: 42, h: 60 } });
@@ -159,7 +159,7 @@ window.makeFIG = function (OPT) {
   const MOT = {
     'breath': { s: [0, -3], n: -3, N: { u: -140, a: -136, h: -134 }, F: { u: -140, a: -136, h: -134 } },
     'neck-roll': { n: -96, hr: 0 },
-    'shoulder-roll': { N: { u: 24, a: 12 }, F: { u: -20, a: -10 }, sym: true },
+    'shoulder-roll': { s: [0, -2], n: -2, N: { u: -9, a: -9, h: -9 }, F: { u: 9, a: 9, h: 9 }, sym: true },
     'chin': { n: -8, N: { a: 6 } },
     'reach': { s: [-4, -8], n: -8, N: { u: -6, a: -4 } },
     'side': { s: [12, 22], n: 32, N: { u: 28, a: 22, h: 20 }, F: { u: 30, a: 24, h: 22 } },
@@ -188,10 +188,10 @@ window.makeFIG = function (OPT) {
     'savasana': { s: [0, -3], n: 0, N: { u: 3 } },
     'legs-wall': { N: { f: -50 }, F: { f: -46 } },
     'happy': { N: { t: 12, s: 6, u: 8 }, F: { t: 12, s: 6, u: 8 } },
-    'supine-twist': { N: { t: 28, s: -28 }, F: { t: 28, s: -28 } },
+    'supine-twist': { N: { t: 20, s: 14 }, F: { t: 20, s: 14 } },
     'fig4': { N: { t: -10, u: -12, a: -6 }, F: { t: -16, u: -12, a: -6 } },
-    'knee-chest': { N: { t: -12, s: 10, u: -8, a: 6 } },
-    'both-knees': { N: { t: -12, s: 8, u: -8, a: 6 }, F: { t: -12, s: 8, u: -8, a: 6 } }
+    'knee-chest': { N: { t: -12, s: -12, u: -8, a: 6 } },
+    'both-knees': { N: { t: -12, s: -12, u: -8, a: 6 }, F: { t: -12, s: -12, u: -8, a: 6 } }
   };
 
   Object.entries(window.FIG_EXTRA || {}).forEach(([k, v]) => {
@@ -420,6 +420,32 @@ window.makeFIG = function (OPT) {
   }
   const BASE = {};
   const baseNH = key => BASE[key] !== undefined ? BASE[key] : (BASE[key] = lowNH(geomA(ang(key, 0))));
+  // floor contact: the points that rest on the floor at the start of the move stay there
+  // (a bridge lifts the hips off planted feet and shoulders; a knee hug never lifts the whole body)
+  const SUP = {};
+  const supPts = g => { const a = [[g.hip, 10.5], [g.mid, 8.5], [g.sh, 9.5], [g.headC, 10]];
+    [g.nj, g.fj].forEach(j => a.push([j.knee, 7.4], [j.ank, 4], [j.toe, 3], [j.el, 4])); return a; };
+  function support(key) {
+    if (SUP[key]) return SUP[key];
+    const pts = supPts(geomA(ang(key, 0))), s = [], arm = i => i === 7 || i === 11;   // elbows
+    let b = -1e9; pts.forEach(([q, r], i) => { if (!arm(i)) b = Math.max(b, q[1] + r); });
+    const useArms = b < baseNH(key) - 3.5;          // body held up on the elbows (forearm plank, sphinx)
+    const fl = useArms ? baseNH(key) : b, near = (i, t) => pts[i][0][1] + pts[i][1] > fl - t;
+    const torsoDown = [0, 1, 2, 3].some(i => near(i, 3.5));
+    pts.forEach(([q, r], i) => {
+      if (!useArms && arm(i)) return;
+      if (torsoDown && (i === 6 || i === 10) && !near(i - 1, 9)) return;   // lying or sitting: a toe pointing down from a raised foot is not on the mat
+      if (near(i, 3.5)) s.push(i);
+    });
+    return SUP[key] = { s, useArms };
+  }
+  function floorDy(key, g, base) {
+    if ((P[key] || {}).prop === 'chair') return 0;   // sitting: the hips stay on the seat
+    const pts = supPts(g), { s, useArms } = support(key);
+    let ys = -1e9, ya = -1e9;
+    pts.forEach(([q, r], i) => { const y = q[1] + r; if (useArms || (i !== 7 && i !== 11)) ya = Math.max(ya, y); if (s.includes(i)) ys = Math.max(ys, y); });
+    return base - Math.max(ys, ya - 14);          // a moving limb may dip into the mat a little; only a deep dip lifts the body
+  }
   function propSVG(p, Y) {
     if (p.prop === 'wall' || p.prop === 'wallL') {
       const x = p.prop === 'wall' ? Y.x1 + 1 : Y.x0 - 42, ex = p.prop === 'wall' ? x : x + 37.8;
@@ -441,7 +467,7 @@ window.makeFIG = function (OPT) {
       Y = { s: lerp(Y0.s, Yn.s, k), cx: lerp(Y0.cx, Yn.cx, k), y1: lerp(Y0.y1, Yn.y1, k) };
       base = lerp(baseNH(mo.from), base, k); pOp = k;
     }
-    const g = geomA(A), dy = base - lowNH(g);      // keep the body on the floor: no floating or sinking
+    const g = geomA(A), dy = mo && mo.k < 1 ? base - lowNH(g) : floorDy(key, g, base);      // keep the body on the floor: no floating or sinking
     const JN = { hip: g.hip, sh: g.sh, ...g.nj }, JF = { hip: g.hip, sh: g.sh, ...g.fj };
     // soft contact shadow under whatever touches the floor
     const pts = [[g.hip, 10.5], [g.mid, 8.5], [g.sh, 9.5], [g.headC, 10]];
