@@ -255,7 +255,7 @@ window.makeFIG = function (OPT) {
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     pts.forEach(([q, r]) => { x0 = Math.min(x0, q[0] - r); x1 = Math.max(x1, q[0] + r); y0 = Math.min(y0, q[1] - r); y1 = Math.max(y1, q[1] + r); });
     const w = x1 - x0, h = y1 - y0;
-    return LAYOUT[key] = { x0, x1, y0, y1, w, h, s: Math.min(1.2, 200 / w, 136 / h), cx: (x0 + x1) / 2 };
+    return LAYOUT[key] = { x0, x1, y0, y1, w, h, s: REAL ? Math.min(1.45, 212 / w, 150 / h) : Math.min(1.2, 200 / w, 136 / h), cx: (x0 + x1) / 2 };
   }
   function body(key, e) {
     MALE = isMale(key); Object.assign(C, MALE ? PAL_M : PAL_F);
@@ -330,7 +330,7 @@ window.makeFIG = function (OPT) {
     let u = perp(f); if (u[0] * (J.knee[0] - J.ank[0]) + u[1] * (J.knee[1] - J.ank[1]) < 0) u = vmul(u, -1);
     const L = (x, y) => vadd(vadd(J.ank, vmul(f, x)), vmul(u, y)), k = PR.k;
     const foot = [[-2.4, 2.6], [-3.7, .4], [-3.2, -2.9], [1.5, -3.7], [8.5, -3.3], [13.4, -2.6], [14.8, -1.2], [13.4, .3], [7.5, 1.7], [2.4, 2.9]].map(([x, y]) => L(x * k, y * k));
-    return shape(partPath(lineAt(J.hip, J.knee, f), PR.thigh, 0, 1), cyl(J.hip, J.knee, 5.4 * k, cl)) +
+    return shape(partPath(lineAt(J.hip, J.knee, f), PR.thigh, 0, 1, 0, false, true), cyl(J.hip, J.knee, 5.4 * k, cl)) +
       shape(crPath(foot), cyl(L(0, 2.6), L(0, -3.6), 7, sk)) +
       shape(partPath(lineAt(J.knee, J.ank, f), PR.shin, 0, 1, 0, true, false), cyl(J.knee, J.ank, 5.4 * k, cl)) +
       `<circle cx="${f1(J.knee[0])}" cy="${f1(J.knee[1])}" r="${f1(4.7 * k)}" fill="${cyl(J.knee, J.ank, 5.4 * k, cl)}"/>`;
