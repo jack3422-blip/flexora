@@ -255,7 +255,7 @@ window.makeFIG = function (OPT) {
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     pts.forEach(([q, r]) => { x0 = Math.min(x0, q[0] - r); x1 = Math.max(x1, q[0] + r); y0 = Math.min(y0, q[1] - r); y1 = Math.max(y1, q[1] + r); });
     const w = x1 - x0, h = y1 - y0;
-    return LAYOUT[key] = { x0, x1, y0, y1, w, h, s: REAL ? Math.min(1.45, 212 / w, 150 / h) : Math.min(1.2, 200 / w, 136 / h), cx: (x0 + x1) / 2 };
+    return LAYOUT[key] = { x0, x1, y0, y1, w, h, s: REAL ? Math.min(1.35, 210 / w, 140 / h) : Math.min(1.2, 200 / w, 136 / h), cx: (x0 + x1) / 2 };
   }
   function body(key, e) {
     MALE = isMale(key); Object.assign(C, MALE ? PAL_M : PAL_F);
@@ -372,7 +372,7 @@ window.makeFIG = function (OPT) {
       `<path d="M4.2 -1.7 Q5.6 -2.6 7 -1.6 Q5.6 -1 4.2 -1.7Z" fill="#2a1c17"/><circle cx="5.7" cy="-1.85" r=".35" fill="#fff" opacity=".8"/>` +
       `<path d="M3.6 -3.9 Q5.6 -5 7.7 -4" stroke="${mix(hair, '#000000', .25)}" stroke-width="${MALE ? 1.2 : .9}" fill="none" stroke-linecap="round"/>` +
       `<path d="M8.6 3.4 Q9.1 3.9 8.7 4.3" stroke="#a65a52" stroke-width=".8" fill="none" stroke-linecap="round"/>` +
-      (MALE ? '' : `<ellipse cx="5.2" cy="2.2" rx="1.8" ry="1.1" fill="#e89a8a" opacity=".25"/>`) +
+      (MALE ? '' : `<ellipse cx="5.2" cy="2.2" rx="1.8" ry="1.1" fill="#e89a8a" opacity=".14"/>`) +
       `<path d="${hairD}" fill="url(#${hr})"/></g>`;
   }
   function figureS(g, dy, e) {
