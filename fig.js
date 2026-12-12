@@ -292,11 +292,11 @@ window.makeFIG = function (OPT) {
     return prof[prof.length - 1][k];
   }
   // outline along at(t) -> { p, n } (n = front side), profile rows [t, front radius, back radius]
-  function partPath(at, prof, t0, t1, grow) {
+  function partPath(at, prof, t0, t1, grow, rA, rB) {
     const g = grow || 0, F = [], B = [], N = 8;
     for (let i = 0; i <= N; i++) { const t = t0 + (t1 - t0) * i / N, q = at(t); F.push(vadd(q.p, vmul(q.n, prI(prof, t, 1) + g))); B.push(vsub(q.p, vmul(q.n, prI(prof, t, 2) + g))); }
-    const cap = (t, sgn) => { const q = at(t), T = [q.n[1], -q.n[0]], rf = prI(prof, t, 1) + g, rb = prI(prof, t, 2) + g; return vadd(vadd(q.p, vmul(q.n, (rf - rb) / 2)), vmul(T, sgn * (rf + rb) / 2 * .8)); };
-    return crPath([...F, cap(t1, 1), ...B.reverse(), cap(t0, -1)]);
+    const cap = (t, sgn, round) => { const q = at(t), T = [q.n[1], -q.n[0]], rf = prI(prof, t, 1) + g, rb = prI(prof, t, 2) + g; return vadd(vadd(q.p, vmul(q.n, (rf - rb) / 2)), vmul(T, sgn * (rf + rb) / 2 * (round === false ? .05 : .8))); };
+    return crPath([...F, cap(t1, 1, rB), ...B.reverse(), cap(t0, -1, rA)]);
   }
   function lineAt(a, b, frontRef) {
     let n = perp(unit(vsub(b, a)));
@@ -312,8 +312,8 @@ window.makeFIG = function (OPT) {
     };
   }
   const PROF = {
-    F: { torso: [[0, 9, 10.4], [.14, 8.6, 11.6], [.3, 7.4, 8.6], [.42, 6.6, 7.2], [.56, 7, 7.2], [.7, 9.4, 7.8], [.82, 9.2, 8], [.93, 7.2, 7.6], [1, 5.4, 5.8]],
-      thigh: [[0, 8, 8.6], [.25, 7.6, 8], [.55, 6.4, 6.2], [.85, 5.2, 4.9], [1, 4.8, 4.6]],
+    F: { torso: [[0, 9, 10], [.14, 8.6, 10.8], [.3, 7.4, 8.6], [.42, 6.7, 7.3], [.56, 7, 7.3], [.7, 9.2, 7.9], [.82, 9, 8.2], [.93, 7.8, 7.9], [1, 6.6, 6.8]],
+      thigh: [[0, 8, 9.2], [.25, 7.6, 8.2], [.55, 6.4, 6.2], [.85, 5.2, 4.9], [1, 4.8, 4.6]],
       shin: [[0, 4.7, 4.5], [.12, 4.2, 5.4], [.3, 3.9, 5.8], [.55, 3.3, 4.1], [.85, 2.6, 2.8], [1, 2.5, 2.7]],
       upper: [[0, 4.3, 4.3], [.15, 4.2, 4.1], [.45, 3.5, 3.4], [.8, 2.9, 2.8], [1, 2.8, 2.8]],
       fore: [[0, 2.8, 2.8], [.25, 3, 2.9], [.7, 2.3, 2.2], [1, 1.9, 1.9]], k: 1 },
@@ -330,10 +330,10 @@ window.makeFIG = function (OPT) {
     let u = perp(f); if (u[0] * (J.knee[0] - J.ank[0]) + u[1] * (J.knee[1] - J.ank[1]) < 0) u = vmul(u, -1);
     const L = (x, y) => vadd(vadd(J.ank, vmul(f, x)), vmul(u, y)), k = PR.k;
     const foot = [[-2.4, 2.6], [-3.7, .4], [-3.2, -2.9], [1.5, -3.7], [8.5, -3.3], [13.4, -2.6], [14.8, -1.2], [13.4, .3], [7.5, 1.7], [2.4, 2.9]].map(([x, y]) => L(x * k, y * k));
-    return shape(partPath(lineAt(J.hip, J.knee, f), PR.thigh, 0, 1), cyl(J.hip, J.knee, 6.4 * k, cl)) +
+    return shape(partPath(lineAt(J.hip, J.knee, f), PR.thigh, 0, 1), cyl(J.hip, J.knee, 5.4 * k, cl)) +
       shape(crPath(foot), cyl(L(0, 2.6), L(0, -3.6), 7, sk)) +
-      shape(partPath(lineAt(J.knee, J.ank, f), PR.shin, 0, 1), cyl(J.knee, J.ank, 4.2 * k, cl)) +
-      `<circle cx="${f1(J.knee[0])}" cy="${f1(J.knee[1])}" r="${f1(4.7 * k)}" fill="${cyl(J.knee, J.ank, 4.2 * k, cl)}"/>`;
+      shape(partPath(lineAt(J.knee, J.ank, f), PR.shin, 0, 1, 0, true, false), cyl(J.knee, J.ank, 5.4 * k, cl)) +
+      `<circle cx="${f1(J.knee[0])}" cy="${f1(J.knee[1])}" r="${f1(4.7 * k)}" fill="${cyl(J.knee, J.ank, 5.4 * k, cl)}"/>`;
   }
   function armS(J, far, front) {
     const sk = far ? C.skinF : C.skin, PR = PROF[MALE ? 'M' : 'F'], k = PR.k;
@@ -349,9 +349,9 @@ window.makeFIG = function (OPT) {
   function torsoS(g) {
     const at = spineAt(g), PR = PROF[MALE ? 'M' : 'F'], P = PR.torso;
     const sk = cyl(g.hip, g.sh, 8.6, C.skin), cl = cyl(g.hip, g.sh, 8.6, C.cloth), tp = cyl(g.hip, g.sh, 8.6, C.top || C.cloth);
-    if (MALE) return shape(partPath(at, P, 0, .38, .2), cl) + shape(partPath(at, P, .3, 1, .1), tp) +
+    if (MALE) return shape(partPath(at, P, 0, .38, .2, true, false), cl) + shape(partPath(at, P, .3, 1, .1, false, true), tp) +
       `<path d="M${f1(at(.34).p[0] + at(.34).n[0] * 8.9)} ${f1(at(.34).p[1] + at(.34).n[1] * 8.9)} L${f1(at(.34).p[0] - at(.34).n[0] * 9.1)} ${f1(at(.34).p[1] - at(.34).n[1] * 9.1)}" stroke="#000" stroke-opacity=".35" stroke-width=".8"/>`;
-    return shape(partPath(at, P, 0, 1), sk) + shape(partPath(at, P, 0, .4, .2), cl) + shape(partPath(at, P, .55, 1, .15), tp) +
+    return shape(partPath(at, P, 0, 1), sk) + shape(partPath(at, P, 0, .4, .2, true, false), cl) + shape(partPath(at, P, .55, 1, .15, false, true), tp) +
       `<path d="M${f1(at(.4).p[0] + at(.4).n[0] * 7.1)} ${f1(at(.4).p[1] + at(.4).n[1] * 7.1)} L${f1(at(.4).p[0] - at(.4).n[0] * 7.6)} ${f1(at(.4).p[1] - at(.4).n[1] * 7.6)}" stroke="#3a3a46" stroke-width="1.1" stroke-linecap="round"/>`;
   }
   function headS(c, rot, sway) {
