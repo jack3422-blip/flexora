@@ -27,6 +27,12 @@
     ul { padding-inline-start: 20px; font-size: 14px; color: #36504f; line-height: 1.6; }
     .note { font-size: 13px; color: #5a7472; margin-top: 8px; }
     a { color: #22706b; font-weight: 700; }
+    .duo { position: relative; }
+    .duo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #ece9ee; }
+    .duo .b { animation: duo 6.4s infinite; }
+    .duo .breath { position: absolute; inset: 0; animation: br 4.6s ease-in-out infinite; }
+    @keyframes duo { 0% { opacity: 0 } 22% { opacity: 1 } 66% { opacity: 1 } 90% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes br { 50% { transform: scale(1.012) translateY(-1px) } }
   </style>
 </head>
 <body>
@@ -52,7 +58,12 @@
   <div class="card new"><div class="lbl"><span>אחרי: חוזר בעדינות להתחלה</span><span class="tag">אחרי</span></div><div class="stage"><video id="vNew" src="videos/loop/reach.mp4" autoplay loop muted playsinline></video></div></div>
   <div class="note">הסרטון רץ קדימה ואז אחורה, כך שאין קפיצה בין סוף להתחלה. אותו סרטון, בלי לייצר שום דבר חדש.</div>
 
-  <h2>3. לנסות באפליקציה עצמה</h2>
+  <h2>3. תמונה אמיתית לכל תנוחה</h2>
+  <div class="card new"><div class="lbl"><span>שתי תמונות של הדמות, עם מעבר רך</span><span class="tag">אפשרות</span></div>
+    <div class="stage duo"><div class="breath"><img class="a" src="videos/stills/reach-a.jpg" alt=""><img class="b" src="videos/stills/reach-b.jpg" alt=""></div></div></div>
+  <div class="note">זה הכיוון שבחרת ב-2 בדצמבר. נראה הכי אמיתי, אבל בתנועות גדולות רואים "רוח" של הידיים בזמן המעבר. כל 1,100 התרגילים בנויים על 94 תנוחות בסיס, ו-40 מהן מכסות כ-70% מהתרגילים. כלומר מספיק לייצר ב-Gemini תמונה לכל תנוחת בסיס, לא לכל תרגיל.</div>
+
+  <h2>4. לנסות באפליקציה עצמה</h2>
   <div class="note"><a href="index.html">פתיחת האפליקציה עם השינוי</a> (גרסת ניסיון, לא הגרסה שהבודקים רואים).</div>
 
   <script src="exercises.js"></script>
