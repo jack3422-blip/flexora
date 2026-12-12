@@ -33,7 +33,7 @@ window.makeFIG = function (OPT) {
   }
   function capsule(a, b, r1, r2, fill, stroke, shade) {
     const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
-    if (REAL) { fill = cyl(a, b, Math.max(r1, r2), fill); shade = false; }
+    if (REAL) { fill = cyl(a, b, (r1 + r2) / 2, fill); shade = false; }
     const q = (p, r, s) => `${f1(p[0] + s * nx * r)} ${f1(p[1] + s * ny * r)}`;
     const st = stroke ? ` stroke="${stroke}" stroke-width=".6"` : '';
     let o = `<path d="M${q(a, r1, 1)} L${q(b, r2, 1)} L${q(b, r2, -1)} L${q(a, r1, -1)}Z" fill="${fill}"${st}/>` +
@@ -370,14 +370,28 @@ window.makeFIG = function (OPT) {
     if (REAL) return playReal(el, key);
     playSvg(el, key);
   }
+  const REAL_SVG_OF = el => { const v = el.querySelector(':scope > svg'); return v && v.querySelector('.figHost') ? v : null; };
   function playReal(el, key) {
     stop();
     if (!P[key]) { el.innerHTML = svg(key); prevKey = null; return; }
     const uid = 'r' + (++SID); GPFX = uid + 'g';
-    const morph = prevKey && P[prevKey] && prevKey !== key && isMale(prevKey) === isMale(key) ? { from: prevKey, e0: prevE, k: 0 } : null;
+    // similar poses glide into each other; very different ones (standing -> lying) cross-fade instead
+    let morph = null;
+    if (prevKey && P[prevKey] && prevKey !== key && isMale(prevKey) === isMale(key)) {
+      const A0 = ang(prevKey, prevE), A1 = ang(key, 0), L0 = layout(prevKey), L1 = layout(key);
+      const far = Math.abs(wrapDeg(A1.sp[0] - A0.sp[0])) + Math.abs(wrapDeg(A1.sp[1] - A0.sp[1])) > 70 || Math.abs(L1.s / L0.s - 1) > .25;
+      if (!far) morph = { from: prevKey, e0: prevE, k: 0 };
+    }
+    const oldSvg = REAL_SVG_OF(el);
     el.innerHTML = `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" style="overflow:visible">${stageR(uid)}<g class="figHost"></g></svg>`;
     const host = el.querySelector('.figHost'), svgEl = el.firstChild;
-    if (!morph) { svgEl.style.opacity = 0; svgEl.style.transition = 'opacity .45s'; requestAnimationFrame(() => requestAnimationFrame(() => svgEl.style.opacity = 1)); }
+    if (!morph && oldSvg) {
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      oldSvg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s;opacity:1';
+      el.appendChild(oldSvg);
+      requestAnimationFrame(() => requestAnimationFrame(() => { oldSvg.style.opacity = 0; }));
+      setTimeout(() => oldSvg.remove(), 600);
+    } else if (!morph) { svgEl.style.opacity = 0; svgEl.style.transition = 'opacity .45s'; requestAnimationFrame(() => requestAnimationFrame(() => svgEl.style.opacity = 1)); }
     const m = MOT[key] || DEF, T = m.sym ? 7000 : 6400, MT = 900;
     let acc = 0, macc = 0, bacc = 0, last = performance.now();
     const tick = now => {

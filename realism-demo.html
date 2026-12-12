@@ -80,7 +80,11 @@
       e.target.textContent = paused ? 'המשך' : 'עצירה';
       if (paused) clearTimeout(timer); else timer = setTimeout(next, 6000);
     };
-    show();
+    if (/[?&]grid=1/.test(location.search)) {
+      document.body.innerHTML = '<div id="g" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>';
+      const keys = SEQ.concat(['bk-twist-chair', 'neck-seated-cat', 'sh-puppy', 'neck-lying-bend', 'sh-wall-dog', 'bk-sphinx']);
+      keys.forEach(k => [0, 1].forEach(e => { const c = document.createElement('div'); c.className = 'stage'; c.innerHTML = NEW.svg(k, e); c.title = k; document.getElementById('g').appendChild(c); }));
+    } else show();
     const VIDS = [['reach', 'הושטה למעלה'], ['quad', 'מתיחת ירך קדמית'], ['forward-fold', 'כפיפה קדימה'], ['twist', 'סיבוב בישיבה']];
     let vi = 0;
     document.getElementById('vidBtn').onclick = () => {
