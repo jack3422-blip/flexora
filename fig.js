@@ -27,8 +27,10 @@ window.makeFIG = function (OPT) {
     const hi = dark ? mix(fill, '#9a9aa6', .34) : mix(fill, '#fff7f0', .3);
     const lo = dark ? mix(fill, '#000000', .55) : mix(fill, '#5a2e22', .32);
     GD.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f1(m[0] + nx * r)}" y1="${f1(m[1] + ny * r)}" x2="${f1(m[0] - nx * r)}" y2="${f1(m[1] - ny * r)}">` +
-      `<stop offset="0" stop-color="${mix(fill, hi, .5)}"/><stop offset=".2" stop-color="${hi}"/><stop offset=".48" stop-color="${fill}"/>` +
-      `<stop offset=".82" stop-color="${mix(fill, lo, .6)}"/><stop offset="1" stop-color="${lo}"/></linearGradient>`);
+      (RIM ? `<stop offset="0" stop-color="${mix(fill, hi, .6)}"/><stop offset=".16" stop-color="${hi}"/><stop offset=".42" stop-color="${fill}"/>` +
+        `<stop offset=".74" stop-color="${mix(fill, lo, .75)}"/><stop offset=".9" stop-color="${lo}"/><stop offset="1" stop-color="${mix(fill, '#c9d4ff', dark ? .42 : .3)}"/></linearGradient>`
+      : `<stop offset="0" stop-color="${mix(fill, hi, .5)}"/><stop offset=".2" stop-color="${hi}"/><stop offset=".48" stop-color="${fill}"/>` +
+        `<stop offset=".82" stop-color="${mix(fill, lo, .6)}"/><stop offset="1" stop-color="${lo}"/></linearGradient>`));
     return `url(#${id})`;
   }
   function capsule(a, b, r1, r2, fill, stroke, shade) {
@@ -271,6 +273,116 @@ window.makeFIG = function (OPT) {
       capsule(g.sh, g.headC, 3.8, 3.6, C.skin) + head({ head: g.headC }, g.hr, e - 0.5) +
       leg(JN, false) + arm(JN, false) + '</g>';
   }
+  // ===== smooth, anatomical figure (OPT.style === 'smooth'): one continuous outline per body part =====
+  const STYLE = OPT.style || 'caps', RIM = !!OPT.rim;
+  const vadd = (a, b) => [a[0] + b[0], a[1] + b[1]], vsub = (a, b) => [a[0] - b[0], a[1] - b[1]], vmul = (a, k) => [a[0] * k, a[1] * k];
+  const unit = a => { const l = Math.hypot(a[0], a[1]) || 1; return [a[0] / l, a[1] / l]; };
+  const perp = d => [-d[1], d[0]];
+  function crPath(P) {                       // smooth closed curve through the points
+    const n = P.length; let s = `M${f1(P[0][0])} ${f1(P[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+      s += `C${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])} ${f1(p2[1])}`;
+    }
+    return s + 'Z';
+  }
+  function prI(prof, t, k) {
+    if (t <= prof[0][0]) return prof[0][k];
+    for (let i = 1; i < prof.length; i++) if (t <= prof[i][0]) { const a = prof[i - 1], b = prof[i], u = (t - a[0]) / (b[0] - a[0] || 1); return a[k] + (b[k] - a[k]) * u; }
+    return prof[prof.length - 1][k];
+  }
+  // outline along at(t) -> { p, n } (n = front side), profile rows [t, front radius, back radius]
+  function partPath(at, prof, t0, t1, grow) {
+    const g = grow || 0, F = [], B = [], N = 8;
+    for (let i = 0; i <= N; i++) { const t = t0 + (t1 - t0) * i / N, q = at(t); F.push(vadd(q.p, vmul(q.n, prI(prof, t, 1) + g))); B.push(vsub(q.p, vmul(q.n, prI(prof, t, 2) + g))); }
+    const cap = (t, sgn) => { const q = at(t), T = [q.n[1], -q.n[0]], rf = prI(prof, t, 1) + g, rb = prI(prof, t, 2) + g; return vadd(vadd(q.p, vmul(q.n, (rf - rb) / 2)), vmul(T, sgn * (rf + rb) / 2 * .8)); };
+    return crPath([...F, cap(t1, -1), ...B.reverse(), cap(t0, 1)]);
+  }
+  function lineAt(a, b, frontRef) {
+    let n = perp(unit(vsub(b, a)));
+    if (frontRef && n[0] * frontRef[0] + n[1] * frontRef[1] < 0) n = vmul(n, -1);
+    return t => ({ p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], n });
+  }
+  function spineAt(g) {
+    const c = vsub(vmul(g.mid, 2), vmul(vadd(g.hip, g.sh), .5));
+    return t => {
+      const u = 1 - t, p = vadd(vadd(vmul(g.hip, u * u), vmul(c, 2 * t * u)), vmul(g.sh, t * t));
+      const d = vadd(vmul(vsub(c, g.hip), 2 * u), vmul(vsub(g.sh, c), 2 * t));
+      return { p, n: perp(unit(d)) };
+    };
+  }
+  const PROF = {
+    F: { torso: [[0, 9, 10.4], [.14, 8.6, 11.6], [.3, 7.4, 8.6], [.42, 6.6, 7.2], [.56, 7, 7.2], [.7, 9.4, 7.8], [.82, 9.2, 8], [.93, 7.2, 7.6], [1, 5.4, 5.8]],
+      thigh: [[0, 8, 8.6], [.25, 7.6, 8], [.55, 6.4, 6.2], [.85, 5.2, 4.9], [1, 4.8, 4.6]],
+      shin: [[0, 4.7, 4.5], [.12, 4.2, 5.4], [.3, 3.9, 5.8], [.55, 3.3, 4.1], [.85, 2.6, 2.8], [1, 2.5, 2.7]],
+      upper: [[0, 4.3, 4.3], [.15, 4.2, 4.1], [.45, 3.5, 3.4], [.8, 2.9, 2.8], [1, 2.8, 2.8]],
+      fore: [[0, 2.8, 2.8], [.25, 3, 2.9], [.7, 2.3, 2.2], [1, 1.9, 1.9]], k: 1 },
+    M: { torso: [[0, 9.2, 10.2], [.14, 9, 10.6], [.32, 8.6, 8.8], [.5, 8.8, 8.6], [.72, 10.2, 9.4], [.86, 9.6, 9.4], [1, 6.2, 6.6]],
+      thigh: [[0, 8.6, 9], [.25, 8.2, 8.4], [.55, 7, 6.8], [.85, 5.6, 5.3], [1, 5.2, 5]],
+      shin: [[0, 5.1, 4.9], [.12, 4.6, 6], [.3, 4.3, 6.4], [.55, 3.6, 4.5], [.85, 2.9, 3.1], [1, 2.8, 3]],
+      upper: [[0, 5, 5], [.15, 5, 4.8], [.45, 4.3, 4], [.8, 3.4, 3.3], [1, 3.2, 3.2]],
+      fore: [[0, 3.2, 3.2], [.25, 3.5, 3.4], [.7, 2.7, 2.6], [1, 2.2, 2.2]], k: 1.06 }
+  };
+  const shape = (d, fill, extra) => `<path d="${d}" fill="${fill}"${extra || ''}/>`;
+  function legS(J, far) {
+    const cl = far ? C.clothF : C.cloth, sk = far ? C.skinF : C.skin, PR = PROF[MALE ? 'M' : 'F'];
+    const f = unit(vsub(J.toe, J.ank));
+    let u = perp(f); if (u[0] * (J.knee[0] - J.ank[0]) + u[1] * (J.knee[1] - J.ank[1]) < 0) u = vmul(u, -1);
+    const L = (x, y) => vadd(vadd(J.ank, vmul(f, x)), vmul(u, y)), k = PR.k;
+    const foot = [[-2.4, 2.6], [-3.7, .4], [-3.2, -2.9], [1.5, -3.7], [8.5, -3.3], [13.4, -2.6], [14.8, -1.2], [13.4, .3], [7.5, 1.7], [2.4, 2.9]].map(([x, y]) => L(x * k, y * k));
+    return shape(partPath(lineAt(J.hip, J.knee, f), PR.thigh, 0, 1), cyl(J.hip, J.knee, 6.4 * k, cl)) +
+      shape(crPath(foot), cyl(L(0, 2.6), L(0, -3.6), 7, sk)) +
+      shape(partPath(lineAt(J.knee, J.ank, f), PR.shin, 0, 1), cyl(J.knee, J.ank, 4.2 * k, cl)) +
+      `<circle cx="${f1(J.knee[0])}" cy="${f1(J.knee[1])}" r="${f1(4.7 * k)}" fill="${cyl(J.knee, J.ank, 4.2 * k, cl)}"/>`;
+  }
+  function armS(J, far, front) {
+    const sk = far ? C.skinF : C.skin, PR = PROF[MALE ? 'M' : 'F'], k = PR.k;
+    const h = unit(vsub(J.hand, J.wr)), w = perp(h), H = (x, y) => vadd(vadd(J.wr, vmul(h, x)), vmul(w, y));
+    const hand = [[-.5, 1.9], [3, 2.4], [6.8, 2.1], [9.6, 1], [10, -.3], [8.2, -1.6], [3.2, -2], [-.5, -1.8]].map(([x, y]) => H(x * k, y * k));
+    const th0 = H(1.2, 1.6), th1 = vadd(J.wr, vadd(vmul(h, 4.6), vmul(w, 3.4)));
+    return shape(partPath(lineAt(J.sh, J.el, front), PR.upper, 0, 1), cyl(J.sh, J.el, 3.6 * k, sk)) +
+      shape(partPath(lineAt(J.el, J.wr, front), PR.fore, 0, 1), cyl(J.el, J.wr, 2.6 * k, sk)) +
+      `<circle cx="${f1(J.el[0])}" cy="${f1(J.el[1])}" r="${f1(2.85 * k)}" fill="${cyl(J.el, J.wr, 2.6 * k, sk)}"/>` +
+      shape(crPath(hand), cyl(J.wr, J.hand, 2.2 * k, sk)) +
+      shape(partPath(lineAt(th0, th1), [[0, 1.2, 1.2], [1, .9, .9]], 0, 1), sk);
+  }
+  function torsoS(g) {
+    const at = spineAt(g), PR = PROF[MALE ? 'M' : 'F'], P = PR.torso;
+    const sk = cyl(g.hip, g.sh, 8.6, C.skin), cl = cyl(g.hip, g.sh, 8.6, C.cloth), tp = cyl(g.hip, g.sh, 8.6, C.top || C.cloth);
+    if (MALE) return shape(partPath(at, P, 0, .38, .2), cl) + shape(partPath(at, P, .3, 1, .1), tp) +
+      `<path d="M${f1(at(.34).p[0] + at(.34).n[0] * 8.9)} ${f1(at(.34).p[1] + at(.34).n[1] * 8.9)} L${f1(at(.34).p[0] - at(.34).n[0] * 9.1)} ${f1(at(.34).p[1] - at(.34).n[1] * 9.1)}" stroke="#000" stroke-opacity=".35" stroke-width=".8"/>`;
+    return shape(partPath(at, P, 0, 1), sk) + shape(partPath(at, P, 0, .4, .2), cl) + shape(partPath(at, P, .55, 1, .15), tp) +
+      `<path d="M${f1(at(.4).p[0] + at(.4).n[0] * 7.1)} ${f1(at(.4).p[1] + at(.4).n[1] * 7.1)} L${f1(at(.4).p[0] - at(.4).n[0] * 7.6)} ${f1(at(.4).p[1] - at(.4).n[1] * 7.6)}" stroke="#3a3a46" stroke-width="1.1" stroke-linecap="round"/>`;
+  }
+  function headS(c, rot, sway) {
+    const sk = C.skin, hair = C.hair, sw = f1((sway || 0) * 12);
+    const hg = GPFX + (GID++), sh = GPFX + (GID++), hr = GPFX + (GID++);
+    GD.push(`<radialGradient id="${sh}" cx="62%" cy="38%" r="70%"><stop offset=".35" stop-color="#fff2ea" stop-opacity=".25"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6b3324" stop-opacity=".4"/></radialGradient>` +
+      `<linearGradient id="${hr}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(hair, '#ffffff', .18)}"/><stop offset=".5" stop-color="${hair}"/><stop offset="1" stop-color="${mix(hair, '#000000', .35)}"/></linearGradient>`);
+    const face = MALE
+      ? 'M-8.2 2 C-9.6 -6.2 -3.2 -11 3 -9.8 C6.6 -9 8.2 -5.8 8.4 -2.6 L8.3 -1.4 C9.2 -.2 10.6 1 10.3 1.9 C10 2.6 9 2.7 8.8 3 C9.2 3.5 9.2 4 8.7 4.3 C9.1 4.7 9.1 5.3 8.6 5.7 C8.6 7.4 8 8.6 6.4 9.3 C4.2 10 1.6 9.4 -.6 8.2 C-4.2 6.8 -7.6 5.2 -8.2 2Z'
+      : 'M-8 2 C-9.5 -6 -3 -11 3 -9.6 C6.5 -8.8 8 -5.5 8.2 -2.6 L8.1 -1.4 C9 -.2 10.4 1 10.1 1.8 C9.8 2.5 8.8 2.6 8.6 2.9 C9 3.4 9 3.9 8.5 4.2 C8.9 4.6 8.9 5.2 8.4 5.6 C8.3 7 7.6 8 6 8.6 C4 9.3 1.5 8.6 -.5 7.6 C-4 6.5 -7.4 5 -8 2Z';
+    const hairD = MALE
+      ? 'M-8.6 1.6 C-10.4 -7.6 -1.6 -12.6 4.6 -10.6 C7.4 -9.7 8.4 -7.6 7.6 -6.3 C4.4 -7.4 1.2 -7 -1 -5.6 C-2.8 -4.2 -3.2 -1.6 -4.8 .8 C-6 1.6 -7.6 2 -8.6 1.6Z'
+      : 'M-8.7 3.2 C-10.8 -7 -2.2 -12.8 4.6 -10.2 C7.2 -9.2 8 -7.2 7.4 -6 C4 -7.6 .2 -6.6 -2 -4.6 C-3.6 -3 -3.4 .4 -5 2.8 C-6 4 -7.6 4.2 -8.7 3.2Z';
+    const tail = MALE ? '' : `<g transform="rotate(${sw} -8 -6)"><path d="M-7.6 -7.8 C-13 -8 -16.8 -3 -16 4.6 C-15.6 9 -14 12.6 -12.6 15.2 C-13.4 10.4 -12.6 6 -11.4 2.4 C-10.4 -.6 -9.2 -3.2 -7.4 -4.6Z" fill="url(#${hr})"/><ellipse cx="-8" cy="-6.4" rx="1.4" ry="1.9" fill="#1b1b22"/></g>`;
+    return `<g transform="translate(${f1(c[0])} ${f1(c[1])}) rotate(${f1(rot)})">` + tail +
+      `<path d="${face}" fill="${sk}"/><path d="${face}" fill="url(#${sh})"/>` +
+      `<ellipse cx="-1.2" cy=".8" rx="1.7" ry="2.5" fill="${C.skinF}"/><path d="M-1.6 -.4 Q-.6 .8 -1.4 2" stroke="#b07e66" stroke-width=".5" fill="none"/>` +
+      `<path d="M4.2 -1.7 Q5.6 -2.6 7 -1.6 Q5.6 -1 4.2 -1.7Z" fill="#2a1c17"/><circle cx="5.7" cy="-1.85" r=".35" fill="#fff" opacity=".8"/>` +
+      `<path d="M3.6 -3.9 Q5.6 -5 7.7 -4" stroke="${mix(hair, '#000000', .25)}" stroke-width="${MALE ? 1.2 : .9}" fill="none" stroke-linecap="round"/>` +
+      `<path d="M8.6 3.4 Q9.1 3.9 8.7 4.3" stroke="#a65a52" stroke-width=".8" fill="none" stroke-linecap="round"/>` +
+      (MALE ? '' : `<ellipse cx="5.2" cy="2.2" rx="1.8" ry="1.1" fill="#e89a8a" opacity=".25"/>`) +
+      `<path d="${hairD}" fill="url(#${hr})"/></g>`;
+  }
+  function figureS(g, dy, e) {
+    const JN = { hip: g.hip, sh: g.sh, ...g.nj }, JF = { hip: g.hip, sh: g.sh, ...g.fj };
+    const front = spineAt(g)(.85).n;
+    const neck = shape(partPath(lineAt(g.sh, g.headC, front), [[0, 3.6, 3.8], [.35, 3.1, 3.3], [.62, 3, 3.2]], 0, .62), cyl(g.sh, g.headC, 3.2, C.skin));
+    return `<g transform="translate(0 ${f1(dy)})">` +
+      `<g opacity=".93">${armS(JF, true, front)}${legS(JF, true)}</g>` + neck + torsoS(g) + headS(g.headC, g.hr, e - .5) +
+      `<g filter="url(#${GPFX}AO)">${legS(JN, false)}</g><g filter="url(#${GPFX}AO)">${armS(JN, false, front)}</g></g>`;
+  }
   const BASE = {};
   const baseNH = key => BASE[key] !== undefined ? BASE[key] : (BASE[key] = lowNH(geomA(ang(key, 0))));
   function propSVG(p, Y) {
@@ -305,14 +417,17 @@ window.makeFIG = function (OPT) {
     const shadow = `<ellipse cx="${f1((ax0 + ax1) / 2)}" cy="${f1(base)}" rx="${f1((ax1 - ax0) / 2 + 16)}" ry="6" fill="#2a1f33" opacity=".14" filter="url(#${GPFX}S)"/>` +
       `<ellipse cx="${f1((cx0 + cx1) / 2)}" cy="${f1(base - .6)}" rx="${f1((cx1 - cx0) / 2 + 5)}" ry="2.6" fill="#1d1426" opacity=".42" filter="url(#${GPFX}S2)"/>`;
     const prop = propSVG(p, Yn);
+    let figure;
+    if (STYLE === 'smooth') figure = figureS(g, dy, e); else {
     let hd = head({ head: g.headC }, g.hr, e - 0.5);
     const fid = GPFX + (GID++);
     GD.push(`<radialGradient id="${fid}" cx="38%" cy="30%" r="75%"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6b3324" stop-opacity=".38"/></radialGradient>`);
     hd = hd.replace(/(<ellipse cx="0" cy="0" rx="(8\.\d)" ry="(9\.\d)" fill="[^"]+"\/>)/, (m0, a, rx, ry) => `${a}<ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="url(#${fid})"/>`);
-    const figure = `<g transform="translate(0 ${f1(dy)})">` +
+    figure = `<g transform="translate(0 ${f1(dy)})">` +
       `<g opacity=".92">${arm(JF, true)}${leg(JF, true)}</g>` + torso(g) +
       capsule(g.sh, g.headC, 3.8, 3.6, C.skin) + hd +
       `<g filter="url(#${GPFX}AO)">${leg(JN, false)}</g><g filter="url(#${GPFX}AO)">${arm(JN, false)}</g></g>`;
+    }
     const inner = `<defs>${GD.join('')}</defs>` + shadow + (prop ? `<g opacity="${f1(pOp)}">${prop}</g>` : '') + figure;
     return `<g class="figG" transform="translate(120 160) scale(${f1(Y.s * 100) / 100}) translate(${f1(-Y.cx)} ${f1(-Y.y1)})">${inner}</g>`;
   }
