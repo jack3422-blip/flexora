@@ -1,6 +1,7 @@
 /* Exercise figure engine (articulated human, side view). Used by index.html and realism-demo.html. */
 window.makeFIG = function (OPT) {
   OPT = OPT || {}; const REAL = !!OPT.real;
+  const INST = 'f' + Math.random().toString(36).slice(2, 6);   // keeps ids unique when several figures share a page
   const L = { sp: 23, hd: 17, th: 37, sh: 36, ft: 14, ua: 26, fa: 24, hn: 8 };
   const ST = { t: 90, s: 90, f: 0, u: 90, a: 90, h: 90 };
   const C = {"skin": "#f3cbb3", "skinF": "#dba98f", "cloth": "#15151b", "clothF": "#0d0d12", "edge": "#3a3a47", "top": "#1e1e26", "hair": "#6b3f2e", "mat": "#3b2a55"};
@@ -521,7 +522,7 @@ window.makeFIG = function (OPT) {
   function playReal(el, key) {
     stop();
     if (!P[key]) { el.innerHTML = svg(key); prevKey = null; return; }
-    const uid = 'r' + (++SID); GPFX = uid + 'g';
+    const uid = INST + 'r' + (++SID); GPFX = uid + 'g';
     // similar poses glide into each other; very different ones (standing -> lying) cross-fade instead
     let morph = null;
     if (prevKey && P[prevKey] && prevKey !== key && isMale(prevKey) === isMale(key)) {
@@ -573,7 +574,7 @@ window.makeFIG = function (OPT) {
   function svg(key, e = 0) {
     if (!P[key] && window.fallbackPose) return window.fallbackPose(key);
     if (REAL) {
-      const uid = 's' + (++SID); GPFX = uid + 'g'; BR = 0;
+      const uid = INST + 's' + (++SID); GPFX = uid + 'g'; BR = 0;
       return `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img">${stageR(uid)}${frameR(key, e)}</svg>`;
     }
     const id = 'g' + Math.random().toString(36).slice(2, 7);
