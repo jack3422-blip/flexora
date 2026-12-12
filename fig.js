@@ -116,14 +116,14 @@ window.makeFIG = function (OPT) {
   def('breath', { s: [-90, -90], n: -90, N: { u: 86, a: 80, h: 78 }, F: { u: 94, a: 98, h: 100 } });
   def('neck-roll', { s: [-90, -90], n: -42, N: { u: 88, a: 85, h: 85 }, F: { u: 92, a: 95, h: 95 } });
   def('shoulder-roll', { s: [-90, -90], n: -90, N: { u: 84, a: 78, h: 76 }, F: { u: 95, a: 97, h: 99 } });   // arms hang relaxed at the sides
-  def('chin', { s: [-90, -90], n: -92, N: { u: 28, a: -112, h: -90 }, F: { u: 94, a: 98, h: 100 } });
+  def('chin', { s: [-90, -90], n: -92, N: { u: 86, a: 80, h: 78 }, F: { u: 94, a: 98, h: 100 } });   // arms relaxed, the head moves
   def('reach', { s: [-90, -92], n: -95, N: { u: -84, a: -86, h: -86 }, F: { u: -88, a: -90, h: -90 } });
-  def('side', { s: [-96, -116], n: -128, N: { u: -138, a: -152, h: -158 }, F: { u: -128, a: -146, h: -152 } });
+  def('side', { s: [-90, -92], n: -92, N: { u: -100, a: -104, h: -106 }, F: { u: 96, a: 98, h: 100 } });   // tall, one arm reaching overhead (a side bend cannot be seen from the side)
   def('chest', { s: [-90, -98], n: -102, hr: -25, N: { u: 108, a: 112, h: 118 }, F: { u: 104, a: 110, h: 116 } });
   def('cactus', { s: [-90, -95], n: -92, N: { u: 168, a: -88, h: -88 }, F: { u: 176, a: -84, h: -84 } });
   def('blade', { s: [-90, -94], n: -92, N: { u: 128, a: 42, h: 40 }, F: { u: 122, a: 46, h: 44 } });
-  def('upperback', { s: [-90, -98], n: -94, N: { u: -160, a: -28, h: -20 }, F: { u: -150, a: -34, h: -25 } });
-  def('quad', { s: [-90, -90], n: -90, N: { t: 92, s: -106, f: -150, u: 100, a: 84, h: 80 }, F: { u: -35, a: -22, h: -22 } });
+  def('upperback', { s: [-90, -98], n: -94, N: { u: -46, a: 179, h: 170 }, F: { u: -40, a: 176, h: 168 } });   // hands behind the head, elbows up
+  def('quad', { s: [-90, -90], n: -90, N: { t: 92, s: -100, f: -160, u: 115, a: 87, h: 80 }, F: { u: -35, a: -22, h: -22 } });   // near hand holds the ankle behind
   def('side-neck', { s: [-90, -90], n: -64, N: { u: 48, a: -118, h: -100 }, F: { u: 94, a: 98, h: 100 } });
   def('trap', { s: [-90, -88], n: -45, N: { u: 22, a: -140, h: -110 }, F: { u: 94, a: 98, h: 100 } });
   def('doorway', { s: [-86, -80], n: -84, N: { t: 62, s: 100, f: 0, u: 4, a: -90, h: -90 }, F: { t: 112, s: 90, f: 0, u: 90, a: 90, h: 90 }, prop: 'door' });
@@ -133,8 +133,8 @@ window.makeFIG = function (OPT) {
   // seated
   def('twist', { s: [-90, -92], n: -94, N: { t: -55, s: 78, f: 0, u: 40, a: -62, h: -60 }, F: { t: 0, s: 0, f: -80, u: 118, a: 106, h: 100 } });
   def('catcow', { s: [-85, -100], n: -106, N: { t: 0, s: 90, f: 0, u: 50, a: 56, h: 30 }, F: { t: 0, s: 90, f: 0, u: 52, a: 58, h: 30 }, prop: 'chair' });
-  def('seated-fold', { s: [-42, -18], n: 12, N: { t: 0, s: 0, f: -80, u: 22, a: 14, h: 0 }, F: { t: 0, s: 0, f: -82, u: 24, a: 16, h: 0 } });
-  def('butterfly', { s: [-62, -46], n: -36, N: { t: 12, s: 178, f: -25, u: 112, a: 140, h: 150 }, F: { t: 22, s: 176, f: -25, u: 110, a: 138, h: 150 } });
+  def('seated-fold', { s: [-62, -42], n: -24, N: { t: 0, s: 0, f: -80, u: 22, a: 14, h: 0 }, F: { t: 0, s: 0, f: -82, u: 24, a: 16, h: 0 } });
+  def('butterfly', { s: [-74, -80], n: -78, N: { t: -14, s: 154, f: 10, u: 83, a: 99, h: 110 }, F: { t: -10, s: 158, f: 10, u: 86, a: 102, h: 112 } });   // sitting on the floor, knees open, hands on the feet
   // floor (kneeling / all fours)
   def('child', { s: [-3, 8], n: 72, N: { t: 19, s: 180, f: 180, u: 5, a: 3, h: 3 }, F: { u: 8, a: 6, h: 6 } });
   def('lunge', { s: [-90, -90], n: -92, N: { t: 0, s: 90, f: 0, u: -80, a: -85, h: -85 }, F: { t: 100, s: 178, f: 178, u: -86, a: -90, h: -90 } });
@@ -151,8 +151,8 @@ window.makeFIG = function (OPT) {
   def('happy', { ...LY, N: { t: -150, s: -100, f: 175, u: -70, a: -95, h: -100 }, F: { t: -154, s: -104, f: 175, u: -66, a: -92, h: -100 } });
   def('supine-twist', { ...LY, N: { t: -48, s: 112, f: 0, u: 18, a: 6, h: 0 }, F: { t: -44, s: 116, f: 0, u: 24, a: 10, h: 0 } });
   def('fig4', { ...LY, N: { t: -100, s: 12, f: -60, u: -48, a: -20, h: -10 }, F: { t: -55, s: 100, f: 0, u: -44, a: -20, h: -10 } });
-  def('knee-chest', { ...LY, N: { t: -145, s: 30, f: 60, u: -30, a: 40, h: 60 }, F: { t: 0, s: 0, f: -78, u: 12, a: 6, h: 0 } });
-  def('both-knees', { ...LY, N: { t: -145, s: 30, f: 60, u: -30, a: 40, h: 60 }, F: { t: -148, s: 28, f: 60, u: -28, a: 42, h: 60 } });
+  def('knee-chest', { ...LY, N: { t: -130, s: -14, f: -60, u: -12, a: -88, h: -20 }, F: { t: 0, s: 0, f: -78, u: -8, a: -92, h: -24 } });   // both hands wrap the shin just below the knee
+  def('both-knees', { ...LY, N: { t: -130, s: -14, f: -60, u: -12, a: -88, h: -20 }, F: { t: -133, s: -17, f: -62, u: -8, a: -92, h: -24 } });
 
   // ---- motion: deltas added at full amplitude (e = 0..1, or -1..1 when sym) ----
   const DEF = { s: [0, -3], n: -2, N: { u: -4, a: -4 } };
@@ -162,12 +162,12 @@ window.makeFIG = function (OPT) {
     'shoulder-roll': { s: [0, -2], n: -2, N: { u: -9, a: -9, h: -9 }, F: { u: 9, a: 9, h: 9 }, sym: true },
     'chin': { n: -8, N: { a: 6 } },
     'reach': { s: [-4, -8], n: -8, N: { u: -6, a: -4 } },
-    'side': { s: [12, 22], n: 32, N: { u: 28, a: 22, h: 20 }, F: { u: 30, a: 24, h: 22 } },
+    'side': { s: [0, -4], n: -6, N: { u: -12, a: -14, h: -14 }, F: {} },
     'chest': { s: [0, -6], n: -6, N: { u: 14, a: 10 }, F: { u: 14, a: 10 } },
     'cactus': { N: { u: 22, a: -4 }, F: { u: 14, a: -4 } },
     'blade': { N: { u: 24, a: -24, h: -24 }, F: { u: 24, a: -24, h: -24 } },
     'upperback': { s: [0, -10], n: -8, N: { u: -20 }, F: { u: -20 } },
-    'quad': { s: [-2, -4], N: { s: -12, f: -10 }, F: { u: -14, a: -10 } },
+    'quad': { s: [-2, -4], N: { t: 6, s: -6, u: 4, a: 4 }, F: { u: -14, a: -10 } },
     'side-neck': { n: 34, N: { u: 6 } },
     'trap': { n: 26, N: { u: 6 } },
     'doorway': { s: [6, 8], n: 6, N: { t: 4 }, F: { t: -4 } },
@@ -175,8 +175,8 @@ window.makeFIG = function (OPT) {
     'forward-fold': { s: [16, 14], n: 8, N: { u: 10, a: 6 }, F: { u: 10, a: 6 } },
     'twist': { s: [3, 3], n: 10, F: { u: 12, a: 10 } },
     'catcow': { s: [-14, 24], n: 38, N: { u: 4, a: 4 } },
-    'seated-fold': { s: [30, 26], n: 6, N: { u: 4, a: 8 } },
-    'butterfly': { s: [22, 20], n: 14, N: { t: 12, u: 10 }, F: { t: 10, u: 10 } },
+    'seated-fold': { s: [24, 22], n: 26, N: { u: -4, a: -2 } },
+    'butterfly': { s: [14, 12], n: 12, N: { t: 4, u: 2, a: 24, h: 20 }, F: { t: 4, u: 2, a: 24, h: 20 } },
     'child': { s: [-5, 2], n: 2, N: { u: 3 } },
     'lunge': { s: [-6, -10], n: -8, N: { u: -6 }, F: { u: -6 } },
     'runner': { s: [8, 6], n: 6, N: { t: -6 }, F: { t: -4 } },
@@ -190,8 +190,8 @@ window.makeFIG = function (OPT) {
     'happy': { N: { t: 12, s: 6, u: 8 }, F: { t: 12, s: 6, u: 8 } },
     'supine-twist': { N: { t: 20, s: 14 }, F: { t: 20, s: 14 } },
     'fig4': { N: { t: -10, u: -12, a: -6 }, F: { t: -16, u: -12, a: -6 } },
-    'knee-chest': { N: { t: -12, s: -12, u: -8, a: 6 } },
-    'both-knees': { N: { t: -12, s: -12, u: -8, a: 6 }, F: { t: -12, s: -12, u: -8, a: 6 } }
+    'knee-chest': { N: { t: -12, s: -12, u: 9, a: -12 }, F: { t: 0, s: 0, f: 0, u: 9, a: -12, h: 0 } },
+    'both-knees': { N: { t: -12, s: -12, u: 9, a: -12 }, F: { t: -12, s: -12, u: 9, a: -12 } }
   };
 
   Object.entries(window.FIG_EXTRA || {}).forEach(([k, v]) => {
