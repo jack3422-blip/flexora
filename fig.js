@@ -397,11 +397,13 @@ window.makeFIG = function (OPT) {
     return `<g transform="translate(${f1(c[0])} ${f1(c[1])}) rotate(${f1(rot)}) scale(1.12)">` + tail +
       `<path d="${face}" fill="${sk}"${o}/>` + shadeFace +
       `<path d="M-1.6 -.6 C-3 -.4 -3.2 2.6 -1.4 3 C-.6 3.2 -.2 2.2 -.4 1.2" fill="${mix(sk, '#b0604a', .2)}"${o}/>` +
+      `<g transform="translate(5.2 -.6) scale(1.3) translate(-5.2 .6)">` +
       `<path d="M3.4 -2.6 Q5.6 -3.6 7 -1.6 Q6.8 1.1 5.2 1.5 Q3.6 .6 3.4 -2.6Z" fill="#fff"/>` +
       `<ellipse cx="5.5" cy="-.4" rx="1.15" ry="1.75" fill="url(#${ir})"/><ellipse cx="5.7" cy="-.2" rx=".5" ry=".9" fill="#140c18"/>` +
       `<circle cx="5.9" cy="-1.1" r=".45" fill="#fff"/><circle cx="5.2" cy=".5" r=".22" fill="#fff"/>` +
       `<path d="M3.1 -2.8 Q5.4 -4 7.3 -1.7" stroke="${ink}" stroke-width="${MALE ? .9 : 1.1}" fill="none" stroke-linecap="round"/>` +
       (MALE ? '' : `<path d="M6.9 -1.9 L7.8 -2.5 M6.6 -2.5 L7.3 -3.3" stroke="${ink}" stroke-width=".45" stroke-linecap="round"/>`) +
+      `</g>` +
       `<path d="M3.4 -5.2 Q5.4 -6 7.2 -5" stroke="${mix(hair, '#000000', .3)}" stroke-width="${MALE ? 1.1 : .8}" fill="none" stroke-linecap="round"/>` +
       `<path d="M7.3 4.3 Q7.9 4.6 8.4 4.2" stroke="${ink}" stroke-width=".5" fill="none" stroke-linecap="round"/>` +
       (MALE ? '' : `<path d="M4.2 2.6 L4.8 2 M5.1 2.8 L5.7 2.2 M6 3 L6.6 2.4" stroke="#e07a86" stroke-width=".4" stroke-linecap="round"/>`) +
