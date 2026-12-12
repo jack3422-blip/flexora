@@ -26,20 +26,20 @@
 </head>
 <body>
   <h1>דמות חדשה לבחירה</h1>
-  <div class="sub">אותו תרגיל בשלושה סגנונות. בגדים שחורים, חצי גברים וחצי נשים, כמו שבחרת.</div>
+  <div class="sub">אותו תרגיל בכל סגנון. בגדים שחורים, חצי גברים וחצי נשים, כמו שבחרת.</div>
   <div class="bar"><span class="name" id="exName"></span><span><button class="ghost" id="pauseBtn">עצירה</button> <button id="nextBtn">התרגיל הבא</button></span></div>
   <div class="card cur"><div class="lbl"><span>היום באפליקציה</span><span class="tag">היום</span></div><div class="stage" id="s0"></div></div>
-  <div class="card"><div class="lbl"><span>גוף רך וטבעי</span><span class="tag">א</span></div><div class="stage" id="s1"></div>
+  <div class="card"><div class="lbl"><span>גוף רך וטבעי (בחרת)</span><span class="tag">א</span></div><div class="stage" id="s1"></div>
     <div class="note">קו גוף אחד רציף עם שרירים, פנים בפרופיל ושיער אמיתי יותר.</div></div>
-  <div class="card"><div class="lbl"><span>גוף רך עם תאורת סטודיו</span><span class="tag">ב</span></div><div class="stage" id="s2"></div>
-    <div class="note">כמו א, עם אור אחורי עדין שמפריד את הדמות מהרקע.</div></div>
+  <div class="card"><div class="lbl"><span>סגנון אנימה</span><span class="tag">אנימה</span></div><div class="stage" id="s2"></div>
+    <div class="note">דמות מקורית: קו מתאר כהה, צללים חדים, עיניים גדולות ושיער מעוצב.</div></div>
   <script src="exercises.js"></script>
   <script src="bank.js"></script>
   <script src="bank-loader.js"></script>
   <script src="figures.js"></script>
   <script src="fig.js"></script>
   <script>
-    const F = [makeFIG({ real: false }), makeFIG({ real: true, style: 'smooth' }), makeFIG({ real: true, style: 'smooth', rim: true })];
+    const F = [makeFIG({ real: false }), makeFIG({ real: true, style: 'smooth' }), makeFIG({ real: true, style: 'smooth', anime: true })];
     const SEQ = ['bk-wall-lean', 'bk-side-bend-stand', 'hm-ragdoll', 'lg-quad-stand', 'sh-diag-reach', 'hp-lunge-reach', 'bk-twist-chair', 'bk-sphinx', 'bk-knee-hug-single', 'neck-seated-cat'];
     const P = window.EXTRA_POSES || {};
     let i = 0, timer = 0, paused = false;

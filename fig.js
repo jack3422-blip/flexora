@@ -27,7 +27,9 @@ window.makeFIG = function (OPT) {
     const hi = dark ? mix(fill, '#9a9aa6', .34) : mix(fill, '#fff7f0', .3);
     const lo = dark ? mix(fill, '#000000', .55) : mix(fill, '#5a2e22', .32);
     GD.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f1(m[0] + nx * r)}" y1="${f1(m[1] + ny * r)}" x2="${f1(m[0] - nx * r)}" y2="${f1(m[1] - ny * r)}">` +
-      (RIM ? `<stop offset="0" stop-color="${mix(fill, hi, .6)}"/><stop offset=".16" stop-color="${hi}"/><stop offset=".42" stop-color="${fill}"/>` +
+      (ANIME ? `<stop offset="0" stop-color="${mix(fill, hi, .9)}"/><stop offset=".22" stop-color="${mix(fill, hi, .9)}"/><stop offset=".22" stop-color="${fill}"/><stop offset=".6" stop-color="${fill}"/>` +
+        `<stop offset=".6" stop-color="${mix(fill, lo, .85)}"/><stop offset="1" stop-color="${mix(fill, lo, .85)}"/></linearGradient>`
+      : RIM ? `<stop offset="0" stop-color="${mix(fill, hi, .6)}"/><stop offset=".16" stop-color="${hi}"/><stop offset=".42" stop-color="${fill}"/>` +
         `<stop offset=".74" stop-color="${mix(fill, lo, .75)}"/><stop offset=".9" stop-color="${lo}"/><stop offset="1" stop-color="${mix(fill, '#c9d4ff', dark ? .42 : .3)}"/></linearGradient>`
       : `<stop offset="0" stop-color="${mix(fill, hi, .5)}"/><stop offset=".2" stop-color="${hi}"/><stop offset=".48" stop-color="${fill}"/>` +
         `<stop offset=".82" stop-color="${mix(fill, lo, .6)}"/><stop offset="1" stop-color="${lo}"/></linearGradient>`));
@@ -274,7 +276,7 @@ window.makeFIG = function (OPT) {
       leg(JN, false) + arm(JN, false) + '</g>';
   }
   // ===== smooth, anatomical figure (OPT.style === 'smooth'): one continuous outline per body part =====
-  const STYLE = OPT.style || 'caps', RIM = !!OPT.rim;
+  const STYLE = OPT.style || 'caps', RIM = !!OPT.rim, ANIME = !!OPT.anime;
   const vadd = (a, b) => [a[0] + b[0], a[1] + b[1]], vsub = (a, b) => [a[0] - b[0], a[1] - b[1]], vmul = (a, k) => [a[0] * k, a[1] * k];
   const unit = a => { const l = Math.hypot(a[0], a[1]) || 1; return [a[0] / l, a[1] / l]; };
   const perp = d => [-d[1], d[0]];
@@ -287,9 +289,10 @@ window.makeFIG = function (OPT) {
     return s + 'Z';
   }
   function prI(prof, t, k) {
-    if (t <= prof[0][0]) return prof[0][k];
-    for (let i = 1; i < prof.length; i++) if (t <= prof[i][0]) { const a = prof[i - 1], b = prof[i], u = (t - a[0]) / (b[0] - a[0] || 1); return a[k] + (b[k] - a[k]) * u; }
-    return prof[prof.length - 1][k];
+    const W = ANIME ? .9 : 1;
+    if (t <= prof[0][0]) return prof[0][k] * W;
+    for (let i = 1; i < prof.length; i++) if (t <= prof[i][0]) { const a = prof[i - 1], b = prof[i], u = (t - a[0]) / (b[0] - a[0] || 1); return (a[k] + (b[k] - a[k]) * u) * W; }
+    return prof[prof.length - 1][k] * W;
   }
   // outline along at(t) -> { p, n } (n = front side), profile rows [t, front radius, back radius]
   function partPath(at, prof, t0, t1, grow, rA, rB) {
@@ -323,7 +326,7 @@ window.makeFIG = function (OPT) {
       upper: [[0, 5, 5], [.15, 5, 4.8], [.45, 4.3, 4], [.8, 3.4, 3.3], [1, 3.2, 3.2]],
       fore: [[0, 3.2, 3.2], [.25, 3.5, 3.4], [.7, 2.7, 2.6], [1, 2.2, 2.2]], k: 1.06 }
   };
-  const shape = (d, fill, extra) => `<path d="${d}" fill="${fill}"${extra || ''}/>`;
+  const shape = (d, fill, extra) => `<path d="${d}" fill="${fill}"${extra || (ANIME ? ' stroke="#22161c" stroke-width=".55" stroke-linejoin="round"' : '')}/>`;
   function legS(J, far) {
     const cl = far ? C.clothF : C.cloth, sk = far ? C.skinF : C.skin, PR = PROF[MALE ? 'M' : 'F'];
     const f = unit(vsub(J.toe, J.ank));
@@ -375,12 +378,41 @@ window.makeFIG = function (OPT) {
       (MALE ? '' : `<ellipse cx="5.2" cy="2.2" rx="1.8" ry="1.1" fill="#e89a8a" opacity=".14"/>`) +
       `<path d="${hairD}" fill="url(#${hr})"/></g>`;
   }
+  // ===== anime look (OPT.anime, on top of the smooth body): cel shading, ink outline, big eyes =====
+  function headA(c, rot, sway) {
+    const sk = C.skin, hair = C.hair, sw = f1((sway || 0) * 14), ink = '#22161c';
+    const hr = GPFX + (GID++), ir = GPFX + (GID++);
+    GD.push(`<linearGradient id="${hr}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(hair, '#ffffff', .12)}"/><stop offset=".55" stop-color="${mix(hair, '#ffffff', .12)}"/><stop offset=".55" stop-color="${mix(hair, '#000000', .3)}"/><stop offset="1" stop-color="${mix(hair, '#000000', .3)}"/></linearGradient>` +
+      `<linearGradient id="${ir}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b2e"/><stop offset=".55" stop-color="${MALE ? '#4a3a6e' : '#6a3e8e'}"/><stop offset="1" stop-color="${MALE ? '#7f9ad6' : '#c48ae0'}"/></linearGradient>`);
+    const o = ` stroke="${ink}" stroke-width=".6" stroke-linejoin="round"`;
+    const face = MALE
+      ? 'M-7.8 1.6 C-9.2 -6.4 -3 -10.8 2.8 -9.8 C6.8 -9 8.4 -5.6 8.4 -2.2 C8.4 -.8 8.9 .4 9.5 1.4 C9.7 1.9 8.9 2.2 8.7 2.5 C8.8 3.8 8.6 5 7.9 6.2 C6.8 7.8 4.6 8.8 2.2 8.6 C-1.6 8.2 -6.6 5.6 -7.8 1.6Z'
+      : 'M-7.6 1.5 C-9 -6.5 -3 -10.8 2.6 -9.8 C6.6 -9 8.4 -5.6 8.4 -2.2 C8.4 -.6 8.9 .6 9.4 1.6 C9.6 2.1 8.8 2.3 8.6 2.6 C8.7 3.6 8.4 4.6 7.6 5.8 C6.4 7.6 4.4 8.8 2.2 8.6 C-1.6 8.2 -6.4 5.6 -7.6 1.5Z';
+    const shadeFace = `<path d="M-7.6 1.5 C-6.4 5.6 -1.6 8.2 2.2 8.6 C3.4 8.7 4.6 8.4 5.6 7.8 C2.4 7.4 -2.6 5.6 -4.6 1.6 C-5.6 -.6 -5.8 -3.4 -5 -5.6 C-7.2 -3.8 -8 -1 -7.6 1.5Z" fill="${mix(sk, '#b0604a', .28)}"/>`;
+    const hairD = MALE
+      ? 'M-8.6 2.4 C-11 -5 -8 -11 -2 -12.2 L-.4 -14.4 L1.6 -11.8 L4.6 -13.2 L5.2 -10.6 C7.8 -9.6 9.2 -7.4 9 -5 L7.2 -6 L6.6 -3.6 L4.8 -6.6 L3.2 -4.4 L2.6 -7 C.4 -6 -1.4 -4.2 -2.4 -1.6 C-3.2 .4 -4.4 2.2 -6 3.2 Z'
+      : 'M-8.8 3.5 C-11.4 -6 -5 -12.6 2.4 -11.6 C6.8 -11 9.4 -8 9 -4.4 L7.4 -6.2 L7 -3.2 L5.2 -6.6 L3.8 -3.8 L2.8 -7.2 C.6 -6 -1.6 -4 -2.6 -1 C-3.4 1.4 -4.6 3.6 -6.2 4.6 Z';
+    const tail = MALE ? '' : `<g transform="rotate(${sw} -8 -7)"><path d="M-7.4 -8.4 C-14 -9.6 -18.6 -3 -17.6 5 C-17 10 -15 14 -12.4 18.4 C-13.8 12.4 -13.4 8 -12.2 4.2 L-10.6 6.4 C-10.8 2 -9.6 -2.2 -7.2 -4.8 Z" fill="url(#${hr})"${o}/><path d="M-9.4 -8.6 L-7.2 -9.4 L-6.6 -6.4 L-8.8 -5.8Z" fill="#c9425a"${o}/></g>`;
+    return `<g transform="translate(${f1(c[0])} ${f1(c[1])}) rotate(${f1(rot)}) scale(1.12)">` + tail +
+      `<path d="${face}" fill="${sk}"${o}/>` + shadeFace +
+      `<path d="M-1.6 -.6 C-3 -.4 -3.2 2.6 -1.4 3 C-.6 3.2 -.2 2.2 -.4 1.2" fill="${mix(sk, '#b0604a', .2)}"${o}/>` +
+      `<path d="M3.4 -2.6 Q5.6 -3.6 7 -1.6 Q6.8 1.1 5.2 1.5 Q3.6 .6 3.4 -2.6Z" fill="#fff"/>` +
+      `<ellipse cx="5.5" cy="-.4" rx="1.15" ry="1.75" fill="url(#${ir})"/><ellipse cx="5.7" cy="-.2" rx=".5" ry=".9" fill="#140c18"/>` +
+      `<circle cx="5.9" cy="-1.1" r=".45" fill="#fff"/><circle cx="5.2" cy=".5" r=".22" fill="#fff"/>` +
+      `<path d="M3.1 -2.8 Q5.4 -4 7.3 -1.7" stroke="${ink}" stroke-width="${MALE ? .9 : 1.1}" fill="none" stroke-linecap="round"/>` +
+      (MALE ? '' : `<path d="M6.9 -1.9 L7.8 -2.5 M6.6 -2.5 L7.3 -3.3" stroke="${ink}" stroke-width=".45" stroke-linecap="round"/>`) +
+      `<path d="M3.4 -5.2 Q5.4 -6 7.2 -5" stroke="${mix(hair, '#000000', .3)}" stroke-width="${MALE ? 1.1 : .8}" fill="none" stroke-linecap="round"/>` +
+      `<path d="M7.3 4.3 Q7.9 4.6 8.4 4.2" stroke="${ink}" stroke-width=".5" fill="none" stroke-linecap="round"/>` +
+      (MALE ? '' : `<path d="M4.2 2.6 L4.8 2 M5.1 2.8 L5.7 2.2 M6 3 L6.6 2.4" stroke="#e07a86" stroke-width=".4" stroke-linecap="round"/>`) +
+      `<path d="${hairD}" fill="url(#${hr})"${o}/>` +
+      `<path d="M-6.4 -5.4 Q-1 -10.6 5.4 -8.8" stroke="#fff" stroke-opacity=".35" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`;
+  }
   function figureS(g, dy, e) {
     const JN = { hip: g.hip, sh: g.sh, ...g.nj }, JF = { hip: g.hip, sh: g.sh, ...g.fj };
     const front = spineAt(g)(.85).n;
     const neck = shape(partPath(lineAt(g.sh, g.headC, front), [[0, 3.6, 3.8], [.35, 3.1, 3.3], [.62, 3, 3.2]], 0, .62), cyl(g.sh, g.headC, 3.2, C.skin));
     return `<g transform="translate(0 ${f1(dy)})">` +
-      `<g opacity=".93">${armS(JF, true, front)}${legS(JF, true)}</g>` + neck + torsoS(g) + headS(g.headC, g.hr, e - .5) +
+      `<g opacity=".93">${armS(JF, true, front)}${legS(JF, true)}</g>` + neck + torsoS(g) + (ANIME ? headA : headS)(g.headC, g.hr, e - .5) +
       `<g filter="url(#${GPFX}AO)">${legS(JN, false)}</g><g filter="url(#${GPFX}AO)">${armS(JN, false, front)}</g></g>`;
   }
   const BASE = {};
