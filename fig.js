@@ -524,9 +524,9 @@ window.makeFIG = function (OPT) {
   const build = key => wrap(key, body(key, 0));
 
   // ---- animation ----
-  let raf = 0, t0 = 0, paused = false, curVid = null, curImg = null;
-  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (curVid) curVid.pause(); if (curImg) curImg.style.animationPlayState = 'paused'; }
-  function setPaused(v) { paused = v; if (curVid) { if (v) curVid.pause(); else curVid.play().catch(() => {}); } if (curImg) curImg.style.animationPlayState = v ? 'paused' : 'running'; }
+  let raf = 0, t0 = 0, paused = false, curVid = null, curImg = null, frameTimer = 0, frameStep = null;
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (frameTimer) clearInterval(frameTimer); frameTimer = 0; frameStep = null; if (curVid) curVid.pause(); if (curImg) curImg.style.animationPlayState = 'paused'; }
+  function setPaused(v) { paused = v; if (curVid) { if (v) curVid.pause(); else curVid.play().catch(() => {}); } if (curImg) curImg.style.animationPlayState = v ? 'paused' : 'running'; if (frameStep) { if (v) { if (frameTimer) clearInterval(frameTimer); frameTimer = 0; } else if (!frameTimer) frameTimer = setInterval(frameStep, 1900); } }
   const VID = () => (window.POSE_VIDEOS || {});
   let prevKey = null, prevE = 0, prevMale = null, SID = 0;
   // in, hold (breathing), out, short rest: closer to how a person actually stretches
@@ -541,7 +541,9 @@ window.makeFIG = function (OPT) {
     if (document.getElementById('figKB')) return;
     const st = document.createElement('style'); st.id = 'figKB';
     st.textContent = '@keyframes figKB{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.2%,-1.5%)}}' +
-      '.pose-visual img.poseImg{width:100%;height:100%;object-fit:cover;display:block;animation:figKB 9s ease-in-out infinite alternate}';
+      '.pose-visual img.poseImg{width:100%;height:100%;object-fit:cover;display:block;animation:figKB 9s ease-in-out infinite alternate}' +
+      '.pose-visual .poseFrames{position:relative;width:100%;height:100%;overflow:hidden;animation:figKB 9s ease-in-out infinite alternate}' +
+      '.pose-visual .poseFrames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease-in-out}';
     document.head.appendChild(st);
   }
   function play(el, key) {
@@ -553,6 +555,24 @@ window.makeFIG = function (OPT) {
       v.onerror = () => { curVid = null; playSvg(el, key); };
       if (paused) v.pause();
       if (REAL) { prevKey = null; v.style.opacity = 0; v.style.transition = 'opacity .45s'; requestAnimationFrame(() => requestAnimationFrame(() => v.style.opacity = 1)); }
+      return;
+    }
+    const frames = (window.POSE_FRAMES || {})[key];
+    if (frames && frames.length > 1) {
+      kbStyle();
+      el.style.background = '#dcebe2';
+      el.innerHTML = `<div class="poseFrames">${frames.map(f => `<img src="${f}" alt="">`).join('')}</div>`;
+      const box = el.firstChild, imgs = [...box.children]; curImg = box;
+      const fail = () => { stop(); curImg = null; if (REAL) playReal(el, key); else playSvg(el, key); };
+      imgs.forEach(im => im.onerror = fail);
+      const seq = frames.length === 3 ? [0, 1, 2, 1] : frames.map((_, i) => i);
+      let si = 0;
+      imgs[seq[0]].style.opacity = 1;
+      frameStep = () => { const prev = seq[si]; si = (si + 1) % seq.length; imgs[prev].style.opacity = 0; imgs[seq[si]].style.opacity = 1; };
+      if (paused) box.style.animationPlayState = 'paused'; else frameTimer = setInterval(frameStep, 1900);
+      box.style.opacity = 0; box.style.transition = 'opacity .45s';
+      requestAnimationFrame(() => requestAnimationFrame(() => box.style.opacity = 1));
+      prevKey = null;
       return;
     }
     const img = (window.POSE_IMAGES || {})[key];
