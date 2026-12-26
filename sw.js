@@ -1,5 +1,5 @@
-const V = 'flexora-v23';
-const CORE = ['./', 'index.html', 'exercises.js', 'bank.js', 'bank-loader.js', 'lang-loader.js', 'lang-ar.js', 'lang-ru.js', 'lang-es.js', 'lang-fr.js', 'lang-de.js', 'figures.js', 'fig.js?v=5', 'poses-data.js?v=3', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
+const V = 'flexora-v24';
+const CORE = ['./', 'index.html', 'exercises.js', 'bank.js', 'bank-loader.js', 'lang-loader.js', 'lang-ar.js', 'lang-ru.js', 'lang-es.js', 'lang-fr.js', 'lang-de.js', 'figures.js', 'fig.js?v=6', 'poses-data.js?v=4', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

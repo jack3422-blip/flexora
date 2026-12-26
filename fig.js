@@ -525,8 +525,11 @@ window.makeFIG = function (OPT) {
 
   // ---- animation ----
   let raf = 0, t0 = 0, paused = false, curVid = null, curImg = null, frameTimer = 0, frameStep = null, playToken = 0, framesPromise = null;
-  function loadFrames() { if (window.POSE_FRAMES_AC) return Promise.resolve(true); if (!framesPromise) framesPromise = new Promise(res => { const sc = document.createElement('script'); sc.src = 'poses-frames.js?v=1'; sc.onload = () => res(!!window.POSE_FRAMES_AC); sc.onerror = () => { framesPromise = null; res(false); }; document.head.appendChild(sc); }); return framesPromise; }
-  const framesFor = key => { const ac = (window.POSE_FRAMES_AC || {})[key], b = (window.POSE_IMAGES || {})[key]; return (ac && b) ? [ac[0], b, ac[1]] : null; };
+  const loadedChunks = {};
+  function loadChunk(src) { if (!loadedChunks[src]) loadedChunks[src] = new Promise(res => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(true); sc.onerror = () => { delete loadedChunks[src]; res(false); }; document.head.appendChild(sc); }); return loadedChunks[src]; }
+  function resolveKey(key) { let k = key, guard = 0; while (guard++ < 5) { const ex = (window.FIG_EXTRA || {})[k]; if (ex && ex.alias && !(window.POSE_IMAGES || {})[k] && !VID()[k]) { k = ex.alias; continue; } const al = (window.FIG_ALIAS || {})[k]; if (al && al !== k && !(window.POSE_IMAGES || {})[k] && !VID()[k]) { k = al; continue; } break; } return k; }
+  function loadFrames(key) { const k = key ? resolveKey(key) : null; const area = k && (window.POSE_AREA || {})[k]; return loadChunk(area ? 'poses-frames-' + area + '.js?v=1' : 'poses-frames.js?v=1'); }
+  const framesFor = key => { const k = resolveKey(key); const ac = (window.POSE_FRAMES_AC || {})[k], b = (window.POSE_IMAGES || {})[k]; return (ac && b) ? [ac[0], b, ac[1]] : null; };
   function stop() { playToken++; if (raf) cancelAnimationFrame(raf); raf = 0; if (frameTimer) clearInterval(frameTimer); frameTimer = 0; frameStep = null; if (curVid) curVid.pause(); if (curImg) curImg.style.animationPlayState = 'paused'; }
   function setPaused(v) { paused = v; if (curVid) { if (v) curVid.pause(); else curVid.play().catch(() => {}); } if (curImg) curImg.style.animationPlayState = v ? 'paused' : 'running'; if (frameStep) { if (v) { if (frameTimer) clearInterval(frameTimer); frameTimer = 0; } else if (!frameTimer) frameTimer = setInterval(frameStep, 1900); } }
   const VID = () => (window.POSE_VIDEOS || {});
@@ -550,7 +553,7 @@ window.makeFIG = function (OPT) {
   }
   function play(el, key) {
     stop(); curVid = null; curImg = null;
-    const src = (REAL && window.POSE_VIDEOS_LOOP && window.POSE_VIDEOS_LOOP[key]) || VID()[key];
+    const rk = resolveKey(key); const src = (REAL && window.POSE_VIDEOS_LOOP && window.POSE_VIDEOS_LOOP[rk]) || VID()[rk];
     if (src) {
       el.innerHTML = `<video src="${src}" autoplay loop muted playsinline preload="auto"></video>`;
       const v = el.firstChild; curVid = v;
@@ -577,7 +580,7 @@ window.makeFIG = function (OPT) {
       prevKey = null;
       return;
     }
-    const img = (window.POSE_IMAGES || {})[key];
+    const img = (window.POSE_IMAGES || {})[rk];
     if (img) {
       kbStyle();
       el.style.background = '#e3ece4';
@@ -586,7 +589,7 @@ window.makeFIG = function (OPT) {
       im.onerror = () => { curImg = null; if (REAL) playReal(el, key); else playSvg(el, key); };
       if (paused) im.style.animationPlayState = 'paused';
       const tok = playToken;
-      loadFrames().then(ok => { if (ok && tok === playToken && curImg === im && framesFor(key)) play(el, key); });
+      loadFrames(key).then(ok => { if (ok && tok === playToken && curImg === im && framesFor(key)) play(el, key); });
       im.style.opacity = 0; im.style.transition = 'opacity .45s';
       requestAnimationFrame(() => requestAnimationFrame(() => im.style.opacity = 1));
       prevKey = null;
@@ -664,5 +667,5 @@ window.makeFIG = function (OPT) {
       `<ellipse cx="120" cy="158.5" rx="70" ry="4.6" fill="rgba(0,0,0,.32)"/><ellipse cx="120" cy="158" rx="40" ry="2.4" fill="rgba(0,0,0,.25)"/>` +
       wrap(key, body(key, e)) + `</svg>`;
   }
-  return { svg, play, stop, setPaused, loadFrames, keys: () => Object.keys(P) };
+  return { svg, play, stop, setPaused, loadFrames, resolveKey, keys: () => Object.keys(P) };
 };
