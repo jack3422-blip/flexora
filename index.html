@@ -479,7 +479,7 @@
   <script src="lang-fr.js"></script>
   <script src="lang-de.js"></script>
   <script src="figures.js"></script>
-  <script src="fig.js?v=6"></script>
+  <script src="fig.js?v=7"></script>
   <script src="poses-data.js?v=4"></script>
   <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
   <script>
@@ -783,7 +783,7 @@ function poseSVG(key) { return FIG.svg(key); }
       return `<svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a63"/><stop offset="1" stop-color="#6b3f8f"/></linearGradient></defs><rect width="240" height="180" fill="url(#${gid})"/><circle cx="120" cy="82" r="46" fill="rgba(255,255,255,.1)"/><g transform="translate(90 52) scale(2.5)" fill="none" stroke="#f1e8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${window.AREA_ICON[a]||window.AREA_ICON.full}</g></svg>`;
     };
     window.POSES_REF=POSES;
-    function startPose(id){ try{FIG.loadFrames()}catch(e){}const p=POSES[id];if(!p)return;current={name:p.name,area:p.area,difficulty:"beginner",duration:Math.ceil(p.time/60),poses:[id]};idx=0;go("player");loadPose();setTimeout(()=>{if(!playing)toggle();},500);}
+    function startPose(id){ try{FIG.loadFrames(id)}catch(e){}const p=POSES[id];if(!p)return;current={name:p.name,area:p.area,difficulty:"beginner",duration:Math.ceil(p.time/60),poses:[id]};idx=0;go("player");loadPose();setTimeout(()=>{if(!playing)toggle();},500);}
     function showCare(id,cb){const r=ROUTINES[id];if(!r||!(r.care||r.note)){cb();return;}
       const m=document.getElementById("careModal");document.getElementById("careTitle").textContent=routName(r);
       document.getElementById("careText").textContent=(r.note&&(r.note[lang]||r.note.en))||"";
@@ -1008,7 +1008,7 @@ function poseSVG(key) { return FIG.svg(key); }
       }
     }
 
-    function start(id){ try{FIG.loadFrames()}catch(e){}
+    function start(id){ try{FIG.loadFrames((ROUTINES[id]||store.customs[id]).poses[0])}catch(e){}
       const go2=()=>{current=ROUTINES[id]||store.customs[id]; if(!current)return;
         idx=0; go("player"); loadPose();
         setTimeout(()=>{if(!playing)toggle();},500);};
@@ -1018,6 +1018,7 @@ function poseSVG(key) { return FIG.svg(key); }
       const pid=current.poses[idx];
       const p=POSES[pid]||{emoji:"🧘",name:{en:pid,he:pid},side:{en:"Hold",he:"החזקה"},time:30,steps:{en:["Hold"],he:["החזק"]}};
       FIG.play(document.getElementById("pVisual"),pid);
+      try{const nx=current.poses[idx+1];FIG.loadFrames(pid).then(()=>{if(nx)FIG.loadFrames(nx)})}catch(e){}   // next exercise: get its movement ready
       document.getElementById("pName").textContent=poseName(p);
       document.getElementById("pSide").textContent=poseSide(p);
       document.getElementById("pSteps").innerHTML=`<strong>${t('how')}</strong><ol>${poseSteps(p).map(s=>`<li>${s}</li>`).join("")}</ol>`;

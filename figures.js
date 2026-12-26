@@ -92,4 +92,15 @@
   E('donkey', { s: [-26, -26], n: -35, N: { t: 90, s: 180, f: 180, u: 90, a: 90, h: 0 }, F: { t: 172, s: -90, f: -90, u: 90, a: 90, h: 0 } }, { F: { t: -18, s: 10, f: 10 } });
 
   window.FIG_EXTRA = X;
+
+  // ---- picture to show for exercises whose own picture shows a different movement ----
+  // (exercises in bank.js choose their picture with the last field of their line)
+  window.FIG_PICK = {
+    'wrist-flex': 'wrist-ext',        // palm up, fingers pulled back
+    'wrist-ext': 'wrist-flex',        // palm down, back of the hand pressed
+    'plantar': 'fig4-seated',         // ankle over the knee
+    'ninety': 'pigeon',               // front shin bent on the floor
+    'curl-up': 'pelvic-tilt',         // the 'curl-up' picture is a dead bug
+    'spine-wave': 'forward-fold'      // standing roll down
+  };
 })();

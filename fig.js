@@ -527,8 +527,14 @@ window.makeFIG = function (OPT) {
   let raf = 0, t0 = 0, paused = false, curVid = null, curImg = null, frameTimer = 0, frameStep = null, playToken = 0, framesPromise = null;
   const loadedChunks = {};
   function loadChunk(src) { if (!loadedChunks[src]) loadedChunks[src] = new Promise(res => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => res(true); sc.onerror = () => { delete loadedChunks[src]; res(false); }; document.head.appendChild(sc); }); return loadedChunks[src]; }
-  function resolveKey(key) { let k = key, guard = 0; while (guard++ < 5) { const ex = (window.FIG_EXTRA || {})[k]; if (ex && ex.alias && !(window.POSE_IMAGES || {})[k] && !VID()[k]) { k = ex.alias; continue; } const al = (window.FIG_ALIAS || {})[k]; if (al && al !== k && !(window.POSE_IMAGES || {})[k] && !VID()[k]) { k = al; continue; } break; } return k; }
-  function loadFrames(key) { const k = key ? resolveKey(key) : null; const area = k && (window.POSE_AREA || {})[k]; return loadChunk(area ? 'poses-frames-' + area + '.js?v=1' : 'poses-frames.js?v=1'); }
+  function resolveKey(key) { let k = (window.FIG_PICK || {})[key] || key, guard = 0; while (guard++ < 5) { const ex = (window.FIG_EXTRA || {})[k]; if (ex && ex.alias && !(window.POSE_IMAGES || {})[k] && !VID()[k]) { k = ex.alias; continue; } const al = (window.FIG_ALIAS || {})[k]; if (al && al !== k && !(window.POSE_IMAGES || {})[k] && !VID()[k]) { k = al; continue; } break; } return k; }
+  function loadFrames(key) {
+    const k = key ? resolveKey(key) : null;
+    if (k && !(window.POSE_IMAGES || {})[k]) return Promise.resolve(false);      // videos and drawn figures have no frames file
+    if (k && (window.POSE_FRAMES_AC || {})[k]) return Promise.resolve(true);
+    const area = k && (window.POSE_AREA || {})[k];
+    return loadChunk(area ? 'poses-frames-' + area + '.js?v=2' : 'poses-frames.js?v=2');
+  }
   const framesFor = key => { const k = resolveKey(key); const ac = (window.POSE_FRAMES_AC || {})[k], b = (window.POSE_IMAGES || {})[k]; return (ac && b) ? [ac[0], b, ac[1]] : null; };
   function stop() { playToken++; if (raf) cancelAnimationFrame(raf); raf = 0; if (frameTimer) clearInterval(frameTimer); frameTimer = 0; frameStep = null; if (curVid) curVid.pause(); if (curImg) curImg.style.animationPlayState = 'paused'; }
   function setPaused(v) { paused = v; if (curVid) { if (v) curVid.pause(); else curVid.play().catch(() => {}); } if (curImg) curImg.style.animationPlayState = v ? 'paused' : 'running'; if (frameStep) { if (v) { if (frameTimer) clearInterval(frameTimer); frameTimer = 0; } else if (!frameTimer) frameTimer = setInterval(frameStep, 1900); } }
@@ -589,7 +595,12 @@ window.makeFIG = function (OPT) {
       im.onerror = () => { curImg = null; if (REAL) playReal(el, key); else playSvg(el, key); };
       if (paused) im.style.animationPlayState = 'paused';
       const tok = playToken;
-      loadFrames(key).then(ok => { if (ok && tok === playToken && curImg === im && framesFor(key)) play(el, key); });
+      // still picture first, movement as soon as its frames arrive; a failed download is tried again
+      const upgrade = tries => loadFrames(key).then(ok => {
+        if (tok !== playToken || curImg !== im) return;
+        if (framesFor(key)) play(el, key); else if (!ok && tries > 0) setTimeout(() => { if (tok === playToken && curImg === im) upgrade(tries - 1); }, 4000);
+      });
+      upgrade(5);
       im.style.opacity = 0; im.style.transition = 'opacity .45s';
       requestAnimationFrame(() => requestAnimationFrame(() => im.style.opacity = 1));
       prevKey = null;
