@@ -524,8 +524,10 @@ window.makeFIG = function (OPT) {
   const build = key => wrap(key, body(key, 0));
 
   // ---- animation ----
-  let raf = 0, t0 = 0, paused = false, curVid = null, curImg = null, frameTimer = 0, frameStep = null;
-  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (frameTimer) clearInterval(frameTimer); frameTimer = 0; frameStep = null; if (curVid) curVid.pause(); if (curImg) curImg.style.animationPlayState = 'paused'; }
+  let raf = 0, t0 = 0, paused = false, curVid = null, curImg = null, frameTimer = 0, frameStep = null, playToken = 0, framesPromise = null;
+  function loadFrames() { if (window.POSE_FRAMES_AC) return Promise.resolve(true); if (!framesPromise) framesPromise = new Promise(res => { const sc = document.createElement('script'); sc.src = 'poses-frames.js?v=1'; sc.onload = () => res(!!window.POSE_FRAMES_AC); sc.onerror = () => { framesPromise = null; res(false); }; document.head.appendChild(sc); }); return framesPromise; }
+  const framesFor = key => { const ac = (window.POSE_FRAMES_AC || {})[key], b = (window.POSE_IMAGES || {})[key]; return (ac && b) ? [ac[0], b, ac[1]] : null; };
+  function stop() { playToken++; if (raf) cancelAnimationFrame(raf); raf = 0; if (frameTimer) clearInterval(frameTimer); frameTimer = 0; frameStep = null; if (curVid) curVid.pause(); if (curImg) curImg.style.animationPlayState = 'paused'; }
   function setPaused(v) { paused = v; if (curVid) { if (v) curVid.pause(); else curVid.play().catch(() => {}); } if (curImg) curImg.style.animationPlayState = v ? 'paused' : 'running'; if (frameStep) { if (v) { if (frameTimer) clearInterval(frameTimer); frameTimer = 0; } else if (!frameTimer) frameTimer = setInterval(frameStep, 1900); } }
   const VID = () => (window.POSE_VIDEOS || {});
   let prevKey = null, prevE = 0, prevMale = null, SID = 0;
@@ -540,10 +542,10 @@ window.makeFIG = function (OPT) {
   function kbStyle() {
     if (document.getElementById('figKB')) return;
     const st = document.createElement('style'); st.id = 'figKB';
-    st.textContent = '@keyframes figKB{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.2%,-1.5%)}}' +
-      '.pose-visual img.poseImg{width:100%;height:100%;object-fit:cover;display:block;animation:figKB 9s ease-in-out infinite alternate}' +
-      '.pose-visual .poseFrames{position:relative;width:100%;height:100%;overflow:hidden;animation:figKB 9s ease-in-out infinite alternate}' +
-      '.pose-visual .poseFrames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .9s ease-in-out}';
+    st.textContent = '@keyframes figKB{from{transform:scale(1) translate(0,0)}to{transform:scale(1.015) translate(0,-.4%)}}' +
+      '.pose-visual img.poseImg{width:100%;height:100%;object-fit:contain;background:#e3ece4;display:block;animation:figKB 9s ease-in-out infinite alternate}' +
+      '.pose-visual .poseFrames{position:relative;width:100%;height:100%;overflow:hidden;background:#e3ece4;animation:figKB 9s ease-in-out infinite alternate}' +
+      '.pose-visual .poseFrames img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .9s ease-in-out}';
     document.head.appendChild(st);
   }
   function play(el, key) {
@@ -557,10 +559,10 @@ window.makeFIG = function (OPT) {
       if (REAL) { prevKey = null; v.style.opacity = 0; v.style.transition = 'opacity .45s'; requestAnimationFrame(() => requestAnimationFrame(() => v.style.opacity = 1)); }
       return;
     }
-    const frames = (window.POSE_FRAMES || {})[key];
+    const frames = framesFor(key);
     if (frames && frames.length > 1) {
       kbStyle();
-      el.style.background = '#dcebe2';
+      el.style.background = '#e3ece4';
       el.innerHTML = `<div class="poseFrames">${frames.map(f => `<img src="${f}" alt="">`).join('')}</div>`;
       const box = el.firstChild, imgs = [...box.children]; curImg = box;
       const fail = () => { stop(); curImg = null; if (REAL) playReal(el, key); else playSvg(el, key); };
@@ -578,11 +580,13 @@ window.makeFIG = function (OPT) {
     const img = (window.POSE_IMAGES || {})[key];
     if (img) {
       kbStyle();
-      el.style.background = '#dcebe2';
+      el.style.background = '#e3ece4';
       el.innerHTML = `<img class="poseImg" src="${img}" alt="">`;
       const im = el.firstChild; curImg = im;
       im.onerror = () => { curImg = null; if (REAL) playReal(el, key); else playSvg(el, key); };
       if (paused) im.style.animationPlayState = 'paused';
+      const tok = playToken;
+      loadFrames().then(ok => { if (ok && tok === playToken && curImg === im && framesFor(key)) play(el, key); });
       im.style.opacity = 0; im.style.transition = 'opacity .45s';
       requestAnimationFrame(() => requestAnimationFrame(() => im.style.opacity = 1));
       prevKey = null;
@@ -660,5 +664,5 @@ window.makeFIG = function (OPT) {
       `<ellipse cx="120" cy="158.5" rx="70" ry="4.6" fill="rgba(0,0,0,.32)"/><ellipse cx="120" cy="158" rx="40" ry="2.4" fill="rgba(0,0,0,.25)"/>` +
       wrap(key, body(key, e)) + `</svg>`;
   }
-  return { svg, play, stop, setPaused, keys: () => Object.keys(P) };
+  return { svg, play, stop, setPaused, loadFrames, keys: () => Object.keys(P) };
 };
